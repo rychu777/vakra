@@ -64,10 +64,11 @@ CAPABILITIES = {
 }
 
 # Domains left out of every experiment, by capability id. They stay in the split, so they can be
-# brought back on a machine with more memory. In capability 1, get_data for talkingdata loads joins
-# of app_events (32.5M rows) into memory and the MCP server is killed by the out-of-memory killer
-# of the Docker VM at about 22 GB, so these items fail whatever the agent does.
-EXCLUDED_DOMAINS = {1: ["talkingdata"]}
+# brought back on a machine with more memory. In capability 1, get_data loads joined tables into
+# memory: for talkingdata (app_events, 32.5M rows) and college_completion (institution_grads joined
+# with institution_details) the MCP server is killed by the out-of-memory killer of the Docker VM
+# at about 22-23 GB, so these items fail whatever the agent does.
+EXCLUDED_DOMAINS = {1: ["college_completion", "talkingdata"]}
 
 RUNNER_PREFIX_PATTERN = re.compile(r"^\[capability_\d\]\s*")
 PROGRESS_PATTERN = re.compile(r"# DOMAIN:|\[\d+/\d+\] Query:|Status: error|Total items:|Successful:|Failed:|^Error:")

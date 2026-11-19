@@ -22,11 +22,12 @@ python scripts/make_dev_split.py                          # rebuilds data/dev an
 the data itself stays in the git-ignored `data/`. **Do not resample** (`--resample`): it changes the items
 and makes earlier results incomparable.
 
-**`talkingdata` is left out of capability 1** (`EXCLUDED_DOMAINS` in `scripts/run_experiment.py`), so an
-experiment on `dev` covers 309 items there (1201 in total). Before each item, the capability 1 server loads
-the item's tables into memory; `talkingdata` has a table of 32.5M rows, and the server runs out of memory in
-Docker and is killed, whatever the agent does. The domain stays in the split and can be brought back on a
-machine with more memory. Capabilities 2 and 4 keep their `talkingdata` items.
+**`talkingdata` and `college_completion` are left out of capability 1** (`EXCLUDED_DOMAINS` in
+`scripts/run_experiment.py`), so an experiment on `dev` covers 300 items there (1192 in total). Before each
+item, the capability 1 server loads the item's joined tables into memory; `talkingdata` has a table of 32.5M
+rows, `college_completion` joins a table of 1.3M rows with a wide one, and in both cases the server runs out
+of memory in Docker (about 23 GB) and is killed, whatever the agent does. The domains stay in the split and
+can be brought back on a machine with more memory. The other capabilities keep their items from these domains.
 
 VAKRA has no official dev split, only train and test. If a method uses train examples (few-shot prompts,
 example retrieval, prompt tuning), keep the `dev` items out of that pool.
