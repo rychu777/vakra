@@ -330,6 +330,9 @@ def capability_env(capability_id: int, capability_split_dir: Path, args: argpars
     env["JUDGE_BACKEND"] = "ollama"
     env["JUDGE_MODEL"] = args.judge_model
     env["PYTHONIOENCODING"] = "utf-8"
+    # The runner and evaluator call open() without an encoding, which on Windows means the locale
+    # code page: non-ASCII queries are misread and non-ASCII answers fail when written to run.log.
+    env["PYTHONUTF8"] = "1"
     env["PYTHONUNBUFFERED"] = "1"
     if args.ollama_base_url:
         env["OLLAMA_BASE_URL"] = args.ollama_base_url
