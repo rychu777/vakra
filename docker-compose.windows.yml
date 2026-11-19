@@ -1,0 +1,33 @@
+# Docker Compose override for Windows hosts: serves the databases from a Docker volume
+# instead of the bind mount of ./data/databases.
+#
+# Docker Desktop on Windows shares host folders with containers over 9p, and SQLite reads
+# through it page by page: the same query takes 0.2 s on a volume and from 28 s to over
+# 3 minutes on the bind mount. A query that outlives the MCP client's 30 s timeout keeps
+# running in the single-process API server and blocks it, so the following tool calls and
+# domains fail as well. Hosts with fast bind mounts (Linux) do not need this file.
+#
+# One-time setup, repeated whenever data/databases changes (copies about 26 GB):
+#   docker volume create vakra_databases
+#   docker run --rm --entrypoint sh -v "${PWD}/data/databases:/source:ro" -v vakra_databases:/target benchmark_environ -c "cp -a /source/. /target/"
+#
+# Usage:
+#   docker compose -f docker-compose.yml -f docker-compose.windows.yml up -d
+
+services:
+  capability_1_bi_apis:
+    volumes:
+      - vakra_databases:/app/db:ro
+  capability_2_dashboard_apis:
+    volumes:
+      - vakra_databases:/app/db:ro
+  capability_3_multihop_reasoning:
+    volumes:
+      - vakra_databases:/app/db:ro
+  capability_4_multiturn:
+    volumes:
+      - vakra_databases:/app/db:ro
+
+volumes:
+  vakra_databases:
+    external: true

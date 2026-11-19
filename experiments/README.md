@@ -13,6 +13,12 @@ docker compose up -d
 python scripts/make_dev_split.py                          # rebuilds data/dev and data/dev_mini from experiments/splits/
 ```
 
+**On Windows**, start the containers with `docker-compose.windows.yml` instead of a plain `docker compose up -d`
+(the file lists the one-time copy of the databases into a Docker volume). Through the default bind mount, SQLite
+queries are up to over 100 times slower; a query that outlives the 30 s tool timeout keeps blocking the API
+server, and the following tool calls and whole domains fail. `run_experiment.py` refuses to start on Windows
+while the databases are bind-mounted, and records the mount type of each run in `config.json`.
+
 | Split | Items per domain | Capability 1 | 2 | 3 | 4 | Total |
 |---|---:|---:|---:|---:|---:|---:|
 | `dev` (numbers for the paper) | ≤10 | 319 | 387 | 185 | 320 | 1211 |

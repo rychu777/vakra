@@ -197,6 +197,21 @@ def is_container_running(container: str) -> bool:
     return inspection.returncode == 0 and inspection.stdout.strip() == "true"
 
 
+def database_mount_type(container: str) -> str:
+    """Mount type of /app/db in a container ("volume" or "bind"), or "" if unknown."""
+    mount_template = '{{range .Mounts}}{{if eq .Destination "/app/db"}}{{.Type}}{{end}}{{end}}'
+    try:
+        inspection = subprocess.run(
+            ["docker", "inspect", "-f", mount_template, container],
+            capture_output=True,
+            text=True,
+            timeout=30,
+        )
+    except (OSError, subprocess.TimeoutExpired):
+        return ""
+    return inspection.stdout.strip()
+
+
 def ollama_get(base_url: str, path: str) -> dict:
     """Read an Ollama API endpoint. Used only for metadata, never loads a model."""
     with urllib.request.urlopen(base_url.rstrip("/") + path, timeout=5) as response:
@@ -243,6 +258,12 @@ def collect_problems(args: argparse.Namespace, split_dir: Path, evaluate: bool) 
             problems.append(f"no split data in {input_dir}; run: python scripts/make_dev_split.py")
         if not is_container_running(containers[capability_id]):
             problems.append(f"container '{containers[capability_id]}' is not running; run: docker compose up -d")
+        elif platform.system() == "Windows" and database_mount_type(containers[capability_id]) == "bind":
+            problems.append(
+                f"container '{containers[capability_id]}' reads the databases through a Windows bind mount, "
+                "where SQLite queries are up to 100+ times slower and block the API server; "
+                "start the containers with docker-compose.windows.yml"
+            )
 
     required_ollama_models = []
     if not args.eval_only and args.provider == "ollama":
@@ -313,6 +334,11 @@ def record_invocation(config_path: Path, stored_experiment: dict | None, args: a
         "mcp_version": importlib.metadata.version("mcp"),
         "python": platform.python_version(),
         "host": platform.node(),
+        "database_mounts": {
+            container: database_mount_type(container)
+            for capability_id, container in container_names().items()
+            if capability_id in args.capabilities
+        },
         "ollama_base_url": ollama_url(args),
         "ollama_version": ollama_version(ollama_url(args)),
         "judge_model": args.judge_model if evaluate else None,
