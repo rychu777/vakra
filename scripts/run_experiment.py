@@ -47,8 +47,14 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 MCP_CONFIG_PATH = REPO_ROOT / "benchmark" / "mcp_connection_config.yaml"
 DEFAULT_OLLAMA_URL = "http://localhost:11434"
 DEFAULT_JUDGE_MODEL = "gpt-oss:20b"
+DEFAULT_AGENT_VARIANT = "react"
 JUDGE_ERROR_MARKER = "Judge Error"
 COST_FIELDS = ("duration_s", "llm_calls", "input_tokens", "output_tokens")
+# Recorded since 2026-11-30; predictions made earlier do not have them.
+TOOL_FIELDS = ("executed_tool_calls", "failed_tool_calls", "repeated_tool_calls")
+FAILURE_REASONS = ("iteration_limit", "timeout", "other_error")
+# Config keys added after the first experiments, with the value those experiments used.
+LEGACY_CONFIG_DEFAULTS = {"agent": DEFAULT_AGENT_VARIANT}
 
 
 class Capability(NamedTuple):
@@ -98,6 +104,11 @@ def parse_args() -> tuple[argparse.Namespace, list[str]]:
         action="append",
         default=None,
         help="Run only these domains (repeatable); capabilities without them are skipped",
+    )
+    parser.add_argument(
+        "--agent",
+        default=DEFAULT_AGENT_VARIANT,
+        help=f"Agent variant registered in agents/registry.py (default: {DEFAULT_AGENT_VARIANT})",
     )
     parser.add_argument("--provider", default="ollama", help="LLM provider for benchmark_runner.py (default: ollama)")
     parser.add_argument("--model", help="Model name (required unless --eval-only)")
@@ -242,8 +253,17 @@ def ollama_version(base_url: str) -> str | None:
         return None
 
 
+def agent_variants() -> list[str]:
+    """Names in agents/registry.py. The import loads LangChain, so it takes a few seconds."""
+    sys.path.insert(0, str(REPO_ROOT))
+    from agents.registry import AGENT_VARIANTS
+    return sorted(AGENT_VARIANTS)
+
+
 def collect_problems(args: argparse.Namespace, split_dir: Path, evaluate: bool) -> list[str]:
     problems = []
+    if not args.eval_only and args.agent not in agent_variants():
+        problems.append(f"unknown agent variant '{args.agent}'; registered: {', '.join(agent_variants())}")
     mcp_version = importlib.metadata.version("mcp")
     if int(mcp_version.split(".")[0]) >= 2:
         problems.append(
@@ -290,6 +310,7 @@ def experiment_config(args: argparse.Namespace, runner_extra_args: list[str]) ->
     return {
         "split": args.split,
         "split_manifest_sha256": file_sha256(manifest_path),
+        "agent": args.agent,
         "provider": args.provider,
         "model": args.model,
         "model_digest": ollama_model_digest(ollama_url(args), args.model)
@@ -391,6 +412,7 @@ def run_agent(capability_id: int, config: dict, domains: list[str], capability_s
     command = [
         sys.executable, "benchmark_runner.py",
         "--capability_id", str(capability_id),
+        "--agent", config["agent"],
         "--provider", config["provider"],
         "--model", config["model"],
         "--temperature", str(config["temperature"]),
@@ -450,21 +472,44 @@ def run_evaluator(capability_id: int, domains: list[str], capability_split_dir: 
     return exit_code == 0
 
 
+def failure_reason(record: dict) -> str | None:
+    """Why an item failed: the agent's iteration limit, the per-item timeout or another error."""
+    if record.get("status") == "success":
+        return None
+    error = record.get("error", "")
+    if error.startswith("GraphRecursionError"):
+        return "iteration_limit"
+    if error.startswith("Agent timed out"):
+        return "timeout"
+    return "other_error"
+
+
+def sum_tool_field(records: list[dict], tool_field: str) -> int | None:
+    """Sum of a tool call count, or None when some records predate it."""
+    if all(tool_field in record for record in records):
+        return sum(record[tool_field] for record in records)
+    return None
+
+
 def prediction_stats(predictions_dir: Path) -> dict:
-    stats = {"predicted": 0, "success": 0, "error": 0, "failed_domains": []}
-    stats.update(dict.fromkeys(COST_FIELDS, 0))
-    if not predictions_dir.exists():
-        return stats
+    stats = {"failures": dict.fromkeys(FAILURE_REASONS, 0), "failed_domains": []}
+    records = []
     for path in domain_files(predictions_dir):
-        records = read_json(path)
-        error_count = sum(record.get("status") != "success" for record in records)
-        stats["predicted"] += len(records)
-        stats["success"] += len(records) - error_count
-        stats["error"] += error_count
-        if records and error_count == len(records):
+        domain_records = read_json(path)
+        records.extend(domain_records)
+        if domain_records and all(failure_reason(record) for record in domain_records):
             stats["failed_domains"].append(path.stem)
-        for cost_field in COST_FIELDS:
-            stats[cost_field] += sum(record.get(cost_field, 0) for record in records)
+    for record in records:
+        reason = failure_reason(record)
+        if reason:
+            stats["failures"][reason] += 1
+    stats["predicted"] = len(records)
+    stats["error"] = sum(stats["failures"].values())
+    stats["success"] = len(records) - stats["error"]
+    for cost_field in COST_FIELDS:
+        stats[cost_field] = sum(record.get(cost_field, 0) for record in records)
+    for tool_field in TOOL_FIELDS:
+        stats[tool_field] = sum_tool_field(records, tool_field)
     return stats
 
 
@@ -492,14 +537,26 @@ def build_summary(experiment_dir: Path, split_dir: Path) -> dict:
     return summary
 
 
+def per_item(total: float | None, items: int, decimals: int) -> str:
+    return "-" if total is None else f"{total / max(items, 1):.{decimals}f}"
+
+
 def print_summary(summary: dict, summary_path: Path) -> None:
-    print(f"\n{'capability':34} {'expected':>8} {'predicted':>9} {'success':>7} {'error':>5} "
-          f"{'s/item':>7} {'calls/item':>10} {'in tok/item':>11} {'out tok/item':>12}")
+    print(f"\n{'capability':34} {'expected':>8} {'predicted':>9} {'success':>7} "
+          f"{'iteration limit':>15} {'timeout':>7} {'other error':>11}")
     for capability_dir, row in summary.items():
-        items = max(row["predicted"], 1)
-        print(f"{capability_dir:34} {row['expected']:8} {row['predicted']:9} {row['success']:7} {row['error']:5} "
-              f"{row['duration_s'] / items:7.1f} {row['llm_calls'] / items:10.1f} "
-              f"{row['input_tokens'] / items:11.0f} {row['output_tokens'] / items:12.0f}")
+        failures = row["failures"]
+        print(f"{capability_dir:34} {row['expected']:8} {row['predicted']:9} {row['success']:7} "
+              f"{failures['iteration_limit']:15} {failures['timeout']:7} {failures['other_error']:11}")
+
+    print(f"\nPer item:\n{'capability':34} {'seconds':>7} {'LLM calls':>9} {'tool calls':>10} {'failed':>6} "
+          f"{'repeated':>8} {'input tokens':>12} {'output tokens':>13}")
+    for capability_dir, row in summary.items():
+        items = row["predicted"]
+        print(f"{capability_dir:34} {per_item(row['duration_s'], items, 1):>7} "
+              f"{per_item(row['llm_calls'], items, 1):>9} {per_item(row['executed_tool_calls'], items, 1):>10} "
+              f"{per_item(row['failed_tool_calls'], items, 2):>6} {per_item(row['repeated_tool_calls'], items, 2):>8} "
+              f"{per_item(row['input_tokens'], items, 0):>12} {per_item(row['output_tokens'], items, 0):>13}")
 
     judges = sorted({judge for row in summary.values() for judge in row["scores"]})
     for judge in judges:
@@ -531,6 +588,9 @@ def main() -> int:
     experiment_dir = REPO_ROOT / "output" / "experiments" / args.name
     config_path = experiment_dir / "config.json"
     stored_experiment = read_json(config_path) if config_path.exists() else None
+    if stored_experiment:
+        for key, value in LEGACY_CONFIG_DEFAULTS.items():
+            stored_experiment["config"].setdefault(key, value)
     if args.eval_only and stored_experiment:
         args.split = stored_experiment["config"]["split"]
     split_dir = REPO_ROOT / "data" / args.split
@@ -559,7 +619,7 @@ def main() -> int:
                 return 2
 
     print(f"Experiment {args.name} -> {experiment_dir.relative_to(REPO_ROOT)}")
-    print(f"  split={config['split']} provider={config['provider']} model={config['model']} "
+    print(f"  split={config['split']} agent={config['agent']} provider={config['provider']} model={config['model']} "
           f"max_iterations={config['max_iterations']} top_k_tools={config['top_k_tools']} "
           f"timeout={config['agent_timeout_s']}s")
     if not args.dry_run:

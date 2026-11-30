@@ -46,8 +46,9 @@ python scripts/run_experiment.py --name baseline_qwen25-7b --model qwen2.5:7b \
 ```
 
 - `--name` names the experiment; everything goes to `output/experiments/<name>/`.
-- Defaults: all four capabilities, the `dev` split, `--max-iterations 10`, `--top-k-tools 128`,
-  `--timeout 300`, temperature 0.
+- Defaults: all four capabilities, the `dev` split, the `react` agent (the organizers' ReAct agent),
+  `--max-iterations 10`, `--top-k-tools 128`, `--timeout 300`, temperature 0.
+- `--agent <variant>` runs another agent variant (see below).
 - `--split dev_mini --capabilities 2` gives a quick run on one capability.
 - Extra `benchmark_runner.py` flags go after `--`, e.g. `-- --phoenix`.
 - `--dry-run` prints what would run and changes nothing.
@@ -60,6 +61,24 @@ files to run them again.
 the script refuses to start. A new configuration needs a new `--name`. This includes the model's Ollama
 digest: the same tag (e.g. `qwen2.5:7b`) pulled at another time or in another quantization is a different
 model, so everyone working on one experiment needs the same digest (`ollama list` shows its first 12 characters).
+
+## Agent variants
+
+Each variant of the system (e.g. with a policy guard or a planner) is registered in
+`agents/registry.py` under a short name and run as its own experiment:
+
+```bash
+python scripts/run_experiment.py --name policy_guard_qwen25-7b --agent policy_guard --model qwen2.5:7b
+```
+
+To add a variant, implement the agent in `agents/`, write a builder with the parameters of
+`build_react_agent` and add it to `AGENT_VARIANTS`; the docstring of `agents/registry.py` has the
+details. A variant that changes only some capabilities returns the `react` agent for the others.
+The variant name is part of the experiment config, so a new variant always needs a new `--name`.
+Experiments from before the registry count as `react`.
+
+The tool shortlist size needs no new code: it is `--top-k-tools`, e.g. `--name topk5_qwen25-7b --top-k-tools 5`.
+With the default 128, most domains are not shortlisted at all (only domains with more than 128 tools are).
 
 ## Sharing the work
 
@@ -107,13 +126,42 @@ fix the cause and run again with `--eval-only --re-eval`.
 ```
 output/experiments/<name>/
   config.json        configuration and run history (git commit, mcp and Ollama versions, host, domains, judge)
-  summary.json       per capability: items, successes, errors, cost (time, LLM calls, tokens), scores per judge
+  summary.json       per capability: items, successes, failures by reason, cost, tool calls, scores per judge
   capability_N_.../
-    predictions/     predictions in the submission format (+ *_tools.json, run.log); each record
-                     also has duration_s, llm_calls, input_tokens and output_tokens
+    predictions/     predictions in the submission format (+ *_tools.json, run.log); each record also has
+                     the cost and run statistics listed below
     runner.log       full agent log
     eval/<judge>/    per-item evaluator results (results.json) and eval.log, e.g. eval/gpt-oss-20b/
 ```
 
+Each prediction record has, besides the answer and the tool call sequence:
+
+| Field | Meaning |
+|---|---|
+| `status`, `error` | `success` or `error`; a failure is the iteration limit (`GraphRecursionError`), the timeout or another error |
+| `duration_s` | wall time of the item |
+| `llm_calls`, `input_tokens`, `output_tokens` | model calls (agent steps) and their tokens |
+| `executed_tool_calls` | tool calls the agent made |
+| `failed_tool_calls` | of these, calls where the tool raised or returned an error |
+| `repeated_tool_calls` | of these, calls of a tool with the same arguments as an earlier call for the item |
+
+The counts include the calls made before a timeout or an error. The three tool call counts are
+recorded since 2026-11-30; summaries show `-` for older predictions (e.g. `baseline_qwen25-7b`).
+
 Error analysis: `scripts/error_analysis_script.py` (inputs: `data/dev/<capability>/input`, `.../output`,
 `predictions/`, `eval/<judge>/results.json`).
+
+## Comparing experiments
+
+`scripts/compare_experiments.py` puts experiments side by side, item by item, on the same items:
+scores per capability for one judge, and failures and mean cost per item. It writes Markdown or,
+for the paper, LaTeX (booktabs):
+
+```bash
+python scripts/compare_experiments.py baseline_qwen25-7b policy_guard_qwen25-7b
+python scripts/compare_experiments.py baseline_qwen25-7b topk5_qwen25-7b --items dev_mini --format latex --output results.tex
+```
+
+`--items dev_mini` compares on the `dev_mini` items, so an experiment that ran on `dev` can be
+compared with quick runs on `dev_mini` without running it again. `--judge` picks the judge
+(default `gpt-oss-20b`). Items without a prediction or a score count as 0 and are reported.

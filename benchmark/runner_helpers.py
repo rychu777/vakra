@@ -12,11 +12,29 @@ from langchain_core.outputs import LLMResult
 from benchmark.utils import _extract_tool_response_values
 
 
-class TokenUsageCounter(BaseCallbackHandler):
-    """Sums the calls and token usage that a chat model reports.
+def is_tool_error(output: Any) -> bool:
+    """Whether a tool result reports a failure.
 
-    Attached to the model itself, so it counts every call the agent makes,
-    including the calls that finished before a timeout or an error.
+    The MCP servers return failures as text starting with "Error" or as a JSON object
+    with a non-empty "error" key.
+    """
+    text = str(output).strip()
+    if text.startswith("Error"):
+        return True
+    try:
+        parsed = json.loads(text)
+    except ValueError:
+        return False
+    return isinstance(parsed, dict) and bool(parsed.get("error"))
+
+
+class UsageCounter(BaseCallbackHandler):
+    """Counts what the agent does for one item: model calls, tokens and tool calls.
+
+    Attached to the chat model and to the tools themselves, so it works for every agent
+    variant and also counts the calls made before a timeout or an error. A tool call is
+    failed when the tool raised or returned an error, and repeated when the same tool was
+    already called with the same arguments for this item.
     """
 
     run_inline = True
@@ -28,6 +46,10 @@ class TokenUsageCounter(BaseCallbackHandler):
         self.llm_calls = 0
         self.input_tokens = 0
         self.output_tokens = 0
+        self.executed_tool_calls = 0
+        self.failed_tool_calls = 0
+        self.repeated_tool_calls = 0
+        self._seen_tool_calls = set()
 
     def on_llm_end(self, response: LLMResult, **kwargs: Any) -> None:
         self.llm_calls += 1
@@ -37,6 +59,22 @@ class TokenUsageCounter(BaseCallbackHandler):
                 usage = getattr(message, "usage_metadata", None) or {}
                 self.input_tokens += usage.get("input_tokens", 0)
                 self.output_tokens += usage.get("output_tokens", 0)
+
+    def on_tool_start(self, serialized: Dict[str, Any], input_str: str, *, inputs: Any = None,
+                      **kwargs: Any) -> None:
+        self.executed_tool_calls += 1
+        arguments = inputs if inputs is not None else input_str
+        call_key = ((serialized or {}).get("name"), json.dumps(arguments, sort_keys=True, default=str))
+        if call_key in self._seen_tool_calls:
+            self.repeated_tool_calls += 1
+        self._seen_tool_calls.add(call_key)
+
+    def on_tool_end(self, output: Any, **kwargs: Any) -> None:
+        if is_tool_error(getattr(output, "content", output)):
+            self.failed_tool_calls += 1
+
+    def on_tool_error(self, error: BaseException, **kwargs: Any) -> None:
+        self.failed_tool_calls += 1
 
 
 # Task configurations - maps capability_id to input directory path
@@ -132,7 +170,10 @@ class BenchmarkResult:
     llm_calls: int = 0
     input_tokens: int = 0
     output_tokens: int = 0
-    all_tools: List[str] = field(default_factory=list)           # All tool names available for the domain before shortlisting
+    executed_tool_calls: int = 0
+    failed_tool_calls: int = 0
+    repeated_tool_calls: int = 0
+    all_tools: List[str] = field(default_factory=list)         # All tool names available for the domain before shortlisting
     shortlisted_tools: List[str] = field(default_factory=list)  # Tool names actually presented to the agent after shortlisting
 
 
@@ -333,6 +374,9 @@ def save_results_ground_truth(
                 "llm_calls": r.llm_calls,
                 "input_tokens": r.input_tokens,
                 "output_tokens": r.output_tokens,
+                "executed_tool_calls": r.executed_tool_calls,
+                "failed_tool_calls": r.failed_tool_calls,
+                "repeated_tool_calls": r.repeated_tool_calls,
                 "output": [
                     {
                         "turn_id": r.turn_id,
