@@ -302,6 +302,7 @@ class CorrectnessJudge(LLMJudge):
 
         return {"explanation": explanation.strip(), "score": score_int}
 
+    @staticmethod
     def _find_first_json_object(text: str) -> Optional[str]:
         """
         Returns the substring of the first top-level JSON object found in `text`,
@@ -355,7 +356,7 @@ class CorrectnessJudge(LLMJudge):
             result_parsed= self._parse_response(result)
             return JudgeOutput(score=result_parsed["score"], explanation=result_parsed["explanation"])
         except Exception as e:
-            return JudgeOutput(score=0.0, explanation="Judge Error {e}.")
+            return JudgeOutput(score=0.0, explanation=f"Judge Error {e}.")
 
 class ExactMatchJudge(LLMJudge):
     """
