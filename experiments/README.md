@@ -118,8 +118,11 @@ python scripts/run_experiment.py --name <experiment> --eval-only --judge-model g
 - `--re-eval` recomputes the scores, e.g. after predictions were replaced.
 
 **A failed judge call scores 0.** The evaluator does not stop when the judge fails (server down,
-unparsable output); it scores that turn 0. The summary counts these errors per judge. If there are any,
-fix the cause and run again with `--eval-only --re-eval`.
+unparsable output). It retries the call twice, then scores that turn 0. The summary counts these errors
+per judge. To judge only the affected domains again, remove them from `results.json` and run
+`--eval-only --domain <domain>`; the evaluator skips domains already present in `results.json`.
+With `gpt-oss:20b`, about 1 judge call in 400 reasons until it hits the context limit and returns
+nothing, and a retry does not help.
 
 ## Output
 
