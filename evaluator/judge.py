@@ -3,6 +3,7 @@ from __future__ import annotations
 import re
 import os
 import json
+import time
 from copy import deepcopy
 from prompt import GroundednessPrompt, CorrectnessPrompt
 from utils import JudgeInput, JudgeOutput
@@ -13,6 +14,8 @@ from langchain_openai import ChatOpenAI
 from typing import Any, Dict, Optional, Tuple
 
 OLLAMA_JUDGE_NUM_CTX = 32768
+JUDGE_ATTEMPTS = 3
+JUDGE_RETRY_DELAY_SECONDS = 10
 
 _LABEL_RE = re.compile(r"\b(yes|partial|no|unsure)\b", re.IGNORECASE)
 _CONCLUSION_RE = re.compile(r"<conclusion>\s*(.*?)\s*</conclusion>", re.IGNORECASE | re.DOTALL)
@@ -112,9 +115,18 @@ class LLMJudge:
             return build_ollama_judge(config)
         raise ValueError(f"Unsupported judge backend: {backend!r}. Expected 'ollama', 'groq' or 'rits'.")
 
-    def invoke(self, prompt:str) -> str:
-        res = self.llm.invoke(prompt).content
-        return res
+    def invoke(self, prompt: str) -> str:
+        # A local judge can crash while loading the model or stop after its reasoning with no answer.
+        for attempt in range(1, JUDGE_ATTEMPTS + 1):
+            try:
+                content = self.llm.invoke(prompt).content
+            except Exception:
+                if attempt == JUDGE_ATTEMPTS:
+                    raise
+                time.sleep(JUDGE_RETRY_DELAY_SECONDS)
+                continue
+            if (content and content.strip()) or attempt == JUDGE_ATTEMPTS:
+                return content
 
     def judge(self, inp: JudgeInput) -> JudgeOutput:
         raise NotImplementedError
