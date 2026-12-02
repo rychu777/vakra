@@ -110,12 +110,10 @@ logging.getLogger("langchain").setLevel(logging.WARNING)
 logging.getLogger("langgraph").setLevel(logging.WARNING)
 logging.getLogger("ibm_watsonx_ai").setLevel(logging.WARNING)
 
-from agents.agent_interface import (
-    AgentInterface,
-    LangGraphReActAgent,
-)
+from agents.agent_interface import LangGraphReActAgent
 from agents.llm import create_llm
 from agents.mcp_tool_wrapper import MCPToolWrapper
+from agents.registry import AGENT_VARIANTS, DEFAULT_AGENT_VARIANT, build_agent
 
 
 from benchmark.mcp_client import (
@@ -134,6 +132,7 @@ from benchmark.runner_helpers import (
     BenchmarkItem,
     BenchmarkResult,
     CapabilityLogger,
+    UsageCounter,
 )
 from benchmark.validate_clients import list_tools_for_domains
 from environment.m3.python_tools.mcp.mcp_server import DataPeek
@@ -155,10 +154,12 @@ async def run_benchmark_for_domain(
     cfg: MCPConnectionConfig,
     capability_id: int,
     llm,
+    usage_counter: UsageCounter,
     max_samples: Optional[int] = None,
     top_k_tools: int = 0,
     max_iterations: Optional[int] = None,
     tlog: CapabilityLogger = None,
+    agent_variant: str = DEFAULT_AGENT_VARIANT,
 ) -> List[BenchmarkResult]:
     """Run benchmark for a single domain - starts MCP server once."""
     import time
@@ -192,8 +193,17 @@ async def run_benchmark_for_domain(
             wrapper = MCPToolWrapper(session)
             tools = await wrapper.get_tools()
             tlog(f"  Loaded {len(tools)} tools for domain '{domain}'")
+            for tool in tools:
+                tool.callbacks = [usage_counter]
 
-            agent = _get_agent(capability_id, llm, tools, top_k_tools, max_iterations)
+            agent = build_agent(
+                agent_variant,
+                llm=llm,
+                tools=tools,
+                capability_id=capability_id,
+                top_k_tools=top_k_tools,
+                max_iterations=max_iterations,
+            )
 
             get_data_tool = next(
                 (t for t in tools if t.name == "get_data"), None
@@ -227,6 +237,7 @@ async def run_benchmark_for_domain(
                 )
 
                 start_time = time.perf_counter()
+                usage_counter.reset()
 
                 try:
                     if get_data_tool:
@@ -260,6 +271,8 @@ async def run_benchmark_for_domain(
                         agent._initial_data_handle = parsed_data["handle"]
                         agent._initial_data_peek = parsed_data
                         tlog(f"    Initial data handle: {agent._initial_data_handle}")
+                        # The universe switch is the runner's tool call, not the agent's.
+                        usage_counter.reset()
 
                     if capability_id in [4]:
                         if not item.context: # Single Turn Dialogues in Capability 4
@@ -322,6 +335,12 @@ async def run_benchmark_for_domain(
                     tlog(f"    Traceback: {traceback.format_exc()}")
 
                 result.duration_s = time.perf_counter() - start_time
+                result.llm_calls = usage_counter.llm_calls
+                result.input_tokens = usage_counter.input_tokens
+                result.output_tokens = usage_counter.output_tokens
+                result.executed_tool_calls = usage_counter.executed_tool_calls
+                result.failed_tool_calls = usage_counter.failed_tool_calls
+                result.repeated_tool_calls = usage_counter.repeated_tool_calls
                 results.append(result)
 
         tlog(f"\n  Server stopped for domain '{domain}'")
@@ -337,16 +356,6 @@ async def run_benchmark_for_domain(
     return results
 
 
-def _get_agent(capability_id: int, llm, tools, top_k_tools: int = 0, max_iterations: Optional[int] = None) -> AgentInterface:
-    """Return the appropriate agent for the given capability_id."""
-    kwargs = dict(llm=llm, tools=tools, top_k_tools=top_k_tools)
-    if max_iterations is not None:
-        kwargs["max_iterations"] = max_iterations
-    if capability_id == 1:
-        kwargs["initial_data_handle"] = "placeholder"
-    return LangGraphReActAgent(**kwargs)
-
-
 async def run_capability(
     capability_id: int,
     cfg: MCPConnectionConfig,
@@ -359,6 +368,7 @@ async def run_capability(
     max_iterations: Optional[int] = None,
     restart: bool = False,
     temperature: float = 0.0,
+    agent_variant: str = DEFAULT_AGENT_VARIANT,
 ) -> List[BenchmarkResult]:
     """Run benchmark for a given capability_id, iterating over all domain files."""
 
@@ -376,6 +386,7 @@ async def run_capability(
     tlog = CapabilityLogger(capability_id, out_dir / "run.log")
 
     tlog(f"Capability ID: {capability_id}")
+    tlog(f"Agent variant: {agent_variant}")
     tlog(f"Mode: {cfg.mode}")
     if not cfg.command and cfg.mode == "stdio":
         tlog(f"Container name: {cfg.container_name}")
@@ -400,6 +411,8 @@ async def run_capability(
             domain_list = [d for d in domain_list if d not in completed]
 
     llm = create_llm(provider=provider, model=model, temperature=temperature)
+    usage_counter = UsageCounter()
+    llm.callbacks = [*(llm.callbacks or []), usage_counter]
 
     # Process each domain, writing output incrementally
     all_results: List[BenchmarkResult] = []
@@ -413,10 +426,12 @@ async def run_capability(
             cfg=cfg,
             capability_id=capability_id,
             llm=llm,
+            usage_counter=usage_counter,
             max_samples=max_samples_per_domain,
             top_k_tools=top_k_tools,
             max_iterations=max_iterations,
             tlog=tlog,
+            agent_variant=agent_variant,
         )
         all_results.extend(domain_results)
         save_results_ground_truth(domain_results, out_dir)
@@ -499,6 +514,12 @@ def main():
         type=str,
         default=None,
         help="Model name (default: provider-specific default)"
+    )
+    parser.add_argument(
+        "--agent",
+        default=DEFAULT_AGENT_VARIANT,
+        choices=sorted(AGENT_VARIANTS),
+        help=f"Agent variant registered in agents/registry.py (default: {DEFAULT_AGENT_VARIANT})"
     )
     parser.add_argument(
         "--top-k-tools",
@@ -596,7 +617,8 @@ def main():
             top_k_tools=args.top_k_tools,
             max_iterations=args.max_iterations,
             restart=args.restart,
-            temperature=args.temperature
+            temperature=args.temperature,
+            agent_variant=args.agent,
         )
 
     def _make_list_tools_coro(tid: int):
