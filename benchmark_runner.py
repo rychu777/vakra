@@ -219,13 +219,6 @@ async def run_benchmark_for_domain(
                     f" Query: {item.query[:80]}{query_suffix}"
                 )
 
-                # Pre-compute shortlisted tools before the agent runs so the
-                # list is captured even when the agent times out or errors.
-                if hasattr(agent, '_shortlister') and agent._shortlister is not None:
-                    _shortlisted = [t.name for t in agent._shortlister.shortlist(item.query, agent._tools)]
-                else:
-                    _shortlisted = [t.name for t in tools]
-
                 result = BenchmarkResult(
                     uuid=item.uuid,
                     domain=domain,
@@ -233,13 +226,24 @@ async def run_benchmark_for_domain(
                     turn_id=item.turn_id,
                     context=item.context,
                     all_tools=[t.name for t in tools],
-                    shortlisted_tools=_shortlisted,
                 )
 
                 start_time = time.perf_counter()
                 usage_counter.reset()
 
                 try:
+                    agent_options = {}
+                    if isinstance(agent, LangGraphReActAgent):
+                        selection = agent.select_tools(item.query)
+                        agent_options["tool_selection"] = selection
+                        result.shortlisted_tools = [tool.name for tool in selection.tools]
+                        if selection.candidates is not None:
+                            result.candidate_tools = [tool.name for tool in selection.candidates]
+                        result.ranking_applied = selection.ranked
+                        result.tool_selection_s = time.perf_counter() - start_time
+                    else:
+                        result.shortlisted_tools = result.all_tools
+
                     if get_data_tool:
                         tlog(f"    Switching to universe: {item.uuid}")
                         data_result = await get_data_tool.ainvoke(
@@ -277,17 +281,19 @@ async def run_benchmark_for_domain(
                     if capability_id in [4]:
                         if not item.context: # Single Turn Dialogues in Capability 4
                             response = await asyncio.wait_for(
-                                agent.run(input=item.query, additional_instructions=item.additional_instructions),
+                                agent.run(input=item.query, additional_instructions=item.additional_instructions,
+                                          **agent_options),
                                 timeout=AGENT_TIMEOUT_SECONDS
                             )
                         else:
                             response = await asyncio.wait_for(
-                                agent.run(input=item.context, additional_instructions=item.additional_instructions),
+                                agent.run(input=item.context, additional_instructions=item.additional_instructions,
+                                          **agent_options),
                                 timeout=AGENT_TIMEOUT_SECONDS
                             )
                     else:
                         response = await asyncio.wait_for(
-                            agent.run(item.query),
+                            agent.run(item.query, **agent_options),
                             timeout=AGENT_TIMEOUT_SECONDS
                         )                        
 
@@ -434,8 +440,9 @@ async def run_capability(
             agent_variant=agent_variant,
         )
         all_results.extend(domain_results)
-        save_results_ground_truth(domain_results, out_dir)
         save_tools_log(domain_results, out_dir)
+        # The predictions file is what resume uses to mark a domain complete.
+        save_results_ground_truth(domain_results, out_dir)
 
     results = all_results
 

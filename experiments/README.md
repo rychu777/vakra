@@ -80,6 +80,25 @@ Experiments from before the registry count as `react`.
 The tool shortlist size needs no new code: it is `--top-k-tools`, e.g. `--name topk5_qwen25-7b --top-k-tools 5`.
 With the default 128, most domains are not shortlisted at all (only domains with more than 128 tools are).
 
+### Hybrid tool shortlisting
+
+The `hybrid_reranker` variant for capabilities 1–3 fuses BM25 and MiniLM ranks, then scores up to 60 candidates with the pinned Tool-Rank-4B checkpoint.
+ReAct still chooses the tool calls and arguments from the resulting shortlist.
+Tool-Rank runs on the CPU and uses the checkpoint in `data/models/Tool-Rank-4B` if present, or downloads the pinned Hugging Face revision on first use.
+
+```bash
+python scripts/run_experiment.py --name hybrid_c2_c3 --agent hybrid_reranker \
+    --model qwen2.5:7b --capabilities 2 3 --top-k-tools 20
+```
+
+For a fixed local sample, run all variants on the same split and pass its manifest to `scripts/compare_tool_rankings.py`.
+The report includes paired judge outcomes, tool ranking and coverage metrics, token and time costs, and tool calls to review against the reference trajectories.
+
+```bash
+python scripts/compare_tool_rankings.py data/dev_c2_c3_40/sample_manifest.json \
+    baseline_qwen25-7b_c2-c3_40 baseline_qwen25-7b_k20_c2-c3_40 hybrid_reranker_qwen25-7b_c2-c3_40
+```
+
 ## Sharing the work
 
 Everyone runs the **same** experiment (same name and flags) on their own domains, without evaluation:

@@ -12,8 +12,8 @@ from pathlib import Path
 
 import pytest
 
-from apis.m3.python_tools.tools.sql_tools import initialize_active_data
-from apis.m3.python_tools.tools.dtype_utils import DTYPE_METADATA_KEY
+from environment.m3.python_tools.tools.dtype_utils import DTYPE_METADATA_KEY
+from environment.m3.python_tools.tools.sql_tools import initialize_active_data
 
 _PROJECT_ROOT = Path(__file__).parent.parent.parent
 _DATA_DB = _PROJECT_ROOT / "data" / "db"

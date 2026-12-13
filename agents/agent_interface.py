@@ -38,7 +38,7 @@ from langchain_core.runnables import RunnableConfig
 from langchain_core.tools import StructuredTool
 from langgraph.prebuilt import create_react_agent
 
-from agents.components.tool_shortlister import ToolShortlister
+from agents.components.tool_shortlister import ToolSelection, ToolShortlister
 from agents.llm import create_llm
 
 logger = logging.getLogger(__name__)
@@ -94,6 +94,7 @@ class LangGraphReActAgent(AgentInterface):
         top_k_tools: int = 0,
         initial_data_handle: str | None = None,
         max_iterations: int | None = None,
+        shortlister_factory=None,
         **kwargs,
     ):
         """
@@ -132,8 +133,8 @@ class LangGraphReActAgent(AgentInterface):
 
         # Tool shortlister (optional — only shortlist when limit < available tools)
         self._shortlister = None
-        if top_k_tools > 0 and top_k_tools < len(self._tools):
-            self._shortlister = ToolShortlister(top_k=top_k_tools)
+        if shortlister_factory is not None or 0 < top_k_tools < len(self._tools):
+            self._shortlister = (shortlister_factory or ToolShortlister)(top_k=top_k_tools)
             self._shortlister.encode_tools(self._tools)
             logger.debug("ToolShortlister enabled with top_k=%d over %d tools", top_k_tools, len(self._tools))
         elif top_k_tools > 0:
@@ -237,10 +238,17 @@ INITIAL DATA:
 
         return None
 
+    def select_tools(self, query: str) -> ToolSelection:
+        if self._shortlister is None:
+            return ToolSelection(self._tools)
+        return self._shortlister.select(query, self._tools)
+
     async def run(
         self,
         input: Union[str, List[Message]],
         additional_instructions: str = None,
+        *,
+        tool_selection: ToolSelection | None = None,
     ) -> AgentResponse:
         """Run the ReAct agent with given input."""
         query_preview = input if isinstance(input, str) else next(
@@ -249,19 +257,11 @@ INITIAL DATA:
         logger.debug("run: starting agent run, query_preview=%.200s", query_preview)
 
         # Determine active tools (shortlisted or full set)
-        if self._shortlister:
-            if isinstance(input, str):
-                query = input
-            else:
-                query = next(
-                    (m.content for m in reversed(input) if m.role == "user"),
-                    "",
-                )
-            active_tools = self._shortlister.shortlist(query, self._tools)
+        active_tools = (tool_selection or self.select_tools(query_preview)).tools
+        if active_tools is not self._tools:
             logger.debug("run: shortlisted to %d tools: %s", len(active_tools), [t.name for t in active_tools])
             agent = self._build_agent(active_tools)
         else:
-            active_tools = self._tools
             agent = self._agent
             logger.debug("run: using all %d tools (shortlisting disabled)", len(active_tools))
 

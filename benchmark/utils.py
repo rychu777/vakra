@@ -2,9 +2,23 @@ import json
 import logging
 import shutil
 import subprocess
+import tempfile
+from pathlib import Path
 from typing import Any, Dict, List
 
 logger = logging.getLogger(__name__)
+
+
+def write_json_atomic(path: Path, data: Any, *, ensure_ascii: bool = True) -> None:
+    """Keep the previous checkpoint readable until its replacement is complete."""
+    with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=path.parent, delete=False) as handle:
+        temporary_path = Path(handle.name)
+        try:
+            json.dump(data, handle, indent=2, ensure_ascii=ensure_ascii)
+            handle.close()
+            temporary_path.replace(path)
+        finally:
+            temporary_path.unlink(missing_ok=True)
 
 
 def _extract_tool_response_values(result_str: str):
