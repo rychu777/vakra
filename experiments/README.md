@@ -77,6 +77,14 @@ details. A variant that changes only some capabilities returns the `react` agent
 The variant name is part of the experiment config, so a new variant always needs a new `--name`.
 Experiments from before the registry count as `react`.
 
+Registered variants:
+
+| Variant | Agent |
+|---|---|
+| `react` | the organizers' LangGraph ReAct agent (baseline) |
+| `plan_execute` | planner + executor (`agents/plan_execute_agent.py`): a JSON plan with one tool per step, one executor call per step with only that tool bound, retries on errors and empty results, one replan, a separate answer call; falls back to `react` when the plan is unusable |
+| `plan_execute_fewshot` | `plan_execute` with the plans of the most similar `data/train` questions as examples for the planner (`agents/components/example_store.py`); the items of `dev` (and so `dev_mini`) are never used as examples |
+
 The tool shortlist size needs no new code: it is `--top-k-tools`, e.g. `--name topk5_qwen25-7b --top-k-tools 5`.
 With the default 128, most domains are not shortlisted at all (only domains with more than 128 tools are).
 
