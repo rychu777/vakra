@@ -39,11 +39,10 @@ sys.path.insert(0, str(PROJECT_ROOT))
 from environment.tool_checksums import verify_checksum  # noqa: E402
 
 # ── constants ────────────────────────────────────────────────────────────────
-# We connect to capability 2, domain "hockey" — then try to verify those tools
-# against "address". The tool sets are different, so the checksum must fail.
+# Both domains have committed checksums and expose different tools.
 CAPABILITY_ID  = 2
-CONNECT_DOMAIN = "hockey"   # domain we actually connect to (real tools)
-WRONG_DOMAIN   = "address"  # domain we claim when verifying (should mismatch)
+CONNECT_DOMAIN = "movie"
+WRONG_DOMAIN   = "formula_1"
 CONTAINER      = "capability_2_dashboard_apis"
 CONTAINER_CMD  = ["python", "/app/mcp_dispatch.py"]
 
@@ -83,8 +82,8 @@ async def _fetch_tools(domain: str):
 # ── tests ────────────────────────────────────────────────────────────────────
 
 @pytest.fixture(scope="module")
-def hockey_tools():
-    """Fetch the live tool list for the 'hockey' domain once per test session."""
+def movie_tools():
+    """Fetch the live tool list for the movie domain once per test session."""
     try:
         tools = asyncio.run(_fetch_tools(CONNECT_DOMAIN))
     except Exception as exc:
@@ -92,18 +91,18 @@ def hockey_tools():
     return tools
 
 
-def test_correct_domain_passes(hockey_tools):
+def test_correct_domain_passes(movie_tools):
     """Verifying the real domain against its own checksum must succeed."""
     os.environ["MCP_VERIFY_CHECKSUMS"] = "1"
     try:
         # Should not raise
-        verify_checksum(CAPABILITY_ID, CONNECT_DOMAIN, hockey_tools)
+        verify_checksum(CAPABILITY_ID, CONNECT_DOMAIN, movie_tools)
     finally:
         del os.environ["MCP_VERIFY_CHECKSUMS"]
 
 
-def test_wrong_domain_raises(hockey_tools):
-    """Verifying hockey tools against 'address' checksum must raise ValueError.
+def test_wrong_domain_raises(movie_tools):
+    """Verifying movie tools against the Formula 1 checksum must raise ValueError.
 
     This is the core guard: if MCP_DOMAIN is misconfigured the benchmark would
     silently evaluate the agent on the wrong tool set. The checksum catches it.
@@ -111,16 +110,16 @@ def test_wrong_domain_raises(hockey_tools):
     os.environ["MCP_VERIFY_CHECKSUMS"] = "1"
     try:
         with pytest.raises(ValueError, match="checksum mismatch"):
-            verify_checksum(CAPABILITY_ID, WRONG_DOMAIN, hockey_tools)
+            verify_checksum(CAPABILITY_ID, WRONG_DOMAIN, movie_tools)
     finally:
         del os.environ["MCP_VERIFY_CHECKSUMS"]
 
 
-def test_disabled_by_default_no_error(hockey_tools):
+def test_disabled_by_default_no_error(movie_tools):
     """Without MCP_VERIFY_CHECKSUMS set, even a wrong domain must not raise."""
     os.environ.pop("MCP_VERIFY_CHECKSUMS", None)
     # Should not raise regardless of domain mismatch
-    verify_checksum(CAPABILITY_ID, WRONG_DOMAIN, hockey_tools)
+    verify_checksum(CAPABILITY_ID, WRONG_DOMAIN, movie_tools)
 
 
 # ── standalone entry point ────────────────────────────────────────────────────

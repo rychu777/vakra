@@ -14,6 +14,7 @@ from benchmark.mcp_client import (
     load_mcp_config,
     create_client_and_connect,
 )
+from benchmark.utils import write_json_atomic
 from mcp_tools import (
     execute_tools_batch,
     extract_toolcalls_for_mcp,
@@ -389,10 +390,7 @@ def _write_intermediate_results(
     }
 
     # Write to disk
-    out_path.write_text(
-        json.dumps(results, indent=2, ensure_ascii=False),
-        encoding="utf-8",
-    )
+    write_json_atomic(out_path, results, ensure_ascii=False)
 
     return results
 

@@ -9,7 +9,7 @@ from typing import Any, Callable, Dict, List, Optional, Tuple
 from langchain_core.callbacks import BaseCallbackHandler
 from langchain_core.outputs import LLMResult
 
-from benchmark.utils import _extract_tool_response_values
+from benchmark.utils import _extract_tool_response_values, write_json_atomic
 
 
 def is_tool_error(output: Any) -> bool:
@@ -175,6 +175,9 @@ class BenchmarkResult:
     repeated_tool_calls: int = 0
     all_tools: List[str] = field(default_factory=list)         # All tool names available for the domain before shortlisting
     shortlisted_tools: List[str] = field(default_factory=list)  # Tool names actually presented to the agent after shortlisting
+    candidate_tools: Optional[List[str]] = None
+    tool_selection_s: Optional[float] = None
+    ranking_applied: bool = False
 
 
 def load_benchmark_data(
@@ -391,8 +394,7 @@ def save_results_ground_truth(
             records.append(record)
 
         output_file = output_dir / f"{domain}.json"
-        with open(output_file, "w") as f:
-            json.dump(records, f, indent=2)
+        write_json_atomic(output_file, records)
         print(f"  Ground truth results saved to: {output_file}")
 
 
@@ -416,8 +418,7 @@ def save_tools_log(results: List[BenchmarkResult], output_dir: Path) -> None:
         ]
 
     When shortlisting is disabled, ``shortlisted_tools`` equals ``all_tools``.
-    On error/timeout, ``shortlisted_tools`` will be empty while ``all_tools``
-    is always populated (captured before the agent runs).
+    When scoring fails before selection, only ``all_tools`` is populated.
     """
     by_domain: Dict[str, List[BenchmarkResult]] = {}
     for r in results:
@@ -435,12 +436,14 @@ def save_tools_log(results: List[BenchmarkResult], output_dir: Path) -> None:
                 "query": r.query,
                 "all_tools": r.all_tools,
                 "shortlisted_tools": r.shortlisted_tools,
+                "candidate_tools": r.candidate_tools,
+                "tool_selection_s": r.tool_selection_s,
+                "ranking_applied": r.ranking_applied,
             }
             for r in domain_results
         ]
         output_file = output_dir / f"{domain}_tools.json"
-        with open(output_file, "w") as f:
-            json.dump(records, f, indent=2)
+        write_json_atomic(output_file, records)
         print(f"  Tools log saved to: {output_file}")
 
 

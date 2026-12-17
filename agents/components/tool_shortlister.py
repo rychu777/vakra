@@ -1,7 +1,15 @@
-from typing import Any, Dict, List, Union
+from dataclasses import dataclass
+from typing import Any
 
 import numpy as np
 from sentence_transformers import SentenceTransformer
+
+
+@dataclass
+class ToolSelection:
+    tools: list
+    candidates: list | None = None
+    ranked: bool = False
 
 
 class ToolShortlister:
@@ -62,6 +70,9 @@ class ToolShortlister:
         if isinstance(tool, dict):
             return tool.get("name", "")
         return getattr(tool, "name", "")
+
+    def select(self, query: str, tools: list) -> ToolSelection:
+        return ToolSelection(self.shortlist(query, tools), ranked=len(tools) > self.top_k)
 
     def shortlist(self, query: str, tools: list) -> list:
         """Return the *top_k* tools most similar to *query*.

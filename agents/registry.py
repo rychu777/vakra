@@ -37,7 +37,6 @@ def build_react_agent(
         agent_arguments["initial_data_handle"] = "placeholder"
     return LangGraphReActAgent(**agent_arguments)
 
-
 def build_plan_execute_agent(
     llm: BaseChatModel,
     tools: List[StructuredTool],
@@ -69,12 +68,35 @@ def build_plan_execute_fewshot_agent(
     return PlanExecuteAgent(**agent_arguments)
 
 
+def build_hybrid_reranker_agent(
+    llm: BaseChatModel,
+    tools: List[StructuredTool],
+    capability_id: int,
+    top_k_tools: int = 0,
+    max_iterations: Optional[int] = None,
+) -> AgentInterface:
+    if capability_id not in (1, 2, 3):
+        return build_react_agent(llm, tools, capability_id, top_k_tools, max_iterations)
+
+    from agents.components.hybrid_shortlister import HybridToolShortlister
+
+    return LangGraphReActAgent(
+        llm=llm,
+        tools=tools,
+        top_k_tools=top_k_tools,
+        initial_data_handle="placeholder" if capability_id == 1 else None,
+        max_iterations=max_iterations,
+        shortlister_factory=HybridToolShortlister,
+    )
+
+
 DEFAULT_AGENT_VARIANT = "react"
 
 AGENT_VARIANTS: Dict[str, AgentBuilder] = {
     DEFAULT_AGENT_VARIANT: build_react_agent,
     "plan_execute": build_plan_execute_agent,
     "plan_execute_fewshot": build_plan_execute_fewshot_agent,
+    "hybrid_reranker": build_hybrid_reranker_agent,
 }
 
 
