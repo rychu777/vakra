@@ -1,0 +1,159 @@
+{
+  "experiment": "planexec-fs_qwen25-7b_mini",
+  "config": {
+    "split": "dev_mini",
+    "split_manifest_sha256": "a997d8556cc6b7f74f27beba0f608910605089bd26517c359dd2029d61b32d0a",
+    "agent": "plan_execute_fewshot",
+    "provider": "ollama",
+    "model": "qwen2.5:7b",
+    "model_digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+    "temperature": 0.0,
+    "max_iterations": 10,
+    "top_k_tools": 128,
+    "agent_timeout_s": 300.0,
+    "runner_extra_args": [],
+    "excluded_domains": {
+      "capability_1_bi_apis": [
+        "college_completion",
+        "talkingdata"
+      ]
+    }
+  },
+  "runs": [
+    {
+      "started_utc": "2026-12-16T23:08:12Z",
+      "mode": "run",
+      "capabilities": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "domains": "all",
+      "config": {
+        "split": "dev_mini",
+        "split_manifest_sha256": "a997d8556cc6b7f74f27beba0f608910605089bd26517c359dd2029d61b32d0a",
+        "agent": "plan_execute_fewshot",
+        "provider": "ollama",
+        "model": "qwen2.5:7b",
+        "model_digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+        "temperature": 0.0,
+        "max_iterations": 10,
+        "top_k_tools": 128,
+        "agent_timeout_s": 300.0,
+        "runner_extra_args": [],
+        "excluded_domains": {
+          "capability_1_bi_apis": [
+            "college_completion",
+            "talkingdata"
+          ]
+        }
+      },
+      "git_commit": "f95e2ce290afc9cc182121a035283cd0fff98f01",
+      "git_dirty": true,
+      "mcp_version": "1.30.0",
+      "python": "3.13.3",
+      "host": "MacBook-Pro-Piotr.local",
+      "database_mounts": {
+        "capability_1_bi_apis": "bind",
+        "capability_2_dashboard_apis": "bind",
+        "capability_3_multihop_reasoning": "bind",
+        "capability_4_multiturn": "bind"
+      },
+      "ollama_base_url": "http://localhost:11434",
+      "ollama_version": "0.40.14",
+      "judge_model": null,
+      "judge_model_digest": null
+    },
+    {
+      "started_utc": "2026-12-17T01:41:07Z",
+      "mode": "eval-only",
+      "capabilities": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "domains": "all",
+      "config": {
+        "split": "dev_mini",
+        "split_manifest_sha256": "a997d8556cc6b7f74f27beba0f608910605089bd26517c359dd2029d61b32d0a",
+        "agent": "plan_execute_fewshot",
+        "provider": "ollama",
+        "model": "qwen2.5:7b",
+        "model_digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+        "temperature": 0.0,
+        "max_iterations": 10,
+        "top_k_tools": 128,
+        "agent_timeout_s": 300.0,
+        "runner_extra_args": [],
+        "excluded_domains": {
+          "capability_1_bi_apis": [
+            "college_completion",
+            "talkingdata"
+          ]
+        }
+      },
+      "git_commit": "f95e2ce290afc9cc182121a035283cd0fff98f01",
+      "git_dirty": true,
+      "mcp_version": "1.30.0",
+      "python": "3.13.3",
+      "host": "MacBook-Pro-Piotr.local",
+      "database_mounts": {
+        "capability_1_bi_apis": "bind",
+        "capability_2_dashboard_apis": "bind",
+        "capability_3_multihop_reasoning": "bind",
+        "capability_4_multiturn": "bind"
+      },
+      "ollama_base_url": "http://localhost:11434",
+      "ollama_version": "0.40.14",
+      "judge_model": "gpt-oss:20b",
+      "judge_model_digest": "f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe"
+    },
+    {
+      "started_utc": "2026-12-17T01:41:31Z",
+      "mode": "eval-only",
+      "capabilities": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "domains": "all",
+      "config": {
+        "split": "dev_mini",
+        "split_manifest_sha256": "a997d8556cc6b7f74f27beba0f608910605089bd26517c359dd2029d61b32d0a",
+        "agent": "plan_execute_fewshot",
+        "provider": "ollama",
+        "model": "qwen2.5:7b",
+        "model_digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+        "temperature": 0.0,
+        "max_iterations": 10,
+        "top_k_tools": 128,
+        "agent_timeout_s": 300.0,
+        "runner_extra_args": [],
+        "excluded_domains": {
+          "capability_1_bi_apis": [
+            "college_completion",
+            "talkingdata"
+          ]
+        }
+      },
+      "git_commit": "f95e2ce290afc9cc182121a035283cd0fff98f01",
+      "git_dirty": true,
+      "mcp_version": "1.30.0",
+      "python": "3.13.3",
+      "host": "MacBook-Pro-Piotr.local",
+      "database_mounts": {
+        "capability_1_bi_apis": "bind",
+        "capability_2_dashboard_apis": "bind",
+        "capability_3_multihop_reasoning": "bind",
+        "capability_4_multiturn": "bind"
+      },
+      "ollama_base_url": "http://localhost:11434",
+      "ollama_version": "0.40.14",
+      "judge_model": "gpt-oss:20b",
+      "judge_model_digest": "f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe"
+    }
+  ]
+}
