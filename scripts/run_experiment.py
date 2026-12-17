@@ -264,6 +264,11 @@ def collect_problems(args: argparse.Namespace, split_dir: Path, evaluate: bool) 
     problems = []
     if not args.eval_only and args.agent not in agent_variants():
         problems.append(f"unknown agent variant '{args.agent}'; registered: {', '.join(agent_variants())}")
+    if not args.eval_only and args.agent == "hybrid_reranker":
+        from agents.components.hybrid_shortlister import CANDIDATE_LIMIT
+
+        if not 0 < args.top_k_tools <= CANDIDATE_LIMIT:
+            problems.append(f"hybrid_reranker requires --top-k-tools between 1 and {CANDIDATE_LIMIT}")
     mcp_version = importlib.metadata.version("mcp")
     if int(mcp_version.split(".")[0]) >= 2:
         problems.append(
@@ -307,7 +312,7 @@ def collect_problems(args: argparse.Namespace, split_dir: Path, evaluate: bool) 
 
 def experiment_config(args: argparse.Namespace, runner_extra_args: list[str]) -> dict:
     manifest_path = REPO_ROOT / "experiments" / "splits" / f"{args.split}.json"
-    return {
+    config = {
         "split": args.split,
         "split_manifest_sha256": file_sha256(manifest_path),
         "agent": args.agent,
@@ -324,6 +329,15 @@ def experiment_config(args: argparse.Namespace, runner_extra_args: list[str]) ->
             CAPABILITIES[capability_id].directory: domains for capability_id, domains in EXCLUDED_DOMAINS.items()
         },
     }
+    if args.agent == "hybrid_reranker":
+        from agents.components.hybrid_shortlister import CANDIDATE_LIMIT, RERANKER, RERANKER_REVISION
+
+        config["reranker"] = {
+            "model": RERANKER,
+            "revision": RERANKER_REVISION,
+            "candidate_limit": CANDIDATE_LIMIT,
+        }
+    return config
 
 
 def config_differences(stored_config: dict, new_config: dict) -> dict[str, tuple]:
