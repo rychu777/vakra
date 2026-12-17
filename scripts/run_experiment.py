@@ -50,6 +50,9 @@ DEFAULT_JUDGE_MODEL = "gpt-oss:20b"
 DEFAULT_LOOP = "react"
 DEFAULT_SHORTLISTER = "embedding"
 JUDGE_ERROR_MARKER = "Judge Error"
+# The evaluator judges groundedness K times per turn with a right answer (its default is 3). With an
+# Ollama judge the score uses the first judgment, and the others only feed pass@k and pass^k.
+DEFAULT_JUDGE_K = 1
 COST_FIELDS = ("duration_s", "llm_calls", "input_tokens", "output_tokens")
 # Recorded since 2026-11-30; predictions made earlier do not have them.
 TOOL_FIELDS = ("executed_tool_calls", "failed_tool_calls", "repeated_tool_calls")
@@ -143,6 +146,13 @@ def parse_args() -> tuple[argparse.Namespace, list[str]]:
         default=DEFAULT_JUDGE_MODEL,
         help=f"Judge model on the Ollama server (default: {DEFAULT_JUDGE_MODEL})",
     )
+    parser.add_argument(
+        "--judge-k",
+        type=int,
+        default=DEFAULT_JUDGE_K,
+        help=f"Groundedness judgments per turn, the evaluator's --k; the score uses the first "
+             f"(default: {DEFAULT_JUDGE_K})",
+    )
     mode_group = parser.add_mutually_exclusive_group()
     mode_group.add_argument("--skip-eval", action="store_true", help="Only run the agent")
     mode_group.add_argument("--eval-only", action="store_true", help="Only evaluate existing predictions")
@@ -153,6 +163,8 @@ def parse_args() -> tuple[argparse.Namespace, list[str]]:
     args = parser.parse_args(arguments)
     if not args.eval_only and not args.model:
         parser.error("--model is required unless --eval-only is given")
+    if args.judge_k < 1:
+        parser.error("--judge-k must be at least 1")
     return args, runner_extra_args
 
 
@@ -392,6 +404,7 @@ def record_invocation(config_path: Path, stored_experiment: dict | None, args: a
         "ollama_version": ollama_version(ollama_url(args)),
         "judge_model": args.judge_model if evaluate else None,
         "judge_model_digest": ollama_model_digest(ollama_url(args), args.judge_model) if evaluate else None,
+        "judge_k": args.judge_k if evaluate else None,
     }
     experiment = stored_experiment or {"experiment": args.name, "config": config, "runs": []}
     experiment["runs"].append(invocation)
@@ -470,6 +483,20 @@ def run_agent(capability_id: int, config: dict, domains: list[str], capability_s
     return exit_code == 0
 
 
+def results_resume_problem(results: dict, judge_k: int) -> str | None:
+    """Why the evaluator would refuse to add to these results, or None.
+
+    It refuses results made with another --k, and results of its older version (no groundedness_k),
+    which also predate its fix of the capability 1 ground truth replay.
+    """
+    stored_k = results.get("groundedness_k")
+    if stored_k is None:
+        return "it was made by an older evaluator, without groundedness_k"
+    if stored_k != judge_k:
+        return f"it was made with --judge-k {stored_k}, not {judge_k}"
+    return None
+
+
 def run_evaluator(capability_id: int, domains: list[str], capability_split_dir: Path,
                   capability_output_dir: Path, env: dict, args: argparse.Namespace) -> bool:
     predictions_dir = capability_output_dir / "predictions"
@@ -481,6 +508,7 @@ def run_evaluator(capability_id: int, domains: list[str], capability_split_dir: 
         "--gt_root", str(capability_split_dir / "output"),
         "--pred_root", str(predictions_dir),
         "--output", str(results_path),
+        "--k", str(args.judge_k),
     ]
     if domains:
         command += ["--domains", *domains]
@@ -494,6 +522,12 @@ def run_evaluator(capability_id: int, domains: list[str], capability_split_dir: 
         return True
     if args.re_eval and results_path.exists():
         results_path.unlink()
+    if results_path.exists():
+        resume_problem = results_resume_problem(read_json(results_path), args.judge_k)
+        if resume_problem:
+            print(f"  cannot resume {results_path.relative_to(REPO_ROOT)}: {resume_problem}. "
+                  f"Run again with --re-eval to judge every item anew.")
+            return False
 
     judge_dir.mkdir(parents=True, exist_ok=True)
     log_path = judge_dir / "eval.log"
@@ -544,6 +578,21 @@ def prediction_stats(predictions_dir: Path) -> dict:
     return stats
 
 
+def count_judge_errors(results: dict) -> int:
+    """Judge calls that failed and were scored 0, one per judged part of a turn.
+
+    The score explanations hold one entry per part (answer, groundedness, ...). The groundedness
+    trials repeat the first judgment and add the others, which do not count towards the score.
+    """
+    return sum(
+        str(explanation).startswith(JUDGE_ERROR_MARKER)
+        for domain in results.get("domains", {}).values()
+        for dialogue in domain.get("dialogues", [])
+        for turn in dialogue.get("details", {}).get("per_turn", [])
+        for explanation in (turn.get("metadata", {}).get("score_explanation") or {}).values()
+    )
+
+
 def build_summary(experiment_dir: Path, split_dir: Path) -> dict:
     summary = {}
     for capability_id, capability in CAPABILITIES.items():
@@ -555,14 +604,15 @@ def build_summary(experiment_dir: Path, split_dir: Path) -> dict:
         row.update(prediction_stats(capability_output_dir / "predictions"))
         row["scores"] = {}
         for results_path in sorted((capability_output_dir / "eval").glob("*/results.json")):
-            results_text = results_path.read_text(encoding="utf-8")
-            results = json.loads(results_text).get("summary", {})
+            results = read_json(results_path)
+            results_summary = results.get("summary", {})
             row["scores"][results_path.parent.name] = {
-                "evaluated": results.get("n_samples"),
-                "correct": results.get("n_correct"),
-                "score": results.get("mean_dialogue_score"),
-                "missing_predictions": results.get("n_missing_predictions"),
-                "judge_errors": results_text.count(JUDGE_ERROR_MARKER),
+                "evaluated": results_summary.get("n_samples"),
+                "correct": results_summary.get("n_correct"),
+                "score": results_summary.get("mean_dialogue_score"),
+                "missing_predictions": results_summary.get("n_missing_predictions"),
+                "judge_errors": count_judge_errors(results),
+                "judge_k": results.get("groundedness_k"),
             }
         summary[capability.directory] = row
     return summary

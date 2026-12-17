@@ -194,6 +194,20 @@ python scripts/run_experiment.py --name <experiment> --eval-only --judge-model g
 - Compare only scores from the same judge. Each judge's results go to their own directory
   (`eval/<judge>/`), and `summary.json` lists them separately.
 - `--re-eval` recomputes the scores, e.g. after predictions were replaced.
+- `--judge-k` is the number of groundedness judgments per turn, the evaluator's `--k`. The evaluator
+  judges groundedness only for a turn whose answer is right. With an Ollama judge the score uses only the
+  first judgment; the others give the `pass_at_k` and `pass_power_k` metrics in `results.json`. Our default
+  is 1. The evaluator's own default, 3, adds two judge calls to every turn with a right answer and gives
+  the same scores. `config.json` records the value of every evaluation, and `summary.json` gives it per
+  judge as `judge_k`.
+
+**Results of the evaluator from before the organizers' December update cannot be resumed.** That update
+fixed the capability 1 ground truth replay: steps that refer to an earlier step by its label now get that
+step's result, which changes the scores of 13 of the 97 `dev_mini` items and 47 of the 319 `dev` items in
+capability 1. The evaluator refuses to add to an older `results.json` (it has no `groundedness_k`), and so
+does it for a `results.json` made with another `--judge-k`. `run_experiment.py` then stops the evaluation
+of that capability and says so. Judge such experiments again with `--eval-only --re-eval`; the agent does not
+need to run again.
 
 **A failed judge call scores 0.** The evaluator does not stop when the judge fails (server down,
 unparsable output). It retries the call twice, then scores that turn 0. The summary counts these errors
