@@ -1,0 +1,106 @@
+[
+  {
+    "uuid": "d14bbb0be92d-d09ad3135cea",
+    "domain": "professional_basketball",
+    "status": "success",
+    "error": "",
+    "duration_s": 30.13433820800128,
+    "llm_calls": 3,
+    "input_tokens": 10527,
+    "output_tokens": 219,
+    "executed_tool_calls": 1,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 1,
+        "query": "What is the nickname of the NBA player whose team competed in the Western Conference in the season 2006 and who had a total of two blocks?",
+        "answer": "The NBA player whose team competed in the Western Conference in the season 2006 and who had a total of two blocks has the nickname \"Melo\".",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_player_nicknames_by_blocks_conference_season",
+              "arguments": {
+                "blocks": 2,
+                "conference": "West",
+                "season_id": 2006
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "d14bbb0be92d-33e3747e05cf",
+    "domain": "professional_basketball",
+    "status": "success",
+    "error": "",
+    "duration_s": 33.01968241599934,
+    "llm_calls": 3,
+    "input_tokens": 10878,
+    "output_tokens": 312,
+    "executed_tool_calls": 1,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 1,
+        "query": "Which are the teams coached by 'adelmri01' from year 1990-1995. List the team name, year and offense point.",
+        "answer": "The teams coached by 'adelmri01' from 1990-1995 are the Portland Trail Blazers in 1990 (9407 offense points), 1991 (9135 offense points), 1992 (8898 offense points), and 1993 (8795 offense points), and the Golden State Warriors in 1995 (8334 offense points).",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_team_details_coach_year_range",
+              "arguments": {
+                "start_year": 1990,
+                "end_year": 1995,
+                "coachID": "adelmri01"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "d14bbb0be92d-6f9f384e346e",
+    "domain": "professional_basketball",
+    "status": "success",
+    "error": "",
+    "duration_s": 33.63949858400156,
+    "llm_calls": 4,
+    "input_tokens": 13409,
+    "output_tokens": 213,
+    "executed_tool_calls": 2,
+    "failed_tool_calls": 1,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 1,
+        "query": "How many times have coaches who were from CHI been awarded as NBA Coach of the Year?",
+        "answer": "Coaches from CHI have been awarded as NBA Coach of the Year 11 times from 2000 to 2010.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_count_coaches_awarded",
+              "arguments": {
+                "award": "NBA Coach of the Year",
+                "team_id": "CHI"
+              }
+            },
+            {
+              "name": "get_count_coaches_awarded",
+              "arguments": {
+                "team_id": "CHI",
+                "start_year": 2000,
+                "end_year": 2010,
+                "award": "NBA Coach of the Year"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+]

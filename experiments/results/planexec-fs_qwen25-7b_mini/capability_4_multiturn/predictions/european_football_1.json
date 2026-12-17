@@ -1,0 +1,92 @@
+[
+  {
+    "uuid": "6d05804bb8d7-a200c5cd1e5e",
+    "domain": "european_football_1",
+    "status": "success",
+    "error": "",
+    "duration_s": 16.76968429199951,
+    "llm_calls": 3,
+    "input_tokens": 6644,
+    "output_tokens": 106,
+    "executed_tool_calls": 1,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 2,
+        "query": "How many teams that played in the 2012 season belong to any of the English divisions and what percentage play in each of the divisions?",
+        "answer": "5 teams that played in the 2012 season belong to English divisions. However, the specific percentage of teams playing in each division is not provided by the tool results.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_count_divisions_country",
+              "arguments": {
+                "country": "England"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "6d05804bb8d7-19bf729702d4",
+    "domain": "european_football_1",
+    "status": "success",
+    "error": "",
+    "duration_s": 3.843952375000299,
+    "llm_calls": 3,
+    "input_tokens": 6416,
+    "output_tokens": 84,
+    "executed_tool_calls": 1,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 2,
+        "query": "Of all the divisions in the world, what percentage of them belong to England?",
+        "answer": "Approximately 23.81% of divisions in the world belong to England.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_division_percentage",
+              "arguments": {
+                "country": "England"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "6d05804bb8d7-3264aacfcc5c",
+    "domain": "european_football_1",
+    "status": "success",
+    "error": "",
+    "duration_s": 1.9244984169999952,
+    "llm_calls": 3,
+    "input_tokens": 6373,
+    "output_tokens": 69,
+    "executed_tool_calls": 1,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 2,
+        "query": "How many football divisions does England have?",
+        "answer": "England has 5 football divisions.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_count_divisions_country",
+              "arguments": {
+                "country": "England"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+]

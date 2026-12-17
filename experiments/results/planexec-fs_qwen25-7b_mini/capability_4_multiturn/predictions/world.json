@@ -1,0 +1,120 @@
+[
+  {
+    "uuid": "486ea46224d1-9ada99972fd2",
+    "domain": "world",
+    "status": "success",
+    "error": "",
+    "duration_s": 21.880357000000004,
+    "llm_calls": 3,
+    "input_tokens": 7967,
+    "output_tokens": 191,
+    "executed_tool_calls": 1,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "List all the countries in Asia.",
+        "answer": "The countries in Asia are: Afghanistan, United Arab Emirates, Armenia, Azerbaijan, Bangladesh, Bahrain, Brunei, Bhutan, China, Cyprus, Georgia, Hong Kong, Indonesia, India, Iran, Iraq, Israel, Jordan, Japan, Kazakhstan, Kyrgyzstan, Cambodia, South Korea, Kuwait, Laos, Lebanon, Sri Lanka, Macao, Maldives, Myanmar, Mongolia, Malaysia, Nepal, Oman, Pakistan, Philippines, North Korea, Palestine, Qatar, Saudi Arabia, Singapore, Syria, Thailand, Tajikistan, Turkmenistan, East Timor, Turkey, Taiwan, Uzbekistan, Vietnam, and Yemen.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_countries_by_continent",
+              "arguments": {
+                "continent": "Asia"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "486ea46224d1-2ab24217a08e",
+    "domain": "world",
+    "status": "success",
+    "error": "",
+    "duration_s": 26.219722416999502,
+    "llm_calls": 4,
+    "input_tokens": 9591,
+    "output_tokens": 151,
+    "executed_tool_calls": 2,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "Which country was reported to have sold EU passports to individuals from the country with the largest surface area?",
+        "answer": "The results did not provide information about a country selling EU passports to individuals from the Russian Federation.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_largest_country_by_surface_area",
+              "arguments": {}
+            },
+            {
+              "name": "query_app_store",
+              "arguments": {
+                "n_results": 5,
+                "question": "Which country was reported to have sold EU passports to individuals from the Russian Federation?"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "486ea46224d1-0687c3259204",
+    "domain": "world",
+    "status": "success",
+    "error": "",
+    "duration_s": 33.583539541999926,
+    "llm_calls": 7,
+    "input_tokens": 18186,
+    "output_tokens": 519,
+    "executed_tool_calls": 4,
+    "failed_tool_calls": 1,
+    "repeated_tool_calls": 1,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "In countries with the form of government that was in place in the country with a surface area of 652090 from 1964 to 1973, what is the percentage of cities located in the district of England?",
+        "answer": "The tools did not return the information needed to determine the percentage of cities located in the district of England under a constitutional monarchy.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_district_smallest_surface_area",
+              "arguments": {
+                "country_surface_area": 652090,
+                "start_year": 1964,
+                "end_year": 1973
+              }
+            },
+            {
+              "name": "get_percentage_cities_in_district_by_government_form",
+              "arguments": {
+                "district": "\u2013",
+                "government_form": "Constitutional monarchy"
+              }
+            },
+            {
+              "name": "get_percentage_cities_in_district_by_government_form",
+              "arguments": {
+                "government_form": "Constitutional monarchy"
+              }
+            },
+            {
+              "name": "get_district_smallest_surface_area",
+              "arguments": {
+                "country_surface_area": 652090,
+                "start_year": 1964,
+                "end_year": 1973
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+]

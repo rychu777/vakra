@@ -1,0 +1,93 @@
+[
+  {
+    "uuid": "308738b8195d-d35b639f019f",
+    "domain": "hockey",
+    "status": "success",
+    "error": "",
+    "duration_s": 25.42381354200006,
+    "llm_calls": 3,
+    "input_tokens": 9660,
+    "output_tokens": 107,
+    "executed_tool_calls": 1,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 1,
+        "query": "Among the coaches who have taught teams from the NHL League, how many of them are from Canada?",
+        "answer": "Among the coaches who have taught teams from the NHL League, none are from Canada.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_count_coach_ids_by_team_and_birth_country",
+              "arguments": {
+                "team_name": "NHL",
+                "birth_country": "Canada"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "308738b8195d-67423699a5da",
+    "domain": "hockey",
+    "status": "success",
+    "error": "",
+    "duration_s": 25.52344045800055,
+    "llm_calls": 3,
+    "input_tokens": 9807,
+    "output_tokens": 96,
+    "executed_tool_calls": 1,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 1,
+        "query": "What is the percentage of American players among all the players who have gotten in the Hall of Fame?",
+        "answer": "The percentage of American players among all the players who have gotten in the Hall of Fame is 4.26%.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_percentage_hof_players_by_country",
+              "arguments": {
+                "birth_country": "USA"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "308738b8195d-90706320162f",
+    "domain": "hockey",
+    "status": "success",
+    "error": "",
+    "duration_s": 30.868829459001063,
+    "llm_calls": 3,
+    "input_tokens": 12234,
+    "output_tokens": 88,
+    "executed_tool_calls": 1,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 3,
+        "query": "How many goalies played for Calgary Flames?",
+        "answer": "36 goalies played for the Calgary Flames.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_count_distinct_goalies_team",
+              "arguments": {
+                "team_name": "Calgary Flames"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+]

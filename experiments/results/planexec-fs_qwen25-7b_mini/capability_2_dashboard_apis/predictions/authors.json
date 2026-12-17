@@ -1,0 +1,88 @@
+[
+  {
+    "uuid": "840942187214-f082aab96283",
+    "domain": "authors",
+    "status": "success",
+    "error": "",
+    "duration_s": 19.505146084000444,
+    "llm_calls": 3,
+    "input_tokens": 7818,
+    "output_tokens": 100,
+    "executed_tool_calls": 1,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "What is the ratio of author with affiliation and without affiliation?",
+        "answer": "The ratio of authors with affiliation is 40.51518156889593% and without affiliation is 59.48184431040764%.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_percentage_authors_without_affiliation",
+              "arguments": {}
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "840942187214-1d736b2af2bc",
+    "domain": "authors",
+    "status": "success",
+    "error": "",
+    "duration_s": 20.074919749999026,
+    "llm_calls": 3,
+    "input_tokens": 7807,
+    "output_tokens": 70,
+    "executed_tool_calls": 1,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "What is the title of the paper with the most authors?",
+        "answer": "The title of the paper with the most authors is \"Shock overshoots revisited\".",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_top_paper",
+              "arguments": {}
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "840942187214-4835e2be4997",
+    "domain": "authors",
+    "status": "success",
+    "error": "",
+    "duration_s": 19.589882917000068,
+    "llm_calls": 3,
+    "input_tokens": 7791,
+    "output_tokens": 110,
+    "executed_tool_calls": 1,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "What is the proportion of the papers that have the keyword \"cancer\"? Please provide a list of authors and their affiliations.",
+        "answer": "The proportion of papers containing the keyword \"cancer\" is approximately 0.000432%. The author listed is ADAM G. JONES, with no affiliation provided.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_keyword_proportion_and_author_details",
+              "arguments": {
+                "keyword": "cancer"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+]

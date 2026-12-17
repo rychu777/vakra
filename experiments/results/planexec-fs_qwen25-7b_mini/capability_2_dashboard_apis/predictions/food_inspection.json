@@ -1,0 +1,94 @@
+[
+  {
+    "uuid": "3683085b75b9-dad9655f36ea",
+    "domain": "food_inspection",
+    "status": "success",
+    "error": "",
+    "duration_s": 14.130747207998866,
+    "llm_calls": 3,
+    "input_tokens": 5567,
+    "output_tokens": 73,
+    "executed_tool_calls": 1,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "How many eateries are located in Hayward?",
+        "answer": "There are 0 eateries located in Hayward.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_business_count_by_city",
+              "arguments": {
+                "city": "Hayward"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "3683085b75b9-fbd926908b14",
+    "domain": "food_inspection",
+    "status": "success",
+    "error": "",
+    "duration_s": 3.670840875000067,
+    "llm_calls": 3,
+    "input_tokens": 5663,
+    "output_tokens": 104,
+    "executed_tool_calls": 1,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "How many eateries got highest inspection in 2013?",
+        "answer": "0 eateries got the highest inspection grade in 2013.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_business_count_by_inspection_year_and_type",
+              "arguments": {
+                "year": "2013",
+                "inspection_type": "highest"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "3683085b75b9-f4bb0746de51",
+    "domain": "food_inspection",
+    "status": "success",
+    "error": "",
+    "duration_s": 3.8573324579992914,
+    "llm_calls": 3,
+    "input_tokens": 5722,
+    "output_tokens": 117,
+    "executed_tool_calls": 1,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "How many of the businesses are located at 1825 POST St #223, San Francisco?",
+        "answer": "There are 0 businesses located at 1825 POST St #223, San Francisco.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_business_count_by_address_and_city",
+              "arguments": {
+                "address": "1825 POST St #223",
+                "city": "San Francisco"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+]

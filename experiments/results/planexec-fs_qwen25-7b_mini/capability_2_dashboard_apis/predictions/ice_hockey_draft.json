@@ -1,0 +1,94 @@
+[
+  {
+    "uuid": "d0d7be63ebc2-bb92532964fa",
+    "domain": "ice_hockey_draft",
+    "status": "success",
+    "error": "",
+    "duration_s": 16.17327316599949,
+    "llm_calls": 3,
+    "input_tokens": 5701,
+    "output_tokens": 106,
+    "executed_tool_calls": 1,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "Identify the name and position of the player who has committed the most rule violations.",
+        "answer": "The player who has committed the most rule violations, based on total penalty minutes over 7 years, is Martin Grenier.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_player_name_by_pim_and_games",
+              "arguments": {
+                "sum_7yr_GP": 7
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "d0d7be63ebc2-bb3c38056e5e",
+    "domain": "ice_hockey_draft",
+    "status": "success",
+    "error": "",
+    "duration_s": 3.800300666998737,
+    "llm_calls": 3,
+    "input_tokens": 5698,
+    "output_tokens": 109,
+    "executed_tool_calls": 1,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "What is the percentage of players who were born in Denmark and weight above 154 lbs?",
+        "answer": "The percentage of players who were born in Denmark and weigh above 154 lbs is approximately 32.24%.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_percentage_players_nation_weight",
+              "arguments": {
+                "nation": "Denmark",
+                "weight_lbs": 154
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "d0d7be63ebc2-344ee716fe48",
+    "domain": "ice_hockey_draft",
+    "status": "success",
+    "error": "",
+    "duration_s": 3.7801583750006102,
+    "llm_calls": 3,
+    "input_tokens": 5745,
+    "output_tokens": 116,
+    "executed_tool_calls": 1,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "How many players were born in 1982 and have a height above 182cm?",
+        "answer": "150 players were born in 1982 and have a height above 182cm.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_count_players_by_height_and_birthyear",
+              "arguments": {
+                "height_in_cm": 182,
+                "birth_year": "1982"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+]

@@ -1,0 +1,101 @@
+[
+  {
+    "uuid": "fe971e7f850a-3ec7894a7203",
+    "domain": "soccer_2016",
+    "status": "success",
+    "error": "",
+    "duration_s": 20.750090417001047,
+    "llm_calls": 4,
+    "input_tokens": 8385,
+    "output_tokens": 147,
+    "executed_tool_calls": 2,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 1,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "Is SuperSport Park located at Centurion?",
+        "answer": "The information provided does not contain the location of SuperSport Park.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_venue_name_by_match_id",
+              "arguments": {
+                "match_id": 12345
+              }
+            },
+            {
+              "name": "get_venue_name_by_match_id",
+              "arguments": {
+                "match_id": 12345
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "fe971e7f850a-52377108ce41",
+    "domain": "soccer_2016",
+    "status": "success",
+    "error": "",
+    "duration_s": 22.610904208999273,
+    "llm_calls": 3,
+    "input_tokens": 8061,
+    "output_tokens": 193,
+    "executed_tool_calls": 1,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "How many times did the matches were held in MA Chidambaram Stadium from 5/9/2009 to 8/8/2011?",
+        "answer": "The matches were held 16 times in MA Chidambaram Stadium from 5/9/2009 to 8/8/2011.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_match_count_by_venue_and_date_range",
+              "arguments": {
+                "venue_name": "MA Chidambaram Stadium",
+                "start_date": "2009-09-05",
+                "end_date": "2011-08-08"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "fe971e7f850a-268f886f9ef5",
+    "domain": "soccer_2016",
+    "status": "success",
+    "error": "",
+    "duration_s": 19.72374433299956,
+    "llm_calls": 3,
+    "input_tokens": 7770,
+    "output_tokens": 127,
+    "executed_tool_calls": 1,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "How many players have won at least 5 man of the match awards?",
+        "answer": "Based on the information provided, only one player, AM Rahane, has won at least 5 man of the match awards in the 2016 season.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_player_man_of_the_match_count_season",
+              "arguments": {
+                "man_of_the_match_count": 5,
+                "season_year": 2016
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+]

@@ -1,0 +1,130 @@
+[
+  {
+    "uuid": "486ea46224d1-4b9e89b76c74",
+    "domain": "world",
+    "status": "success",
+    "error": "",
+    "duration_s": 34.907380333999754,
+    "llm_calls": 7,
+    "input_tokens": 16139,
+    "output_tokens": 506,
+    "executed_tool_calls": 5,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "What is the language of the smallest population country?",
+        "answer": "The language of the smallest population country, Aruba, is Dutch.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "select_data_equal_to",
+              "arguments": {
+                "data_label": "retrieved_Country_1",
+                "key_name": "Country_Population",
+                "value": 103000
+              }
+            },
+            {
+              "name": "compute_data_argmin",
+              "arguments": {
+                "data_label": "filtered_Country_1",
+                "key_name": "CountryLanguage_Percentage",
+                "distinct": false
+              }
+            },
+            {
+              "name": "select_data_equal_to",
+              "arguments": {
+                "data_label": "filtered_Country_1",
+                "key_name": "CountryLanguage_Percentage",
+                "value": 5.3
+              }
+            },
+            {
+              "name": "select_data_equal_to",
+              "arguments": {
+                "data_label": "filtered_Country_2",
+                "key_name": "CountryLanguage_IsOfficial",
+                "value": "T"
+              }
+            },
+            {
+              "name": "select_data_like",
+              "arguments": {
+                "key_name": "CountryLanguage_Language",
+                "value": "%Dutch",
+                "data_label": "filtered_Country_3"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "486ea46224d1-b74e099538db",
+    "domain": "world",
+    "status": "success",
+    "error": "",
+    "duration_s": 5.605708249999225,
+    "llm_calls": 3,
+    "input_tokens": 3062,
+    "output_tokens": 111,
+    "executed_tool_calls": 1,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "What is the district of Zaanstad?",
+        "answer": "The district of Zaanstad is Noord-Holland.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "select_data_equal_to",
+              "arguments": {
+                "data_label": "retrieved_data_1",
+                "key_name": "Name",
+                "value": "Zaanstad"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "486ea46224d1-f123ade22cad",
+    "domain": "world",
+    "status": "success",
+    "error": "",
+    "duration_s": 6.836842832999537,
+    "llm_calls": 3,
+    "input_tokens": 3710,
+    "output_tokens": 117,
+    "executed_tool_calls": 1,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "What is the average surface area of all countries?",
+        "answer": "The average surface area of all countries in the dataset is 623,248.15 square kilometers.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "compute_data_mean",
+              "arguments": {
+                "data_label": "retrieved_data_1",
+                "key_name": "SurfaceArea",
+                "distinct": false
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+]

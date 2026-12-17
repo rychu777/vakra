@@ -1,0 +1,103 @@
+[
+  {
+    "uuid": "35a1befb81d1-94c5ea7ffcac",
+    "domain": "talkingdata",
+    "status": "success",
+    "error": "",
+    "duration_s": 27.825324584000555,
+    "llm_calls": 3,
+    "input_tokens": 10933,
+    "output_tokens": 95,
+    "executed_tool_calls": 1,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 1,
+        "query": "How many male users use the Galaxy Ace Plus model?",
+        "answer": "1 male user uses the Galaxy Ace Plus model.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_device_count_by_gender_and_model",
+              "arguments": {
+                "gender": "M",
+                "device_model": "Galaxy Ace Plus"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "35a1befb81d1-34afeed63f91",
+    "domain": "talkingdata",
+    "status": "success",
+    "error": "",
+    "duration_s": 30.09802820799996,
+    "llm_calls": 4,
+    "input_tokens": 12535,
+    "output_tokens": 167,
+    "executed_tool_calls": 2,
+    "failed_tool_calls": 1,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 1,
+        "query": "How many users who are under 30 years old use device model of Galaxy Note 2?",
+        "answer": "14717 users who are under 30 years old use the device model Galaxy Note 2.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_device_count_age_exclude_model_brand",
+              "arguments": {
+                "device_model": "Galaxy Note 2",
+                "age": 30
+              }
+            },
+            {
+              "name": "get_device_count_age_exclude_model_brand",
+              "arguments": {
+                "age": 30,
+                "device_model": "Galaxy Note 2",
+                "phone_brand": ""
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "35a1befb81d1-c3669f82fcdd",
+    "domain": "talkingdata",
+    "status": "success",
+    "error": "",
+    "duration_s": 28.67351691699878,
+    "llm_calls": 3,
+    "input_tokens": 11193,
+    "output_tokens": 112,
+    "executed_tool_calls": 1,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 2,
+        "query": "State the number of the \"\u9b45\u84ddNote 2\" users who are in the \"F29-32\" group.",
+        "answer": "The number of \"\u9b45\u84ddNote 2\" users who are in the \"F29-32\" group is 4628.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_gender_age_group_count",
+              "arguments": {
+                "gender": "F",
+                "group": "F29-32"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+]

@@ -1,0 +1,83 @@
+[
+  {
+    "uuid": "afabd538bbfe-be97c3ba89fc",
+    "domain": "music_tracker",
+    "query": "What are the tags of the release \"sugarhill gang\"?",
+    "all_tools": [
+      "aggregate_data",
+      "Calculator",
+      "concatenate_data",
+      "filter_data",
+      "retrieve_data",
+      "select_unique_values",
+      "sort_data",
+      "transform_data",
+      "get_data"
+    ],
+    "shortlisted_tools": [
+      "aggregate_data",
+      "Calculator",
+      "concatenate_data",
+      "filter_data",
+      "retrieve_data",
+      "select_unique_values",
+      "sort_data",
+      "transform_data",
+      "get_data"
+    ]
+  },
+  {
+    "uuid": "afabd538bbfe-434035933044",
+    "domain": "music_tracker",
+    "query": "How many releases by the artist michael jackson are tagged \"pop\"?",
+    "all_tools": [
+      "aggregate_data",
+      "Calculator",
+      "concatenate_data",
+      "filter_data",
+      "retrieve_data",
+      "select_unique_values",
+      "sort_data",
+      "transform_data",
+      "get_data"
+    ],
+    "shortlisted_tools": [
+      "aggregate_data",
+      "Calculator",
+      "concatenate_data",
+      "filter_data",
+      "retrieve_data",
+      "select_unique_values",
+      "sort_data",
+      "transform_data",
+      "get_data"
+    ]
+  },
+  {
+    "uuid": "afabd538bbfe-5de7380a680b",
+    "domain": "music_tracker",
+    "query": "Among id from 10 to 50. Which artist tagged as \"new.york\" has the most downloads?",
+    "all_tools": [
+      "aggregate_data",
+      "Calculator",
+      "concatenate_data",
+      "filter_data",
+      "retrieve_data",
+      "select_unique_values",
+      "sort_data",
+      "transform_data",
+      "get_data"
+    ],
+    "shortlisted_tools": [
+      "aggregate_data",
+      "Calculator",
+      "concatenate_data",
+      "filter_data",
+      "retrieve_data",
+      "select_unique_values",
+      "sort_data",
+      "transform_data",
+      "get_data"
+    ]
+  }
+]

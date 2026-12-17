@@ -1,0 +1,69 @@
+[
+  {
+    "uuid": "308738b8195d-f71f756e06b4",
+    "domain": "hockey",
+    "status": "success",
+    "error": "",
+    "duration_s": 54.49212516700027,
+    "llm_calls": 7,
+    "input_tokens": 23834,
+    "output_tokens": 521,
+    "executed_tool_calls": 5,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "List all players' given name who are good at both left and right hand and playing the forward position.",
+        "answer": "The given names of players who are good at both left and right hand and playing the forward position are Bo, Gary, and Jerry William.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "filter_data",
+              "arguments": {
+                "data_label": "retrieved_data_1",
+                "key_name": "pos",
+                "value": "F",
+                "condition": "equal_to"
+              }
+            },
+            {
+              "name": "filter_data",
+              "arguments": {
+                "data_label": "filtered_data_1",
+                "key_name": "shootCatch",
+                "value": "L",
+                "condition": "equal_to"
+              }
+            },
+            {
+              "name": "filter_data",
+              "arguments": {
+                "data_label": "filtered_data_1",
+                "key_name": "shootCatch",
+                "value": "R",
+                "condition": "equal_to"
+              }
+            },
+            {
+              "name": "concatenate_data",
+              "arguments": {
+                "data_label_1": "filtered_data_2",
+                "data_label_2": "filtered_data_3"
+              }
+            },
+            {
+              "name": "retrieve_data",
+              "arguments": {
+                "distinct": false,
+                "limit": -1,
+                "data_label": "concatenated_data_1",
+                "key_name": "nameGiven"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+]

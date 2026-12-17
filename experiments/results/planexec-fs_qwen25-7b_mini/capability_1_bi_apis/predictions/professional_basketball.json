@@ -1,0 +1,132 @@
+[
+  {
+    "uuid": "d14bbb0be92d-05915974f48a",
+    "domain": "professional_basketball",
+    "status": "success",
+    "error": "",
+    "duration_s": 35.704618832998676,
+    "llm_calls": 5,
+    "input_tokens": 14763,
+    "output_tokens": 305,
+    "executed_tool_calls": 3,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "Among the players from the NBL league, how many of them were born in Spencer?",
+        "answer": "Based on the data provided, there are no players from the NBL league born in Spencer.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "select_data_equal_to",
+              "arguments": {
+                "data_label": "retrieved_players_1",
+                "key_name": "players_teams_lgID",
+                "value": "NBL"
+              }
+            },
+            {
+              "name": "select_data_like",
+              "arguments": {
+                "data_label": "filtered_players_1",
+                "key_name": "players_birthCity",
+                "value": "Spencer%"
+              }
+            },
+            {
+              "name": "compute_data_count",
+              "arguments": {
+                "data_label": "filtered_players_1",
+                "key_name": "players_playerID",
+                "distinct": false
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "d14bbb0be92d-105a4916e551",
+    "domain": "professional_basketball",
+    "status": "success",
+    "error": "",
+    "duration_s": 9.137393457998769,
+    "llm_calls": 3,
+    "input_tokens": 3884,
+    "output_tokens": 144,
+    "executed_tool_calls": 1,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "What is the name of the team with the highest home lost rate?",
+        "answer": "The team with the highest home lost rate is the Buffalo Bisons, with 2 home losses.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "compute_data_argmax",
+              "arguments": {
+                "key_name": "homeLost",
+                "aggregation_operation": "homeWon",
+                "distinct": false,
+                "limit": 1,
+                "data_label": "retrieved_data_1"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "d14bbb0be92d-5cf6026b60bb",
+    "domain": "professional_basketball",
+    "status": "success",
+    "error": "",
+    "duration_s": 13.147465625001132,
+    "llm_calls": 5,
+    "input_tokens": 6299,
+    "output_tokens": 266,
+    "executed_tool_calls": 3,
+    "failed_tool_calls": 1,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "Which coach has the most 'won' than 'lost' in year '1988'?",
+        "answer": "The coach with the most 'won' games than 'lost' games in 1988 is 'adelmri01' with a difference of 6 wins more than losses.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "select_data_equal_to",
+              "arguments": {
+                "data_label": "retrieved_data_1",
+                "key_name": "year",
+                "value": 1988
+              }
+            },
+            {
+              "name": "compute_data_argmax",
+              "arguments": {
+                "data_label": "filtered_data_1",
+                "key_name": "won - lost",
+                "distinct": false
+              }
+            },
+            {
+              "name": "compute_data_argmax",
+              "arguments": {
+                "distinct": false,
+                "data_label": "filtered_data_1",
+                "key_name": "won"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+]

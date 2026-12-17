@@ -1,0 +1,108 @@
+[
+  {
+    "uuid": "adba6c0ec8a8-1b8764433cf9",
+    "domain": "university",
+    "status": "success",
+    "error": "",
+    "duration_s": 20.449057457999515,
+    "llm_calls": 4,
+    "input_tokens": 8213,
+    "output_tokens": 161,
+    "executed_tool_calls": 2,
+    "failed_tool_calls": 1,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "Among all universities, how many female students were there in 2011?",
+        "answer": "The information about the total number of female students in all universities in 2011 is not available.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_total_female_students_by_year_range",
+              "arguments": {
+                "end_year": 2011,
+                "start_year": 2011
+              }
+            },
+            {
+              "name": "get_total_female_students_by_year_range",
+              "arguments": {
+                "end_year": 2011,
+                "start_year": 2011,
+                "university_id": 1
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "adba6c0ec8a8-d09136447b8a",
+    "domain": "university",
+    "status": "success",
+    "error": "",
+    "duration_s": 4.740816958999858,
+    "llm_calls": 4,
+    "input_tokens": 8083,
+    "output_tokens": 117,
+    "executed_tool_calls": 2,
+    "failed_tool_calls": 1,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "In which year did university ID 1 have the most students?",
+        "answer": "University ID 1 had the most students in the year 2011.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_year_with_highest_students",
+              "arguments": {
+                "university_id": 1
+              }
+            },
+            {
+              "name": "get_year_with_highest_students",
+              "arguments": {
+                "university_id": 1,
+                "limit": 1
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "adba6c0ec8a8-8bf669d275ca",
+    "domain": "university",
+    "status": "success",
+    "error": "",
+    "duration_s": 3.496812499999578,
+    "llm_calls": 3,
+    "input_tokens": 7484,
+    "output_tokens": 74,
+    "executed_tool_calls": 1,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "Provide the country ID of Cyprus.",
+        "answer": "The country ID of Cyprus is 14.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_country_id_by_name",
+              "arguments": {
+                "country_name": "Cyprus"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+]

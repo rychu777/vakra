@@ -1,0 +1,90 @@
+[
+  {
+    "uuid": "bc9218680ed5-8f1b3b2e28ac",
+    "domain": "student_loan",
+    "status": "success",
+    "error": "",
+    "duration_s": 16.73979262499961,
+    "llm_calls": 3,
+    "input_tokens": 6942,
+    "output_tokens": 77,
+    "executed_tool_calls": 1,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "How many unemployed students still have payment due?",
+        "answer": "There are 0 unemployed students still having payment due.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_count_unemployed_no_payment_due",
+              "arguments": {
+                "bool_value": "neg"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "bc9218680ed5-f192cf4fee1a",
+    "domain": "student_loan",
+    "status": "success",
+    "error": "",
+    "duration_s": 17.13234362500043,
+    "llm_calls": 3,
+    "input_tokens": 6976,
+    "output_tokens": 100,
+    "executed_tool_calls": 1,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "Please provide a disability breakdown for each school.",
+        "answer": "The disability breakdown for each school is as follows: 24, 17, 8, 20, 28, 17.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_disabled_enrolled_count_by_school",
+              "arguments": {}
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "bc9218680ed5-f106a8266684",
+    "domain": "student_loan",
+    "status": "success",
+    "error": "",
+    "duration_s": 19.173185333998845,
+    "llm_calls": 4,
+    "input_tokens": 7360,
+    "output_tokens": 169,
+    "executed_tool_calls": 1,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "Among the students that filed for bankruptcy, how many of them have been enrolled in OCC?",
+        "answer": "Among the students that filed for bankruptcy, none of them have been enrolled in OCC.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_bankruptcy_enlisted_students",
+              "arguments": {
+                "organ": "OCC"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+]

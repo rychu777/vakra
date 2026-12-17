@@ -1,0 +1,133 @@
+[
+  {
+    "uuid": "2ffd766bcf59-07097c99681a",
+    "domain": "world_development_indicators",
+    "status": "success",
+    "error": "",
+    "duration_s": 31.397117124999568,
+    "llm_calls": 5,
+    "input_tokens": 12046,
+    "output_tokens": 256,
+    "executed_tool_calls": 3,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 1,
+    "output": [
+      {
+        "turn_id": 1,
+        "query": "How many countries in Europe & Central Asia uses Danish krone as its currency? List the full names of those coutnries.",
+        "answer": "3 countries in Europe & Central Asia use Danish krone as their currency. The full names of these countries are Faeroe Islands, Greenland, and Kingdom of Denmark.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_count_countries_by_region_currency",
+              "arguments": {
+                "currency_unit": "Danish krone",
+                "region": "Europe & Central Asia"
+              }
+            },
+            {
+              "name": "get_distinct_country_codes_names_by_currency_income_groups",
+              "arguments": {
+                "currency_unit": "Danish krone",
+                "income_group_1": "Europe & Central Asia",
+                "income_group_2": ""
+              }
+            },
+            {
+              "name": "get_distinct_country_codes_names_by_currency_income_groups",
+              "arguments": {
+                "currency_unit": "Danish krone",
+                "income_group_1": "Europe & Central Asia",
+                "income_group_2": ""
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "2ffd766bcf59-ffb520afd77b",
+    "domain": "world_development_indicators",
+    "status": "success",
+    "error": "",
+    "duration_s": 29.516035292001106,
+    "llm_calls": 3,
+    "input_tokens": 9297,
+    "output_tokens": 137,
+    "executed_tool_calls": 1,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "What are the years when countries have indicator name of \"Air transport, passengers carried\"? List the table name of these countries.",
+        "answer": "The years when countries have the indicator name \"Air transport, passengers carried\" are 1970, and the table names include various regions and countries such as Arab World, Caribbean small states, Central Europe and the Baltics, and many others including individual countries like Afghanistan, Algeria, Argentina, Australia, Austria, and more.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_distinct_years_table_names",
+              "arguments": {
+                "indicator_name": "Air transport, passengers carried"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "2ffd766bcf59-cc510edcf893",
+    "domain": "world_development_indicators",
+    "status": "success",
+    "error": "",
+    "duration_s": 31.1369414159999,
+    "llm_calls": 7,
+    "input_tokens": 19851,
+    "output_tokens": 264,
+    "executed_tool_calls": 4,
+    "failed_tool_calls": 2,
+    "repeated_tool_calls": 2,
+    "output": [
+      {
+        "turn_id": 1,
+        "query": "What is the average adolescent fertility rate of the country whose Alpha2Code is 1A over the years this indicator was calculated.",
+        "answer": "The indicator value for adolescent fertility rate of the country with Alpha2Code 1A could not be retrieved for any year.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_indicator_value",
+              "arguments": {
+                "indicator_name": "Adolescent fertility rate",
+                "country_name": "1A"
+              }
+            },
+            {
+              "name": "get_indicator_value",
+              "arguments": {
+                "indicator_name": "Adolescent fertility rate",
+                "country_name": "1A"
+              }
+            },
+            {
+              "name": "get_indicator_value",
+              "arguments": {
+                "indicator_name": "Adolescent fertility rate",
+                "country_name": "1A",
+                "year": 2020
+              }
+            },
+            {
+              "name": "get_indicator_value",
+              "arguments": {
+                "country_name": "1A",
+                "indicator_name": "Adolescent fertility rate",
+                "year": 2020
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+]

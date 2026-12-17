@@ -1,0 +1,99 @@
+[
+  {
+    "uuid": "1960f609e439-3a1b0a9c3535",
+    "domain": "codebase_comments",
+    "status": "success",
+    "error": "",
+    "duration_s": 36.90383858399946,
+    "llm_calls": 3,
+    "input_tokens": 10221,
+    "output_tokens": 89,
+    "executed_tool_calls": 1,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 1,
+        "query": "What is the percentage of solutions for the method that needs to be compiled in the English methods?",
+        "answer": "0.0% of the solutions for the method that needs to be compiled in the English methods.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_percentage_needs_compilation",
+              "arguments": {
+                "comment_is_xml": 0
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "1960f609e439-702e412fe31c",
+    "domain": "codebase_comments",
+    "status": "success",
+    "error": "",
+    "duration_s": 8.585783249998713,
+    "llm_calls": 3,
+    "input_tokens": 10420,
+    "output_tokens": 91,
+    "executed_tool_calls": 1,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 1,
+        "query": "How many English language codes whose comments for the method are in the XML format?",
+        "answer": "78.23% of the methods whose comments are in the XML format are in the English language.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_percentage_methods_by_language_xml_comments",
+              "arguments": {
+                "comment_is_xml": 1,
+                "lang": "en"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "1960f609e439-553d435522b4",
+    "domain": "codebase_comments",
+    "status": "success",
+    "error": "",
+    "duration_s": 9.93534499999987,
+    "llm_calls": 4,
+    "input_tokens": 12124,
+    "output_tokens": 227,
+    "executed_tool_calls": 2,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 1,
+        "query": "What are the \"en\" methods with solutions from repository \"1093\"",
+        "answer": "The tool calls did not return any \"en\" methods with solutions from the repository \"1093\".",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_repo_id_by_method_name",
+              "arguments": {
+                "method_name": "about box1 dispose"
+              }
+            },
+            {
+              "name": "get_repo_id_by_method_name",
+              "arguments": {
+                "method_name": "1093"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+]

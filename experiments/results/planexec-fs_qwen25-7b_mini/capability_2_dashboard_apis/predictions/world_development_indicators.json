@@ -1,0 +1,100 @@
+[
+  {
+    "uuid": "2ffd766bcf59-b740be56e944",
+    "domain": "world_development_indicators",
+    "status": "success",
+    "error": "",
+    "duration_s": 39.58426770799997,
+    "llm_calls": 4,
+    "input_tokens": 11520,
+    "output_tokens": 710,
+    "executed_tool_calls": 2,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 1,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "In the countries for which the latest trade data are from 2013, what was the GDP growth in 2014? List them in the ascending order of GDP.",
+        "answer": "The tools did not return any country names for which the latest trade data are from 2013.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_country_names_by_data_years",
+              "arguments": {
+                "latest_trade_data": 2013,
+                "latest_water_withdrawal_data": 0
+              }
+            },
+            {
+              "name": "get_country_names_by_data_years",
+              "arguments": {
+                "latest_water_withdrawal_data": 0,
+                "latest_trade_data": 2013
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "2ffd766bcf59-1d20582dd552",
+    "domain": "world_development_indicators",
+    "status": "success",
+    "error": "",
+    "duration_s": 22.443523791998814,
+    "llm_calls": 3,
+    "input_tokens": 8812,
+    "output_tokens": 110,
+    "executed_tool_calls": 1,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "Name the countries' long name with national accounts base year prior to 1980.",
+        "answer": "The tool results do not provide any countries with a national accounts base year prior to 1980.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_long_names_national_accounts_base_year",
+              "arguments": {
+                "base_year": "1980"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "2ffd766bcf59-5f116b56f691",
+    "domain": "world_development_indicators",
+    "status": "success",
+    "error": "",
+    "duration_s": 22.09900791600012,
+    "llm_calls": 3,
+    "input_tokens": 8868,
+    "output_tokens": 100,
+    "executed_tool_calls": 1,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "How many countries have notes on the indicator Stocks traded, turnover ratio of domestic shares?",
+        "answer": "0 countries have data on the indicator Stocks traded, turnover ratio of domestic shares.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_count_countries_by_indicator",
+              "arguments": {
+                "indicator_name": "Stocks traded, turnover ratio of domestic shares"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+]

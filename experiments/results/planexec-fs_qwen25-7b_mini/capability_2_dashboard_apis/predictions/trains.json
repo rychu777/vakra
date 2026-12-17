@@ -1,0 +1,102 @@
+[
+  {
+    "uuid": "3e2b8f7655a2-dd6ae3a32c24",
+    "domain": "trains",
+    "status": "success",
+    "error": "",
+    "duration_s": 7.221168082998702,
+    "llm_calls": 3,
+    "input_tokens": 2961,
+    "output_tokens": 74,
+    "executed_tool_calls": 1,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "How many cars are there on train no.1?",
+        "answer": "There are 4 cars on train no. 1.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_count_cars_by_train_id",
+              "arguments": {
+                "train_id": 1
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "3e2b8f7655a2-74cf3aa94f35",
+    "domain": "trains",
+    "status": "success",
+    "error": "",
+    "duration_s": 2.6921347089992196,
+    "llm_calls": 3,
+    "input_tokens": 3028,
+    "output_tokens": 92,
+    "executed_tool_calls": 1,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "How many cars on train no.1 have the roof open?",
+        "answer": "Train no.1 has 0 cars with the roof open.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_count_cars_by_train_id_and_roof",
+              "arguments": {
+                "train_id": 1,
+                "roof": "open"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "3e2b8f7655a2-e6fc31e78da4",
+    "domain": "trains",
+    "status": "success",
+    "error": "",
+    "duration_s": 4.010549208000157,
+    "llm_calls": 4,
+    "input_tokens": 3737,
+    "output_tokens": 136,
+    "executed_tool_calls": 2,
+    "failed_tool_calls": 1,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "How many trains with fully loaded head cars are running east?",
+        "answer": "The tool calls did not return the count of trains with fully loaded head cars running east.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_count_trains_direction_wheels_roof",
+              "arguments": {
+                "direction": "east",
+                "roof": "fully loaded"
+              }
+            },
+            {
+              "name": "get_count_trains_direction_wheels_roof",
+              "arguments": {
+                "direction": "east",
+                "roof": "fully loaded",
+                "wheels": 0
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+]

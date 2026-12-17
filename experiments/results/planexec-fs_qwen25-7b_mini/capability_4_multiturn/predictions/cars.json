@@ -1,0 +1,91 @@
+[
+  {
+    "uuid": "1f58b1e965af-e28216989077",
+    "domain": "cars",
+    "status": "success",
+    "error": "",
+    "duration_s": 27.148770332998538,
+    "llm_calls": 3,
+    "input_tokens": 7842,
+    "output_tokens": 432,
+    "executed_tool_calls": 1,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 1,
+        "query": "Please list all the years in which the car model Chevrolet Impala was introduced in the market.",
+        "answer": "The car model Chevrolet Impala was introduced in the market in 1970.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_model_year_by_car_name",
+              "arguments": {
+                "car_name": "chevrolet impala"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "1f58b1e965af-46a5541c9d98",
+    "domain": "cars",
+    "status": "success",
+    "error": "",
+    "duration_s": 3.443493665999995,
+    "llm_calls": 2,
+    "input_tokens": 6377,
+    "output_tokens": 26,
+    "executed_tool_calls": 0,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 1,
+        "query": "How many times was Ford Maverick introduced to the market?",
+        "answer": "The information provided does not include the number of times Ford Maverick was introduced to the market.",
+        "sequence": {
+          "tool_call": []
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "1f58b1e965af-f563ce962fd3",
+    "domain": "cars",
+    "status": "success",
+    "error": "",
+    "duration_s": 14.765193584000372,
+    "llm_calls": 4,
+    "input_tokens": 7025,
+    "output_tokens": 463,
+    "executed_tool_calls": 2,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "Which car models were produced by the country that made the most expensive car in 1970?",
+        "answer": "The car models produced by the USA in 1970 include: chevrolet chevelle malibu, buick skylark 320, plymouth satellite, amc rebel sst, ford torino, ford galaxie 500, chevrolet impala, plymouth fury iii, pontiac catalina, amc ambassador dpl, dodge challenger se, plymouth 'cuda 340, chevrolet monte carlo, buick estate wagon (sw), toyota corona mark ii, plymouth duster, amc hornet, ford maverick, datsun pl510, volkswagen 1131 deluxe sedan, peugeot 504, audi 100 ls, saab 99e, bmw 2002, amc gremlin, ford f250, chevy c20, dodge d200, hi 1200d, datsun pl510, amc gremlin, chevrolet chevelle malibu, chevrolet impala, ford galaxie 500, plymouth fury iii, chevrolet impala, pontiac catalina, plymouth fury iii, ford galaxie 500, amc hornet, ford maverick, plymouth duster, chevrolet impala, amc gremlin, plymouth duster, ford maverick, amc hornet, ford maverick, p",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_country_by_highest_horsepower",
+              "arguments": {
+                "model_year": "1970"
+              }
+            },
+            {
+              "name": "get_car_names_by_model_year",
+              "arguments": {
+                "model_year": 1970
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+]

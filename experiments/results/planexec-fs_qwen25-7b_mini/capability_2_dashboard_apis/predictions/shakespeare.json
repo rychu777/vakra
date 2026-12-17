@@ -1,0 +1,93 @@
+[
+  {
+    "uuid": "ac8f8d8803cd-80937b269db6",
+    "domain": "shakespeare",
+    "status": "success",
+    "error": "",
+    "duration_s": 16.36435345799873,
+    "llm_calls": 3,
+    "input_tokens": 6086,
+    "output_tokens": 105,
+    "executed_tool_calls": 1,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "What is the description for the character mentioned in paragraph No.640171?",
+        "answer": "The description for the character mentioned in paragraph No. 640171 is \"retainer of Northumberland\".",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_character_description",
+              "arguments": {
+                "paragraph_id": "640171"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "ac8f8d8803cd-d01137840794",
+    "domain": "shakespeare",
+    "status": "success",
+    "error": "",
+    "duration_s": 4.60078083299959,
+    "llm_calls": 3,
+    "input_tokens": 6169,
+    "output_tokens": 112,
+    "executed_tool_calls": 1,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "How many chapters have the name Gratiano as a character for \"friend to Antonio and Bassiano\"?",
+        "answer": "The character Gratiano, described as a friend to Antonio and Bassiano, appears in 8 chapters.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_chapter_count_by_character_description",
+              "arguments": {
+                "char_name": "Gratiano",
+                "description": "friend to Antonio and Bassiano"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "ac8f8d8803cd-a5b897103806",
+    "domain": "shakespeare",
+    "status": "success",
+    "error": "",
+    "duration_s": 4.74621791699974,
+    "llm_calls": 3,
+    "input_tokens": 6284,
+    "output_tokens": 121,
+    "executed_tool_calls": 1,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "Give the character's ID of the character that said the paragraph \"O my poor brother! and so perchance may he be.\"",
+        "answer": "The character's ID of the character that said the paragraph \"O my poor brother! and so perchance may he be.\" is 1238.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_character_id_by_plain_text",
+              "arguments": {
+                "plain_text": "O my poor brother! and so perchance may he be."
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+]

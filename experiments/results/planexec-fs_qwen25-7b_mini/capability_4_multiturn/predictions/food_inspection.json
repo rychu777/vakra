@@ -1,0 +1,115 @@
+[
+  {
+    "uuid": "3683085b75b9-51befb6c92ed",
+    "domain": "food_inspection",
+    "status": "success",
+    "error": "",
+    "duration_s": 22.385068832998513,
+    "llm_calls": 3,
+    "input_tokens": 8568,
+    "output_tokens": 155,
+    "executed_tool_calls": 1,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 1,
+        "query": "How many low risk violations were found in the inspection on 2014/1/14 for Tiramisu Kitchen?",
+        "answer": "There were 2 low risk violations found in the inspection on 2014/1/14 for Tiramisu Kitchen.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_violation_count_by_date_business_name_risk_category",
+              "arguments": {
+                "date": "2014-01-14",
+                "business_name": "Tiramisu Kitchen",
+                "risk_category": "Low Risk"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "3683085b75b9-177a015c1438",
+    "domain": "food_inspection",
+    "status": "success",
+    "error": "",
+    "duration_s": 11.537110375000339,
+    "llm_calls": 4,
+    "input_tokens": 9632,
+    "output_tokens": 164,
+    "executed_tool_calls": 2,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 1,
+    "output": [
+      {
+        "turn_id": 1,
+        "query": "How many kinds of violations did \"Stacks Restaurant\" have on 2016/10/4?",
+        "answer": "Stacks Restaurant had no violations on 2016/10/4.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_distinct_violation_descriptions_by_risk_business",
+              "arguments": {
+                "risk_category": "",
+                "business_name": "Stacks Restaurant"
+              }
+            },
+            {
+              "name": "get_distinct_violation_descriptions_by_risk_business",
+              "arguments": {
+                "business_name": "Stacks Restaurant",
+                "risk_category": ""
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "3683085b75b9-d019c56c919c",
+    "domain": "food_inspection",
+    "status": "success",
+    "error": "",
+    "duration_s": 14.278222416000062,
+    "llm_calls": 6,
+    "input_tokens": 17260,
+    "output_tokens": 218,
+    "executed_tool_calls": 3,
+    "failed_tool_calls": 2,
+    "repeated_tool_calls": 1,
+    "output": [
+      {
+        "turn_id": 2,
+        "query": "What is the average scores of Tiramisu Kitchen in all inspections?",
+        "answer": "The average score of Tiramisu Kitchen in all inspections is 0.0113.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_average_inspection_score",
+              "arguments": {
+                "business_name": "Tiramisu Kitchen"
+              }
+            },
+            {
+              "name": "get_average_inspection_score",
+              "arguments": {
+                "business_name": "Tiramisu Kitchen"
+              }
+            },
+            {
+              "name": "get_average_inspection_score",
+              "arguments": {
+                "business_name": "Tiramisu Kitchen",
+                "inspection_type": "Routine - Unscheduled"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+]

@@ -1,0 +1,109 @@
+[
+  {
+    "uuid": "ee275d64dafc-75d4ffea01e6",
+    "domain": "restaurant",
+    "status": "success",
+    "error": "",
+    "duration_s": 25.072882124999524,
+    "llm_calls": 7,
+    "input_tokens": 15166,
+    "output_tokens": 393,
+    "executed_tool_calls": 3,
+    "failed_tool_calls": 3,
+    "repeated_tool_calls": 2,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "How many restaurants in the city of Richmond serve Mediterranean food?",
+        "answer": "The tool calls failed due to a required field missing in the input. Therefore, I cannot provide the number of restaurants in the city of Richmond that serve Mediterranean food.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_count_restaurants_by_city_foodtype_street",
+              "arguments": {
+                "food_type": "mediterranean",
+                "city": "richmond"
+              }
+            },
+            {
+              "name": "get_count_restaurants_by_city_foodtype_street",
+              "arguments": {
+                "city": "richmond",
+                "food_type": "mediterranean"
+              }
+            },
+            {
+              "name": "get_count_restaurants_by_city_foodtype_street",
+              "arguments": {
+                "city": "richmond",
+                "food_type": "mediterranean"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "ee275d64dafc-a73877eaf7d5",
+    "domain": "restaurant",
+    "status": "success",
+    "error": "",
+    "duration_s": 4.116072583999994,
+    "llm_calls": 3,
+    "input_tokens": 6539,
+    "output_tokens": 111,
+    "executed_tool_calls": 1,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "How many restaurants can we find at number 871 on its street?",
+        "answer": "We can find 0 restaurants at number 871 on its street.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_count_restaurants_by_street_review_city",
+              "arguments": {
+                "street_name": "its street",
+                "review": 871,
+                "city": ""
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "ee275d64dafc-47830e5957e0",
+    "domain": "restaurant",
+    "status": "success",
+    "error": "",
+    "duration_s": 3.2206499589992745,
+    "llm_calls": 3,
+    "input_tokens": 6481,
+    "output_tokens": 88,
+    "executed_tool_calls": 1,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "What is the percentage of restaurants in the Bay Area region that scored over 4 for the review rating?",
+        "answer": "0.0% of restaurants in the Bay Area region scored over 4 for the review rating.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_percentage_restaurants_by_region",
+              "arguments": {
+                "region": "Bay Area"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+]

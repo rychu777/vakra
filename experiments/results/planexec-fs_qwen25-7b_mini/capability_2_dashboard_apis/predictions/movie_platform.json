@@ -1,0 +1,125 @@
+[
+  {
+    "uuid": "31d9743578dc-5f47ab3ced9f",
+    "domain": "movie_platform",
+    "status": "success",
+    "error": "",
+    "duration_s": 40.50304862499979,
+    "llm_calls": 3,
+    "input_tokens": 8312,
+    "output_tokens": 102,
+    "executed_tool_calls": 1,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "What is the average rating for movie titled 'When Will I Be Loved'?",
+        "answer": "The average rating for the movie 'When Will I Be Loved' is 2.70.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_average_rating_by_movie_title",
+              "arguments": {
+                "movie_title": "When Will I Be Loved"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "31d9743578dc-bcc6c0d9ae8e",
+    "domain": "movie_platform",
+    "status": "success",
+    "error": "",
+    "duration_s": 38.334676250000484,
+    "llm_calls": 5,
+    "input_tokens": 10035,
+    "output_tokens": 328,
+    "executed_tool_calls": 3,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 1,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "What is the average number of movies added to the lists of user 8516503? Give the user profile image URL on Mubi.",
+        "answer": "The average number of movies added to the lists of user 8516503 is 30.6. There is no user profile image URL available for this user.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_user_list_movie_number_top_ratings",
+              "arguments": {
+                "user_id": 8516503
+              }
+            },
+            {
+              "name": "get_user_avatar_image_url",
+              "arguments": {
+                "user_id": 8516503,
+                "rating_score": 5,
+                "rating_date_utc": "2023-10-01 12:00:00"
+              }
+            },
+            {
+              "name": "get_user_avatar_image_url",
+              "arguments": {
+                "rating_score": 5,
+                "user_id": 8516503,
+                "rating_date_utc": "2023-10-01 12:00:00"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "31d9743578dc-6a6f5db092d3",
+    "domain": "movie_platform",
+    "status": "success",
+    "error": "",
+    "duration_s": 36.99590412499856,
+    "llm_calls": 5,
+    "input_tokens": 15470,
+    "output_tokens": 271,
+    "executed_tool_calls": 3,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 1,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "What's of rating on the movie \"Innocence Unprotected\" by the user who created the movie list \"250 Favourite Films\"?",
+        "answer": "The tools did not return any rating information for the movie \"Innocence Unprotected\" by the user who created the movie list \"250 Favourite Films\".",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_user_ids_movie_critic_comments",
+              "arguments": {
+                "movie_title": "Innocence Unprotected",
+                "critic_comments": 0
+              }
+            },
+            {
+              "name": "get_rating_url_user_movie",
+              "arguments": {
+                "user_id": 44723538,
+                "movie_title": "Innocence Unprotected",
+                "rating_score": 0
+              }
+            },
+            {
+              "name": "get_rating_url_user_movie",
+              "arguments": {
+                "rating_score": 0,
+                "user_id": 44723538,
+                "movie_title": "Innocence Unprotected"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+]

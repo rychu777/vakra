@@ -1,0 +1,91 @@
+[
+  {
+    "uuid": "1f58b1e965af-7368e2593fe0",
+    "domain": "cars",
+    "status": "success",
+    "error": "",
+    "duration_s": 14.018291207999937,
+    "llm_calls": 3,
+    "input_tokens": 5611,
+    "output_tokens": 100,
+    "executed_tool_calls": 1,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "What is the maximum acceleration of a car with price over $40000?",
+        "answer": "The maximum acceleration for a car with a price over $40000 is 21.7 m/s\u00b2.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_max_acceleration_by_price",
+              "arguments": {
+                "min_price": 40000
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "1f58b1e965af-11e88a5e4d8d",
+    "domain": "cars",
+    "status": "success",
+    "error": "",
+    "duration_s": 4.4578243750002,
+    "llm_calls": 3,
+    "input_tokens": 5632,
+    "output_tokens": 76,
+    "executed_tool_calls": 1,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "How many cylinders does the cheapest car have?",
+        "answer": "The cheapest car has 8 cylinders.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_cheapest_car_details",
+              "arguments": {}
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "1f58b1e965af-c68fbb32a417",
+    "domain": "cars",
+    "status": "success",
+    "error": "",
+    "duration_s": 3.604264665998926,
+    "llm_calls": 3,
+    "input_tokens": 5444,
+    "output_tokens": 100,
+    "executed_tool_calls": 1,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "How many American cars have an acceleration time of less than 12 seconds?",
+        "answer": "49 American cars have an acceleration time of less than 12 seconds.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_count_by_country_and_acceleration",
+              "arguments": {
+                "country": "USA",
+                "max_acceleration": 12
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+]

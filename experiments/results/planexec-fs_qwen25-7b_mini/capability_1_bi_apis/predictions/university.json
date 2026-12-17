@@ -1,0 +1,178 @@
+[
+  {
+    "uuid": "adba6c0ec8a8-ffa0a3c03830",
+    "domain": "university",
+    "status": "success",
+    "error": "",
+    "duration_s": 37.07177441699969,
+    "llm_calls": 9,
+    "input_tokens": 17494,
+    "output_tokens": 683,
+    "executed_tool_calls": 6,
+    "failed_tool_calls": 2,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "What is the student population of the university that scored 98 in 2013?",
+        "answer": "The student population of the university that scored 98 in 2013 is 19919, 18334, and 21908.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "filter_data",
+              "arguments": {
+                "condition": "equal_to",
+                "data_label": "retrieved_university_1",
+                "key_name": "university_ranking_year_year",
+                "value": 2013
+              }
+            },
+            {
+              "name": "filter_data",
+              "arguments": {
+                "condition": "equal_to",
+                "data_label": "filtered_university_1",
+                "key_name": "university_ranking_year_score",
+                "value": 98
+              }
+            },
+            {
+              "name": "retrieve_data",
+              "arguments": {
+                "data_label": "filtered_university_2",
+                "key_name": "university_year_num_students",
+                "distinct": false,
+                "limit": -1
+              }
+            },
+            {
+              "name": "Calculator",
+              "arguments": {
+                "input_1": "university_year_num_students",
+                "operation": ""
+              }
+            },
+            {
+              "name": "Calculator",
+              "arguments": {
+                "input_1": "university_year_num_students"
+              }
+            },
+            {
+              "name": "retrieve_data",
+              "arguments": {
+                "data_label": "retrieved_university_2",
+                "key_name": "university_year_num_students",
+                "distinct": false,
+                "limit": -1
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "adba6c0ec8a8-29eaf602bbeb",
+    "domain": "university",
+    "status": "success",
+    "error": "",
+    "duration_s": 15.288997125000606,
+    "llm_calls": 5,
+    "input_tokens": 6196,
+    "output_tokens": 355,
+    "executed_tool_calls": 3,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "How many universities had above 30% of international students in 2013?",
+        "answer": "31 universities had above 30% of international students in 2013.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "filter_data",
+              "arguments": {
+                "data_label": "retrieved_university_1",
+                "key_name": "year",
+                "value": 2013,
+                "condition": "equal_to"
+              }
+            },
+            {
+              "name": "filter_data",
+              "arguments": {
+                "data_label": "filtered_university_1",
+                "key_name": "pct_international_students",
+                "value": 30,
+                "condition": "greater_than"
+              }
+            },
+            {
+              "name": "aggregate_data",
+              "arguments": {
+                "distinct": false,
+                "limit": -1,
+                "data_label": "filtered_university_2",
+                "key_name": "university_id",
+                "aggregation_operation": "count"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "adba6c0ec8a8-41cf82e9a021",
+    "domain": "university",
+    "status": "success",
+    "error": "",
+    "duration_s": 16.70079533399985,
+    "llm_calls": 5,
+    "input_tokens": 6441,
+    "output_tokens": 368,
+    "executed_tool_calls": 3,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "List the countries of universities that scored 70 and below in 2016.",
+        "answer": "The countries of universities that scored 70 and below in 2016 are the United States of America and the United Kingdom.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "filter_data",
+              "arguments": {
+                "condition": "less_than_or_equal_to",
+                "data_label": "retrieved_university_1",
+                "key_name": "university_ranking_year_score",
+                "value": 70
+              }
+            },
+            {
+              "name": "filter_data",
+              "arguments": {
+                "key_name": "university_ranking_year_year",
+                "value": 2016,
+                "condition": "equal_to",
+                "data_label": "retrieved_university_1"
+              }
+            },
+            {
+              "name": "retrieve_data",
+              "arguments": {
+                "data_label": "filtered_university_1",
+                "key_name": "country_country_name",
+                "distinct": true,
+                "limit": -1
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+]

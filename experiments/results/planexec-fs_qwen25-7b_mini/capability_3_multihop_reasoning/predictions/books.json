@@ -1,0 +1,106 @@
+[
+  {
+    "uuid": "6e317bcd6839-a8d331bb95c6",
+    "domain": "books",
+    "status": "success",
+    "error": "",
+    "duration_s": 20.78142300000036,
+    "llm_calls": 4,
+    "input_tokens": 8074,
+    "output_tokens": 169,
+    "executed_tool_calls": 2,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "What is the percentage of books published by Ace Books that are in the language of the first two published books?",
+        "answer": "The percentage of books published by Ace Books that are in the language of the first two published books (English) is 62.5%.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_language_names_by_publication_date",
+              "arguments": {}
+            },
+            {
+              "name": "get_language_proportion_by_publisher",
+              "arguments": {
+                "publisher_name": "Ace Books",
+                "language_name": "English"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "6e317bcd6839-36bfd18cd932",
+    "domain": "books",
+    "status": "success",
+    "error": "",
+    "duration_s": 21.950119541001186,
+    "llm_calls": 4,
+    "input_tokens": 8224,
+    "output_tokens": 183,
+    "executed_tool_calls": 2,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "How many orders did Marcelia Goering place in 2021 that uses the shipping method preferred by customers the most?",
+        "answer": "Marcelia Goering placed 2 orders in 2021 that used the most preferred shipping method by customers, which is Priority.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_most_used_shipping_method",
+              "arguments": {
+                "year": 2021
+              }
+            },
+            {
+              "name": "get_order_count_by_customer_shipping_year",
+              "arguments": {
+                "first_name": "Marcelia",
+                "last_name": "Goering",
+                "method_name": "Priority",
+                "order_year": "2021"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "6e317bcd6839-bb5cd23fe129",
+    "domain": "books",
+    "status": "success",
+    "error": "",
+    "duration_s": 18.721710125000754,
+    "llm_calls": 3,
+    "input_tokens": 7224,
+    "output_tokens": 100,
+    "executed_tool_calls": 1,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "How many books are written in the same language as the book with id 1405?",
+        "answer": "The number of books written in the same language (English) as the book with id 1405 cannot be determined with the given information.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_language_by_book_id",
+              "arguments": {
+                "book_id": 1405
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+]

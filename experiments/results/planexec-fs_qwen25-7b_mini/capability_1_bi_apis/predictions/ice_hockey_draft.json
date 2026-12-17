@@ -1,0 +1,130 @@
+[
+  {
+    "uuid": "d0d7be63ebc2-f467c8ea44a0",
+    "domain": "ice_hockey_draft",
+    "status": "success",
+    "error": "",
+    "duration_s": 26.33325354199951,
+    "llm_calls": 5,
+    "input_tokens": 11447,
+    "output_tokens": 330,
+    "executed_tool_calls": 3,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "How many right-shooted players have a height of 5'7''?",
+        "answer": "There are 125 right-shooted players with a height of 5'7'' (6'1\" in inches).",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "select_data_equal_to",
+              "arguments": {
+                "data_label": "retrieved_PlayerInfo_1",
+                "key_name": "PlayerInfo_shoots",
+                "value": "R"
+              }
+            },
+            {
+              "name": "select_data_equal_to",
+              "arguments": {
+                "data_label": "filtered_PlayerInfo_1",
+                "key_name": "height_info_height_in_inch",
+                "value": "6'1\""
+              }
+            },
+            {
+              "name": "compute_data_count",
+              "arguments": {
+                "data_label": "filtered_PlayerInfo_2",
+                "key_name": "PlayerInfo_ELITEID",
+                "distinct": false
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "d0d7be63ebc2-f2d497655076",
+    "domain": "ice_hockey_draft",
+    "status": "success",
+    "error": "",
+    "duration_s": 22.40521291600089,
+    "llm_calls": 4,
+    "input_tokens": 8875,
+    "output_tokens": 274,
+    "executed_tool_calls": 2,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "Who is the most valuable player who played in the 2000-2001 season of the International league?",
+        "answer": "The most valuable player who played in the 2000-2001 season of the International League is Charlie Stephens and Jeremy Van Hoof, but since the tool returned a single value, we can only definitively state that Charlie Stephens had the highest CSS rank among the players in that season.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "select_data_like",
+              "arguments": {
+                "data_label": "retrieved_SeasonStatus_1",
+                "key_name": "SeasonStatus_SEASON",
+                "value": "2000-2001"
+              }
+            },
+            {
+              "name": "compute_data_argmax",
+              "arguments": {
+                "data_label": "filtered_SeasonStatus_1",
+                "key_name": "PlayerInfo_CSS_rank",
+                "distinct": false
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "d0d7be63ebc2-36564dc91f62",
+    "domain": "ice_hockey_draft",
+    "status": "success",
+    "error": "",
+    "duration_s": 21.806639667000127,
+    "llm_calls": 4,
+    "input_tokens": 8835,
+    "output_tokens": 262,
+    "executed_tool_calls": 2,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "Who has played the most game plays in the 2000-2001 season of the International league?",
+        "answer": "The data provided does not contain the specific information about who played the most games in the 2000-2001 season of the International league. The results are for the OHL league, not the International league as specified in the question.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "select_data_equal_to",
+              "arguments": {
+                "data_label": "retrieved_SeasonStatus_1",
+                "key_name": "SeasonStatus_SEASON",
+                "value": "2000-2001"
+              }
+            },
+            {
+              "name": "compute_data_sum",
+              "arguments": {
+                "distinct": false,
+                "data_label": "filtered_SeasonStatus_1",
+                "key_name": "SeasonStatus_GP"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+]

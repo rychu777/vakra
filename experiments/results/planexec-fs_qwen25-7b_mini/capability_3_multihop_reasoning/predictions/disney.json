@@ -1,0 +1,102 @@
+[
+  {
+    "uuid": "34a533dfd727-ef7e1fe67b5b",
+    "domain": "disney",
+    "status": "success",
+    "error": "",
+    "duration_s": 53.98519424999904,
+    "llm_calls": 2,
+    "input_tokens": 24310,
+    "output_tokens": 190,
+    "executed_tool_calls": 1,
+    "failed_tool_calls": 1,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "Who is the director of the movie which was released on 2007/3/30 and has Taran as the main character?",
+        "answer": "It seems there was an error with the function call. The `start_year` and `end_year` parameters should be strings representing the year in 'YYYY' format. Let's try again with the correct format:\n\n",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_director_highest_grossing_movie",
+              "arguments": {
+                "start_year": 2007,
+                "end_year": 2007
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "34a533dfd727-c06bcadae456",
+    "domain": "disney",
+    "status": "success",
+    "error": "",
+    "duration_s": 7.545642291001059,
+    "llm_calls": 4,
+    "input_tokens": 7364,
+    "output_tokens": 134,
+    "executed_tool_calls": 2,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "How many movies did the most productive director direct?",
+        "answer": "The most productive director, Wolfgang Reitherman, directed 7 movies.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_top_director",
+              "arguments": {}
+            },
+            {
+              "name": "get_count_movies_by_director",
+              "arguments": {
+                "director": "Wolfgang Reitherman"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "34a533dfd727-8e51165aed40",
+    "domain": "disney",
+    "status": "success",
+    "error": "",
+    "duration_s": 6.438666000000012,
+    "llm_calls": 4,
+    "input_tokens": 7468,
+    "output_tokens": 168,
+    "executed_tool_calls": 2,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "Among the movies directed by the director of Disney's lowest grossing movie, how many of them are Comedies?",
+        "answer": "Among the movies directed by Wolfgang Reitherman, the director of Disney's lowest grossing movie, there is 1 Comedy.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_director_lowest_total_gross",
+              "arguments": {}
+            },
+            {
+              "name": "get_movie_count_by_director_genre",
+              "arguments": {
+                "director": "Wolfgang Reitherman",
+                "genre": "Comedy"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+]

@@ -1,0 +1,120 @@
+[
+  {
+    "uuid": "34a533dfd727-f8923fcafcc8",
+    "domain": "disney",
+    "status": "success",
+    "error": "",
+    "duration_s": 26.11251129199991,
+    "llm_calls": 6,
+    "input_tokens": 8891,
+    "output_tokens": 398,
+    "executed_tool_calls": 4,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 1,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "Which song is associated with the most popular Disney movie in 1970s?",
+        "answer": "The tool results do not provide information about the most popular Disney movie in the 1970s or its associated song.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_top_song_by_decade",
+              "arguments": {
+                "start_year": 1970,
+                "end_year": 1979
+              }
+            },
+            {
+              "name": "get_movie_count_by_genre",
+              "arguments": {
+                "genre": "Disney movie"
+              }
+            },
+            {
+              "name": "get_voice_actors_by_director_release_date",
+              "arguments": {
+                "director": "Walt Disney",
+                "release_date": "December 21, 1970"
+              }
+            },
+            {
+              "name": "get_voice_actors_by_director_release_date",
+              "arguments": {
+                "director": "Walt Disney",
+                "release_date": "December 21, 1970"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "34a533dfd727-9c0aaa8c0d55",
+    "domain": "disney",
+    "status": "success",
+    "error": "",
+    "duration_s": 4.880463499999678,
+    "llm_calls": 4,
+    "input_tokens": 7065,
+    "output_tokens": 141,
+    "executed_tool_calls": 2,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 1,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "Who is the hero character of the Disney movie directed by Will Finn?",
+        "answer": "The hero character of the Disney movie directed by Will Finn is Maggie.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_hero_by_director",
+              "arguments": {
+                "director": "Will Finn"
+              }
+            },
+            {
+              "name": "get_hero_by_director",
+              "arguments": {
+                "director": "Will Finn"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "34a533dfd727-eaedc68f2e0e",
+    "domain": "disney",
+    "status": "success",
+    "error": "",
+    "duration_s": 4.430070750000596,
+    "llm_calls": 3,
+    "input_tokens": 6732,
+    "output_tokens": 132,
+    "executed_tool_calls": 1,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "Determine Disney's total box office gross between 2010 and 2016.",
+        "answer": "Disney's total box office gross between 2010 and 2016 was $3,231,850,000.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_total_revenue_between_years",
+              "arguments": {
+                "start_year": 2010,
+                "end_year": 2016
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+]

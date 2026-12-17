@@ -1,0 +1,90 @@
+[
+  {
+    "uuid": "35a1befb81d1-98babf289f5d",
+    "domain": "talkingdata",
+    "status": "success",
+    "error": "",
+    "duration_s": 36.91207320899957,
+    "llm_calls": 3,
+    "input_tokens": 10344,
+    "output_tokens": 582,
+    "executed_tool_calls": 1,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "Please list the IDs of the events happened on all the vivo devices.",
+        "answer": "The IDs of the events happened on all the vivo devices are as follows: \n4, 22, 30, 37, 128, 150, 195, 236, 241, 302, 365, 374, 383, 384, 385, 409, 430, 445, 475, 537, 539, 584, 619, 685, 686, 693, 723, 776, 785, 786, 802, 832, 849, 895, 903, 908, 920, 922, 923, 977, 982, 1010, 1019, 1063, 1080, 1146, 1167, 1188, 1191, 1243, 1270, 1323, 1351, 1394, 1408, 1425, 1447, 1450, 1453, 1458, 1618, 1636, 1708, 1723, 1735, 1796, 1801, 1819, 1833, 1873, 1888, 1912, 1944, 1960, 1962, 1994, 2001, 2002, 2083, 2111, 2112, 2149, 2191, 2194, 2219, 2232, 2236, 2254, 2256, 2286, 24",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_event_ids_by_phone_brand",
+              "arguments": {
+                "phone_brand": "vivo"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "35a1befb81d1-914a858effa6",
+    "domain": "talkingdata",
+    "status": "success",
+    "error": "",
+    "duration_s": 20.70682633300021,
+    "llm_calls": 3,
+    "input_tokens": 7921,
+    "output_tokens": 74,
+    "executed_tool_calls": 1,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "How many users belong to \"Financial Information\" category?",
+        "answer": "496 users belong to the \"Financial Information\" category.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_count_apps_by_category",
+              "arguments": {
+                "category": "Financial Information"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "35a1befb81d1-e929251bc374",
+    "domain": "talkingdata",
+    "status": "success",
+    "error": "",
+    "duration_s": 21.021924250000666,
+    "llm_calls": 3,
+    "input_tokens": 8128,
+    "output_tokens": 99,
+    "executed_tool_calls": 1,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "List at least 3 categories with the lowest number of users.",
+        "answer": "The tool did not provide any categories with user data, so it cannot list any categories with the lowest number of users.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_most_common_app_category",
+              "arguments": {}
+            }
+          ]
+        }
+      }
+    ]
+  }
+]

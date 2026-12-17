@@ -1,0 +1,96 @@
+[
+  {
+    "uuid": "308738b8195d-95f673d88e75",
+    "domain": "hockey",
+    "status": "success",
+    "error": "",
+    "duration_s": 31.347194833000685,
+    "llm_calls": 7,
+    "input_tokens": 10931,
+    "output_tokens": 470,
+    "executed_tool_calls": 4,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 1,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "How many penalty minutes did the team have on average in the Stanley Cup Finals that was coached by the coach who had coached the most seasons for the team that player Id \"roypa01\" played in 1992?",
+        "answer": "The tools did not return the information needed to determine the average penalty minutes for the Stanley Cup Finals team coached by the coach with the most coaching seasons for the team that player \"roypa01\" played in 1992.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_coach_first_names_by_year",
+              "arguments": {
+                "year": 1992
+              }
+            },
+            {
+              "name": "get_coach_first_names_by_year",
+              "arguments": {
+                "year": 1992
+              }
+            },
+            {
+              "name": "get_team_highest_shutouts",
+              "arguments": {
+                "limit": 1
+              }
+            },
+            {
+              "name": "get_average_penalty_minutes",
+              "arguments": {
+                "team_name": "3134"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "308738b8195d-525f1142642e",
+    "domain": "hockey",
+    "status": "error",
+    "error": "Agent timed out after 300.0 seconds",
+    "duration_s": 300.38598337499934,
+    "llm_calls": 4,
+    "input_tokens": 10063,
+    "output_tokens": 809,
+    "executed_tool_calls": 2,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "In which year did the team, coached by the coach who had coached the most seasons for the team that player Id \"roypa01\" played in 1992, have 49 penalty minutes in the Stanley Cup finals? Was it 1924, 1923 or 1918?",
+        "answer": "",
+        "sequence": {
+          "tool_call": []
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "308738b8195d-28ec9b536f3e",
+    "domain": "hockey",
+    "status": "error",
+    "error": "Agent timed out after 300.0 seconds",
+    "duration_s": 302.3032830830016,
+    "llm_calls": 2,
+    "input_tokens": 8058,
+    "output_tokens": 208,
+    "executed_tool_calls": 1,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "How many penalty minutes did the team that was coached by the coach who had coached the most seasons for the team that player Id \"roypa01\" played in 1992 have in the 1918's Stanley Cup Finals?",
+        "answer": "",
+        "sequence": {
+          "tool_call": []
+        }
+      }
+    ]
+  }
+]

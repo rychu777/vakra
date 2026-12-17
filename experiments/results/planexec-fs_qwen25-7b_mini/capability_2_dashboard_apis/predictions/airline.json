@@ -1,0 +1,96 @@
+[
+  {
+    "uuid": "1b288c5c6dc9-04517bc8fc33",
+    "domain": "airline",
+    "status": "success",
+    "error": "",
+    "duration_s": 14.790668040999662,
+    "llm_calls": 3,
+    "input_tokens": 5919,
+    "output_tokens": 99,
+    "executed_tool_calls": 1,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "What is the description of the airline code 19049?",
+        "answer": "The description of the airline code 19049 is \"Southeast Airlines Inc.: SLZ\".",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_air_carrier_description",
+              "arguments": {
+                "code": 19049
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "1b288c5c6dc9-2a387d1d52ee",
+    "domain": "airline",
+    "status": "success",
+    "error": "",
+    "duration_s": 4.197898332999102,
+    "llm_calls": 4,
+    "input_tokens": 6474,
+    "output_tokens": 94,
+    "executed_tool_calls": 2,
+    "failed_tool_calls": 1,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "Which airline does the aircraft with the fastest flight belong to?",
+        "answer": "The aircraft with the fastest flight belongs to Compass Airlines.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_air_carrier_longest_elapsed_time",
+              "arguments": {}
+            },
+            {
+              "name": "get_air_carrier_longest_elapsed_time",
+              "arguments": {
+                "limit": 1
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "1b288c5c6dc9-a20c70cdde8a",
+    "domain": "airline",
+    "status": "success",
+    "error": "",
+    "duration_s": 4.497680250000485,
+    "llm_calls": 3,
+    "input_tokens": 6003,
+    "output_tokens": 131,
+    "executed_tool_calls": 1,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "What is the only flight destination for flights from Albany?",
+        "answer": "The flight destinations for flights from Albany (ALB) include ATL, BWI, CLT, DCA, DEN, DTW, EWR, FLL, IAD, MCO, MDW, MSP, ORD, and PHL. There is no single unique destination.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_destinations_from_origin",
+              "arguments": {
+                "origin": "ALB"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+]

@@ -1,0 +1,185 @@
+[
+  {
+    "uuid": "1b288c5c6dc9-bf4e172b5be8",
+    "domain": "airline",
+    "status": "success",
+    "error": "",
+    "duration_s": 66.54200220799976,
+    "llm_calls": 9,
+    "input_tokens": 36110,
+    "output_tokens": 617,
+    "executed_tool_calls": 6,
+    "failed_tool_calls": 4,
+    "repeated_tool_calls": 3,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "Tell the number of fights landed earlier on Miami Airport on 2018/8/12.",
+        "answer": "The number of fights landed earlier on Miami Airport on 2018/8/12 is 239.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "filter_data",
+              "arguments": {
+                "data_label": "retrieved_Airports_1",
+                "key_name": "Airports_Description",
+                "value": "Miami, FL: Miami International",
+                "condition": "equal_to"
+              }
+            },
+            {
+              "name": "filter_data",
+              "arguments": {
+                "data_label": "filtered_Airports_1",
+                "key_name": "Airlines_FL_DATE",
+                "value": "2018/8/12",
+                "condition": "equal_to"
+              }
+            },
+            {
+              "name": "aggregate_data",
+              "arguments": {
+                "limit": -1,
+                "data_label": "filtered_Airports_2",
+                "aggregation_operation": "count",
+                "distinct": false
+              }
+            },
+            {
+              "name": "aggregate_data",
+              "arguments": {
+                "aggregation_operation": "count",
+                "data_label": "filtered_Airports_2",
+                "distinct": false,
+                "limit": -1
+              }
+            },
+            {
+              "name": "aggregate_data",
+              "arguments": {
+                "aggregation_operation": "count",
+                "distinct": false,
+                "limit": -1,
+                "data_label": "filtered_Airports_2"
+              }
+            },
+            {
+              "name": "aggregate_data",
+              "arguments": {
+                "data_label": "filtered_Airports_2",
+                "distinct": false,
+                "limit": -1,
+                "aggregation_operation": "count"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "1b288c5c6dc9-e3e03ef39c30",
+    "domain": "airline",
+    "status": "success",
+    "error": "",
+    "duration_s": 56.717131708000124,
+    "llm_calls": 8,
+    "input_tokens": 24275,
+    "output_tokens": 572,
+    "executed_tool_calls": 5,
+    "failed_tool_calls": 2,
+    "repeated_tool_calls": 2,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "Provide the name of the airport which landed the most number of flights on 2018/8/15.",
+        "answer": "The airport that landed the most number of flights on 2018/8/15 is Dallas/Fort Worth International, with the description \"Dallas/Fort Worth, TX: Dallas/Fort Worth International\".",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "filter_data",
+              "arguments": {
+                "data_label": "retrieved_Airports_1",
+                "key_name": "Airlines_FL_DATE",
+                "value": "2018/8/15",
+                "condition": "equal_to"
+              }
+            },
+            {
+              "name": "aggregate_data",
+              "arguments": {
+                "distinct": true,
+                "limit": -1,
+                "data_label": "filtered_Airports_1",
+                "key_name": "Airports_Description",
+                "aggregation_operation": "count"
+              }
+            },
+            {
+              "name": "sort_data",
+              "arguments": {
+                "ascending": false,
+                "data_label": "filtered_Airports_1",
+                "key_name": "count"
+              }
+            },
+            {
+              "name": "sort_data",
+              "arguments": {
+                "ascending": false,
+                "data_label": "filtered_Airports_1",
+                "key_name": "count"
+              }
+            },
+            {
+              "name": "aggregate_data",
+              "arguments": {
+                "data_label": "filtered_Airports_1",
+                "key_name": "Airports_Description",
+                "aggregation_operation": "count",
+                "distinct": true,
+                "limit": -1
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "1b288c5c6dc9-ba75728bc222",
+    "domain": "airline",
+    "status": "success",
+    "error": "",
+    "duration_s": 8.241980792000504,
+    "llm_calls": 3,
+    "input_tokens": 2386,
+    "output_tokens": 164,
+    "executed_tool_calls": 1,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "Please list any three airports with their codes.",
+        "answer": "Here are three airports with their codes:\n- 01A: Afognak Lake, AK: Afognak Lake Airport\n- 03A: Granite Mountain, AK: Bear Creek Mining Strip\n- 04A: Lik, AK: Lik Mining Camp",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "retrieve_data",
+              "arguments": {
+                "data_label": "retrieved_data_1",
+                "key_name": [
+                  "Code",
+                  "Description"
+                ],
+                "distinct": false,
+                "limit": 3
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+]

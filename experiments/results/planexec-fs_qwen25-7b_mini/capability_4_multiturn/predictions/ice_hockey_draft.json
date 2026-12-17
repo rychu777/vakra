@@ -1,0 +1,101 @@
+[
+  {
+    "uuid": "d0d7be63ebc2-d8bfb5d303ad",
+    "domain": "ice_hockey_draft",
+    "status": "success",
+    "error": "",
+    "duration_s": 20.37249754199911,
+    "llm_calls": 7,
+    "input_tokens": 12984,
+    "output_tokens": 248,
+    "executed_tool_calls": 0,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "List the name of players who have a height over 5'9.",
+        "answer": "I need information on the players' heights to provide the names of players who are over 5'9. Currently, no data is available to answer the question.",
+        "sequence": {
+          "tool_call": []
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "d0d7be63ebc2-94f585c019a1",
+    "domain": "ice_hockey_draft",
+    "status": "success",
+    "error": "",
+    "duration_s": 11.593890083000588,
+    "llm_calls": 4,
+    "input_tokens": 9093,
+    "output_tokens": 206,
+    "executed_tool_calls": 2,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 1,
+    "output": [
+      {
+        "turn_id": 2,
+        "query": "Who is the oldest player who played for Avangard Omsk during the regular season in 2000-2001?",
+        "answer": "The information provided does not include the name of the oldest player who played for Avangard Omsk during the regular season in 2000-2001.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_youngest_player_by_season_and_league",
+              "arguments": {
+                "season": "2000-2001",
+                "league": "KHL"
+              }
+            },
+            {
+              "name": "get_youngest_player_by_season_and_league",
+              "arguments": {
+                "league": "KHL",
+                "season": "2000-2001"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "d0d7be63ebc2-926340ce6566",
+    "domain": "ice_hockey_draft",
+    "status": "success",
+    "error": "",
+    "duration_s": 8.728400541000155,
+    "llm_calls": 4,
+    "input_tokens": 8704,
+    "output_tokens": 166,
+    "executed_tool_calls": 2,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 1,
+    "output": [
+      {
+        "turn_id": 1,
+        "query": "Which team does Andreas Jamtin belong to?",
+        "answer": "Based on the information provided, Andreas Jamtin's team could not be determined for the 2022-2023 season.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_player_team_in_season",
+              "arguments": {
+                "season": "2022-2023",
+                "player_name": "Andreas Jamtin"
+              }
+            },
+            {
+              "name": "get_player_team_in_season",
+              "arguments": {
+                "player_name": "Andreas Jamtin",
+                "season": "2022-2023"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+]

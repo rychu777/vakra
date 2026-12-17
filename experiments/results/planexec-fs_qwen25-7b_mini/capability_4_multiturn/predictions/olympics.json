@@ -1,0 +1,113 @@
+[
+  {
+    "uuid": "5caddc4c49de-b4d2251a8658",
+    "domain": "olympics",
+    "status": "success",
+    "error": "",
+    "duration_s": 21.575545499999862,
+    "llm_calls": 3,
+    "input_tokens": 7960,
+    "output_tokens": 113,
+    "executed_tool_calls": 1,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 1,
+        "query": "How many games of this season were held in Stockholm?",
+        "answer": "No games of the Summer season were held in Stockholm.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_count_games_by_city_and_year_range",
+              "arguments": {
+                "city_name": "Stockholm",
+                "start_year": 2023,
+                "end_year": 2023
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "5caddc4c49de-cf5f33840138",
+    "domain": "olympics",
+    "status": "success",
+    "error": "",
+    "duration_s": 5.161824832999628,
+    "llm_calls": 4,
+    "input_tokens": 8754,
+    "output_tokens": 111,
+    "executed_tool_calls": 2,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "In what season were the Olympics held in which the oldest Olympian has ever participated?",
+        "answer": "The information provided does not contain the details about the season or year of the Olympics in which the oldest Olympian participated.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_game_with_most_competitors",
+              "arguments": {
+                "city_name": "Winter"
+              }
+            },
+            {
+              "name": "get_game_with_most_competitors",
+              "arguments": {
+                "city_name": "Winter Olympics"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "5caddc4c49de-997c8b4cda3d",
+    "domain": "olympics",
+    "status": "success",
+    "error": "",
+    "duration_s": 9.173333458998968,
+    "llm_calls": 5,
+    "input_tokens": 9509,
+    "output_tokens": 214,
+    "executed_tool_calls": 3,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 1,
+        "query": "How many athletes from China participated in the Olympics with the highest number of participants during the period we just talked about?",
+        "answer": "392 athletes from China participated in the Olympics with the highest number of participants during the period we just talked about.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_games_ids_by_city_name",
+              "arguments": {
+                "city_name": "Summer"
+              }
+            },
+            {
+              "name": "get_games_ids_by_city_name",
+              "arguments": {
+                "city_name": "Summer Olympics"
+              }
+            },
+            {
+              "name": "get_competitor_count_by_game_and_region",
+              "arguments": {
+                "games_name": "2016 Summer",
+                "region_name": "China"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+]

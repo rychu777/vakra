@@ -1,0 +1,127 @@
+[
+  {
+    "uuid": "10050cfaf017-482952d2e86f",
+    "domain": "bike_share_1",
+    "status": "success",
+    "error": "",
+    "duration_s": 24.836056334001114,
+    "llm_calls": 4,
+    "input_tokens": 8795,
+    "output_tokens": 219,
+    "executed_tool_calls": 1,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 1,
+        "query": "List the names of the stations within Mountain View that were installed on 12/31/2013.",
+        "answer": "There are no stations within Mountain View that were installed on 12/31/2013.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_station_name_coordinates_by_start_station_end_date",
+              "arguments": {
+                "start_station_name": "Mountain View",
+                "end_date": "12/31/2013"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "10050cfaf017-204d817d6662",
+    "domain": "bike_share_1",
+    "status": "success",
+    "error": "",
+    "duration_s": 17.974735374999,
+    "llm_calls": 8,
+    "input_tokens": 20447,
+    "output_tokens": 377,
+    "executed_tool_calls": 5,
+    "failed_tool_calls": 4,
+    "repeated_tool_calls": 2,
+    "output": [
+      {
+        "turn_id": 2,
+        "query": "What is the average duration of a bike trip made on the day with the hottest temperature ever in 2014?",
+        "answer": "The tools did not return the average duration of a bike trip made on the day with the hottest temperature ever in 2014 due to missing required parameters.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_max_temperature_date",
+              "arguments": {
+                "year": 2014
+              }
+            },
+            {
+              "name": "get_trip_duration_minutes",
+              "arguments": {
+                "start_date_pattern": "7/24/2014",
+                "end_date_pattern": "7/24/2014"
+              }
+            },
+            {
+              "name": "get_trip_duration_minutes",
+              "arguments": {
+                "end_date_pattern": "7/24/2014",
+                "start_date_pattern": "7/24/2014"
+              }
+            },
+            {
+              "name": "get_avg_trip_duration_by_date_station_temp",
+              "arguments": {
+                "date_pattern": "7/24/2014"
+              }
+            },
+            {
+              "name": "get_avg_trip_duration_by_date_station_temp",
+              "arguments": {
+                "date_pattern": "7/24/2014"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "10050cfaf017-bbb4a2ddf032",
+    "domain": "bike_share_1",
+    "status": "success",
+    "error": "",
+    "duration_s": 12.874993041999915,
+    "llm_calls": 4,
+    "input_tokens": 11230,
+    "output_tokens": 292,
+    "executed_tool_calls": 2,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 1,
+    "output": [
+      {
+        "turn_id": 4,
+        "query": "For the rides that started at Market at 10th station and ended at South Van Ness at Market station in August of 2013, which day had the coldest temperature?",
+        "answer": "The tools did not return any information related to the question.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_trip_date_bike_id",
+              "arguments": {
+                "year": "2013",
+                "events": "cold"
+              }
+            },
+            {
+              "name": "get_trip_date_bike_id",
+              "arguments": {
+                "events": "cold",
+                "year": "2013"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+]

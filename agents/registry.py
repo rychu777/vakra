@@ -17,6 +17,7 @@ from langchain_core.language_models.chat_models import BaseChatModel
 from langchain_core.tools import StructuredTool
 
 from agents.agent_interface import AgentInterface, LangGraphReActAgent
+from agents.plan_execute_agent import PlanExecuteAgent
 
 AgentBuilder = Callable[..., AgentInterface]
 
@@ -35,6 +36,36 @@ def build_react_agent(
     if capability_id == 1:
         agent_arguments["initial_data_handle"] = "placeholder"
     return LangGraphReActAgent(**agent_arguments)
+
+def build_plan_execute_agent(
+    llm: BaseChatModel,
+    tools: List[StructuredTool],
+    capability_id: int,
+    top_k_tools: int = 0,
+    max_iterations: Optional[int] = None,
+) -> AgentInterface:
+    """Planner + executor (agents/plan_execute_agent.py) in every capability."""
+    agent_arguments = dict(llm=llm, tools=tools, top_k_tools=top_k_tools, max_iterations=max_iterations)
+    if capability_id == 1:
+        agent_arguments["initial_data_handle"] = "placeholder"
+    return PlanExecuteAgent(**agent_arguments)
+
+
+def build_plan_execute_fewshot_agent(
+    llm: BaseChatModel,
+    tools: List[StructuredTool],
+    capability_id: int,
+    top_k_tools: int = 0,
+    max_iterations: Optional[int] = None,
+) -> AgentInterface:
+    """plan_execute with few-shot plans from the train split (agents/components/example_store.py)."""
+    from agents.components.example_store import example_store_for
+
+    agent_arguments = dict(llm=llm, tools=tools, top_k_tools=top_k_tools, max_iterations=max_iterations,
+                           example_store=example_store_for(capability_id))
+    if capability_id == 1:
+        agent_arguments["initial_data_handle"] = "placeholder"
+    return PlanExecuteAgent(**agent_arguments)
 
 
 def build_hybrid_reranker_agent(
@@ -63,6 +94,8 @@ DEFAULT_AGENT_VARIANT = "react"
 
 AGENT_VARIANTS: Dict[str, AgentBuilder] = {
     DEFAULT_AGENT_VARIANT: build_react_agent,
+    "plan_execute": build_plan_execute_agent,
+    "plan_execute_fewshot": build_plan_execute_fewshot_agent,
     "hybrid_reranker": build_hybrid_reranker_agent,
 }
 

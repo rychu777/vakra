@@ -1,0 +1,146 @@
+[
+  {
+    "uuid": "398991009da1-28f0891f6a9f",
+    "domain": "menu",
+    "status": "success",
+    "error": "",
+    "duration_s": 24.593520500000523,
+    "llm_calls": 3,
+    "input_tokens": 8929,
+    "output_tokens": 113,
+    "executed_tool_calls": 1,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 1,
+        "query": "Please list the page numbers of all the menu pages on which the dish \"Chicken gumbo\" had appeared.",
+        "answer": "The dish \"Chicken gumbo\" appeared on pages 1, 2, 3, 5, 11, and null (not found).",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_page_numbers_by_dish_name",
+              "arguments": {
+                "dish_name": "Chicken gumbo"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "398991009da1-59e7f4cc5e06",
+    "domain": "menu",
+    "status": "success",
+    "error": "",
+    "duration_s": 23.587418749999415,
+    "llm_calls": 8,
+    "input_tokens": 14267,
+    "output_tokens": 458,
+    "executed_tool_calls": 6,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 2,
+    "output": [
+      {
+        "turn_id": 1,
+        "query": "Among the menus that include baked apples with cream, who is the sponsor of the menu with the highest price?",
+        "answer": "The tools did not return any information about the sponsor for the menu with the highest price that includes baked apples with cream.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_menu_page_ids_by_dish_name",
+              "arguments": {
+                "dish_name": "baked apples with cream"
+              }
+            },
+            {
+              "name": "get_menu_ids_for_dish_without_sponsor",
+              "arguments": {
+                "dish_name": "baked apples with cream"
+              }
+            },
+            {
+              "name": "get_menu_ids_for_dish_without_sponsor",
+              "arguments": {
+                "dish_name": "baked apples with cream"
+              }
+            },
+            {
+              "name": "get_most_expensive_dish_menu_page",
+              "arguments": {
+                "dish_name": "baked apples with cream"
+              }
+            },
+            {
+              "name": "get_sponsor_by_menu_id",
+              "arguments": {
+                "menu_id": 77183
+              }
+            },
+            {
+              "name": "get_sponsor_by_menu_id",
+              "arguments": {
+                "menu_id": 77183
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "398991009da1-0e96711343fe",
+    "domain": "menu",
+    "status": "success",
+    "error": "",
+    "duration_s": 24.433211957999447,
+    "llm_calls": 7,
+    "input_tokens": 15538,
+    "output_tokens": 421,
+    "executed_tool_calls": 4,
+    "failed_tool_calls": 1,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 1,
+        "query": "Among all the menu pages with the appearance of the dish \"Clear green turtle\", how many of them have the dish at a stable price?",
+        "answer": "The dish \"Clear green turtle\" appears on 64 menu pages, and on 36 of them, it has a stable price (i.e., the price is not null).",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_dish_names_by_menu_page_and_position",
+              "arguments": {
+                "menu_page_id": 123,
+                "xpos": 1,
+                "ypos": 1
+              }
+            },
+            {
+              "name": "get_dish_prices_by_name",
+              "arguments": {
+                "dish_name": "Clear green turtle"
+              }
+            },
+            {
+              "name": "get_dish_count_difference",
+              "arguments": {
+                "uuid1": [],
+                "uuid2": [
+                  "Clear green turtle"
+                ]
+              }
+            },
+            {
+              "name": "get_dish_count_difference",
+              "arguments": {
+                "uuid1": "",
+                "uuid2": "Clear green turtle"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+]

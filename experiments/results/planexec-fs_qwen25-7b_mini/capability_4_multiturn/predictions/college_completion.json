@@ -1,0 +1,39 @@
+[
+  {
+    "uuid": "2b28654158b1-5f0a5d182597",
+    "domain": "college_completion",
+    "status": "success",
+    "error": "",
+    "duration_s": 18.215226708000046,
+    "llm_calls": 3,
+    "input_tokens": 6621,
+    "output_tokens": 183,
+    "executed_tool_calls": 1,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 1,
+        "query": "Which school's state had the lowest state appropriations to higher education in fiscal year 2011 per resident?",
+        "answer": "The state with the lowest state appropriations to higher education in fiscal year 2011 per resident among the Ivy League Schools is New Hampshire.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_lowest_state_appr_value_state",
+              "arguments": {
+                "institution1": "Cornell University",
+                "institution2": "Harvard University",
+                "institution3": "Princeton University",
+                "institution4": "Yale University",
+                "institution5": "Brown University",
+                "institution6": "Dartmouth College",
+                "institution7": "University of Pennsylvania",
+                "institution8": "Columbia University"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+]

@@ -1,0 +1,116 @@
+[
+  {
+    "uuid": "10050cfaf017-4bce64ec42df",
+    "domain": "bike_share_1",
+    "status": "success",
+    "error": "",
+    "duration_s": 18.61392391699883,
+    "llm_calls": 4,
+    "input_tokens": 7744,
+    "output_tokens": 122,
+    "executed_tool_calls": 1,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "What is the percentage of the trip were done by a subscriber?",
+        "answer": "The percentage of the trip done by a subscriber could not be determined as there were no trips made by a subscriber.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_count_trips_by_city_subscription",
+              "arguments": {
+                "city": "All",
+                "subscription_type": "Subscriber"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "10050cfaf017-7c0d7f11c9ed",
+    "domain": "bike_share_1",
+    "status": "success",
+    "error": "",
+    "duration_s": 31.402183542000785,
+    "llm_calls": 4,
+    "input_tokens": 8201,
+    "output_tokens": 286,
+    "executed_tool_calls": 2,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 1,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "On 11/3/2013, which stations are often empty? Indicate the names of the stations.",
+        "answer": "On 11/3/2013, there were no stations with often empty slots according to the available data.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_stations_no_bikes_available",
+              "arguments": {
+                "time": "11/3/2013",
+                "bikes_available": 0
+              }
+            },
+            {
+              "name": "get_stations_no_bikes_available",
+              "arguments": {
+                "time": "11/3/2013",
+                "bikes_available": 0
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "10050cfaf017-5d24055aa6e8",
+    "domain": "bike_share_1",
+    "status": "success",
+    "error": "",
+    "duration_s": 18.652965916999165,
+    "llm_calls": 5,
+    "input_tokens": 13094,
+    "output_tokens": 291,
+    "executed_tool_calls": 3,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 1,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "List the days in 2013 when rain and fog occurred together and find the id of bikes borrowed on these days.",
+        "answer": "There are no days in 2013 when rain and fog occurred together, and therefore no bike trip IDs on such days.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_trips_during_rain",
+              "arguments": {
+                "event1": "Rain",
+                "event2": "Fog"
+              }
+            },
+            {
+              "name": "get_trip_ids_by_weather_event_and_start_station",
+              "arguments": {
+                "weather_event": "Rain and Fog",
+                "start_station_name": ""
+              }
+            },
+            {
+              "name": "get_trip_ids_by_weather_event_and_start_station",
+              "arguments": {
+                "start_station_name": "",
+                "weather_event": "Rain and Fog"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+]

@@ -1,0 +1,102 @@
+[
+  {
+    "uuid": "08a8a30623c3-37c776545b6d",
+    "domain": "app_store",
+    "status": "success",
+    "error": "",
+    "duration_s": 11.94493945800059,
+    "llm_calls": 3,
+    "input_tokens": 4540,
+    "output_tokens": 127,
+    "executed_tool_calls": 1,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "What is the total installs of apps with content rating of adults only 18+ and what are the translated reviews of it?",
+        "answer": "The total installs of apps with a content rating of adults only 18+ is 40.0, and the translated review is \"AWESOME!! thanks\".",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_sum_installs_translated_reviews",
+              "arguments": {
+                "content_rating": "Adults only 18+"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "08a8a30623c3-5c05df05d843",
+    "domain": "app_store",
+    "status": "success",
+    "error": "",
+    "duration_s": 5.621881375000157,
+    "llm_calls": 4,
+    "input_tokens": 5216,
+    "output_tokens": 178,
+    "executed_tool_calls": 2,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 1,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "What is the percentage for free application with a rating 4.5 and above have not been updated since 2018?",
+        "answer": "The tools did not return any percentage for free applications with a rating of 4.5 and above that have not been updated since 2018.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_percentage_updated_apps_by_type_and_rating",
+              "arguments": {
+                "year": "2018",
+                "type": "free",
+                "rating": 4.5
+              }
+            },
+            {
+              "name": "get_percentage_updated_apps_by_type_and_rating",
+              "arguments": {
+                "rating": 4.5,
+                "type": "free",
+                "year": "2018"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "08a8a30623c3-8773a99df6c8",
+    "domain": "app_store",
+    "status": "success",
+    "error": "",
+    "duration_s": 5.695487749999302,
+    "llm_calls": 3,
+    "input_tokens": 5389,
+    "output_tokens": 111,
+    "executed_tool_calls": 1,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "Name the Apps with a sentiment objectivity of 0.3 and include their number of installs.",
+        "answer": "The information provided does not include the sentiment objectivity or the number of installs for any of the apps.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_distinct_apps_sentiments",
+              "arguments": {
+                "last_updated_year": 2010
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+]

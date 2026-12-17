@@ -1,0 +1,140 @@
+[
+  {
+    "uuid": "39a28b2592a2-dd1f0fd6952a",
+    "domain": "computer_student",
+    "status": "success",
+    "error": "",
+    "duration_s": 13.771947040999294,
+    "llm_calls": 4,
+    "input_tokens": 3348,
+    "output_tokens": 229,
+    "executed_tool_calls": 2,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "How many people teaches course no.11?",
+        "answer": "Course no.11 is taught by 5 people.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "filter_data",
+              "arguments": {
+                "value": 11,
+                "condition": "equal_to",
+                "data_label": "retrieved_course_1",
+                "key_name": "course_id"
+              }
+            },
+            {
+              "name": "aggregate_data",
+              "arguments": {
+                "data_label": "filtered_course_1",
+                "key_name": "p_id",
+                "aggregation_operation": "count",
+                "distinct": true,
+                "limit": -1
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "39a28b2592a2-e00e77fb7090",
+    "domain": "computer_student",
+    "status": "success",
+    "error": "",
+    "duration_s": 9.724250541999936,
+    "llm_calls": 5,
+    "input_tokens": 4297,
+    "output_tokens": 279,
+    "executed_tool_calls": 3,
+    "failed_tool_calls": 1,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "How many teachers are faculty employees?",
+        "answer": "There are 2 faculty employees among the listed individuals.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "retrieve_data",
+              "arguments": {
+                "data_label": "retrieved_p_1",
+                "key_name": "professor",
+                "distinct": false,
+                "limit": -1
+              }
+            },
+            {
+              "name": "aggregate_data",
+              "arguments": {
+                "data_label": "retrieved_data_2",
+                "key_name": "p_id",
+                "aggregation_operation": "count",
+                "distinct": true,
+                "limit": -1
+              }
+            },
+            {
+              "name": "aggregate_data",
+              "arguments": {
+                "data_label": "retrieved_data_2",
+                "distinct": true,
+                "key_name": "professor",
+                "limit": -1,
+                "aggregation_operation": "count"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "39a28b2592a2-a223bf6c44c0",
+    "domain": "computer_student",
+    "status": "success",
+    "error": "",
+    "duration_s": 11.877059250000457,
+    "llm_calls": 4,
+    "input_tokens": 4860,
+    "output_tokens": 244,
+    "executed_tool_calls": 2,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "Please list the IDs of all the faculty employees who teaches a basic or medium undergraduate course.",
+        "answer": "The IDs of the faculty employees who teach a basic or medium undergraduate course are 52, 57, and 298.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "filter_data",
+              "arguments": {
+                "value": "Level_300",
+                "condition": "equal_to",
+                "data_label": "retrieved_course_1",
+                "key_name": "course_courseLevel"
+              }
+            },
+            {
+              "name": "retrieve_data",
+              "arguments": {
+                "key_name": "taughtBy_p_id",
+                "distinct": false,
+                "limit": -1,
+                "data_label": "filtered_course_1"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+]

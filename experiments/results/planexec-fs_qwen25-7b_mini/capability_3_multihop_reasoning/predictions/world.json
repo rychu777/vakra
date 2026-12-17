@@ -1,0 +1,125 @@
+[
+  {
+    "uuid": "486ea46224d1-4d5f204b5a62",
+    "domain": "world",
+    "status": "success",
+    "error": "",
+    "duration_s": 25.746704875000432,
+    "llm_calls": 4,
+    "input_tokens": 8733,
+    "output_tokens": 227,
+    "executed_tool_calls": 2,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "Among the countries that use Italian as their language, what is the percentage of countries that have the same form of government as the city of Manila?",
+        "answer": "Based on the available information, 20.0% of the countries that use Italian as their official language have the same form of government as a republic, which is the form of government of the city of Manila (republic).",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_country_code_official_language_capital",
+              "arguments": {
+                "language": "Italian",
+                "is_official": "T"
+              }
+            },
+            {
+              "name": "get_percentage_countries_by_government_form_and_language",
+              "arguments": {
+                "language": "Italian",
+                "government_form": "Republic"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "486ea46224d1-a861a49fc248",
+    "domain": "world",
+    "status": "success",
+    "error": "",
+    "duration_s": 23.77649704200121,
+    "llm_calls": 5,
+    "input_tokens": 9265,
+    "output_tokens": 225,
+    "executed_tool_calls": 3,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 1,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "Among the countries that use the official language of the country with the smallest surface area, what is the percentage of republic countries?",
+        "answer": "The tool calls did not return any countries that use the official language of the country with the smallest surface area, so it's not possible to determine the percentage of republic countries among them.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_smallest_country_official_language",
+              "arguments": {
+                "is_official": "true"
+              }
+            },
+            {
+              "name": "get_smallest_country_official_language",
+              "arguments": {
+                "is_official": "true"
+              }
+            },
+            {
+              "name": "get_countries_by_government_form",
+              "arguments": {
+                "government_form": "Republic"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "486ea46224d1-a9cb53b53679",
+    "domain": "world",
+    "status": "success",
+    "error": "",
+    "duration_s": 25.873600292001356,
+    "llm_calls": 5,
+    "input_tokens": 9597,
+    "output_tokens": 281,
+    "executed_tool_calls": 3,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 1,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "Among the countries that have a GNP greater than 1500, what is the percentage of countries that have the same language as the country with the shortest life expectancy?",
+        "answer": "The information provided does not contain the necessary data to determine the percentage of countries with a GNP greater than 1500 that have the same language as the country with the shortest life expectancy.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_language_percentage_by_gnp",
+              "arguments": {
+                "language": "",
+                "gnp": 1500
+              }
+            },
+            {
+              "name": "get_languages_by_country",
+              "arguments": {
+                "country_code": "GB"
+              }
+            },
+            {
+              "name": "get_languages_by_country",
+              "arguments": {
+                "country_code": "GB"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+]

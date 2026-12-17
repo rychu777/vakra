@@ -1,0 +1,128 @@
+[
+  {
+    "uuid": "398991009da1-9342dd68eb3d",
+    "domain": "menu",
+    "status": "success",
+    "error": "",
+    "duration_s": 59.39908033300162,
+    "llm_calls": 3,
+    "input_tokens": 6293,
+    "output_tokens": 150,
+    "executed_tool_calls": 1,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "Please list the IDs of all the menus in which the dish \"Clear green turtle\" had appeared.",
+        "answer": "The IDs of the menus in which the dish \"Clear green turtle\" had appeared are 1389, 1399, and 909.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "filter_data",
+              "arguments": {
+                "condition": "equal_to",
+                "data_label": "retrieved_MenuPage_1",
+                "key_name": "Dish_name",
+                "value": "Clear green turtle"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "398991009da1-3bcb080bd91c",
+    "domain": "menu",
+    "status": "success",
+    "error": "",
+    "duration_s": 16.514659292000943,
+    "llm_calls": 4,
+    "input_tokens": 6109,
+    "output_tokens": 220,
+    "executed_tool_calls": 2,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "What is the occasion for menu with ID 12463?",
+        "answer": "The occasion for the menu with ID 12463 is EASTER.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "filter_data",
+              "arguments": {
+                "data_label": "retrieved_data_1",
+                "key_name": "id",
+                "value": 12463,
+                "condition": "equal_to"
+              }
+            },
+            {
+              "name": "retrieve_data",
+              "arguments": {
+                "data_label": "filtered_data_1",
+                "key_name": "occasion",
+                "distinct": false,
+                "limit": -1
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "398991009da1-352c70f52305",
+    "domain": "menu",
+    "status": "success",
+    "error": "",
+    "duration_s": 25.654435582999213,
+    "llm_calls": 5,
+    "input_tokens": 11211,
+    "output_tokens": 312,
+    "executed_tool_calls": 3,
+    "failed_tool_calls": 1,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "List down the image IDs for menu located at Manhattan Hotel.",
+        "answer": "The image IDs for the menu located at Manhattan Hotel are: 4000009199.0, 466946.0, 4000009211.0.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "filter_data",
+              "arguments": {
+                "data_label": "retrieved_MenuPage_1",
+                "key_name": "MenuPage_location",
+                "value": "Manhattan Hotel",
+                "condition": "equal_to"
+              }
+            },
+            {
+              "name": "filter_data",
+              "arguments": {
+                "condition": "equal_to",
+                "data_label": "retrieved_MenuPage_1",
+                "key_name": "Menu_location",
+                "value": "Manhattan Hotel"
+              }
+            },
+            {
+              "name": "retrieve_data",
+              "arguments": {
+                "data_label": "filtered_MenuPage_1",
+                "key_name": "MenuPage_image_id",
+                "distinct": false,
+                "limit": -1
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+]

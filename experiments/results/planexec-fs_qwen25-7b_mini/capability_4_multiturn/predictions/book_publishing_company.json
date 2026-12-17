@@ -1,0 +1,127 @@
+[
+  {
+    "uuid": "5661cd917583-99cb9919640a",
+    "domain": "book_publishing_company",
+    "status": "success",
+    "error": "",
+    "duration_s": 21.748181875000228,
+    "llm_calls": 6,
+    "input_tokens": 8211,
+    "output_tokens": 290,
+    "executed_tool_calls": 4,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 1,
+    "output": [
+      {
+        "turn_id": 1,
+        "query": "What is the average level employees working as Managing Editor are at? How many levels are there between the average level and the highest level?",
+        "answer": "The average job level for employees working as Managing Editor is 176.0. There are 49 levels between the average level and the highest level.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_employee_job_level_by_last_name",
+              "arguments": {
+                "lname": "O'Rourke"
+              }
+            },
+            {
+              "name": "get_employee_job_level_by_last_name",
+              "arguments": {
+                "lname": "O'Rourke"
+              }
+            },
+            {
+              "name": "get_employees_at_max_job_level",
+              "arguments": {}
+            },
+            {
+              "name": "get_average_job_level_and_difference",
+              "arguments": {
+                "job_desc": "Managing Editor"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "5661cd917583-68181afb6d7c",
+    "domain": "book_publishing_company",
+    "status": "success",
+    "error": "",
+    "duration_s": 4.708617959000549,
+    "llm_calls": 4,
+    "input_tokens": 6105,
+    "output_tokens": 127,
+    "executed_tool_calls": 2,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 1,
+    "output": [
+      {
+        "turn_id": 2,
+        "query": "Which city did Victoria P Ashworth work in?",
+        "answer": "The information provided does not include any details about the city where Victoria P Ashworth worked.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_employee_details_by_publisher",
+              "arguments": {
+                "pub_name": "Victoria P Ashworth"
+              }
+            },
+            {
+              "name": "get_employee_details_by_publisher",
+              "arguments": {
+                "pub_name": "Victoria P Ashworth"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "5661cd917583-84dcfa4c90f7",
+    "domain": "book_publishing_company",
+    "status": "success",
+    "error": "",
+    "duration_s": 11.435281792000751,
+    "llm_calls": 5,
+    "input_tokens": 8141,
+    "output_tokens": 226,
+    "executed_tool_calls": 3,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 2,
+        "query": "Calculate the percentage of the employees who are Editor or Designer?",
+        "answer": "The percentage of employees who are Editor or Designer is 0%.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_employee_names_by_job_desc",
+              "arguments": {
+                "job_desc": "Editor"
+              }
+            },
+            {
+              "name": "get_employee_names_by_job_desc",
+              "arguments": {
+                "job_desc": "Designer"
+              }
+            },
+            {
+              "name": "get_employee_count_difference_by_job_desc",
+              "arguments": {
+                "job_desc1": "Editor",
+                "job_desc2": "Designer"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+]

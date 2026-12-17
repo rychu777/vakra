@@ -1,0 +1,94 @@
+[
+  {
+    "uuid": "ec134bf7bda5-ddff0215e141",
+    "domain": "cookbook",
+    "status": "success",
+    "error": "",
+    "duration_s": 31.754079958998773,
+    "llm_calls": 2,
+    "input_tokens": 15253,
+    "output_tokens": 52,
+    "executed_tool_calls": 1,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 1,
+        "query": "What are the optional ingredients for Warm Chinese Chicken Salad?",
+        "answer": "The optional ingredients for the Warm Chinese Chicken Salad are fresh cilantro and sesame seeds.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_optional_ingredients_by_recipe_title",
+              "arguments": {
+                "title": "Warm Chinese Chicken Salad",
+                "optional": "TRUE"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "ec134bf7bda5-b0234c1fa938",
+    "domain": "cookbook",
+    "status": "success",
+    "error": "",
+    "duration_s": 9.38424812499943,
+    "llm_calls": 3,
+    "input_tokens": 5354,
+    "output_tokens": 114,
+    "executed_tool_calls": 1,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "List the names of alcohol free recipes.",
+        "answer": "The provided results do not contain any specific names of alcohol-free recipes. The documents are related to alcohol in the Bible and other topics, but do not list any recipes.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "query_cookbook",
+              "arguments": {
+                "question": "List the names of alcohol free recipes",
+                "n_results": 5
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "ec134bf7bda5-351b52c45978",
+    "domain": "cookbook",
+    "status": "success",
+    "error": "",
+    "duration_s": 7.678419207999468,
+    "llm_calls": 3,
+    "input_tokens": 5828,
+    "output_tokens": 107,
+    "executed_tool_calls": 1,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 1,
+        "query": "What is the percentage calories protein of Raspberry Chiffon Pie?",
+        "answer": "The percentage of calories from protein in Raspberry Chiffon Pie is 7.53%.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_protein_calories_percentage_by_recipe",
+              "arguments": {
+                "recipe_title": "Raspberry Chiffon Pie"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+]

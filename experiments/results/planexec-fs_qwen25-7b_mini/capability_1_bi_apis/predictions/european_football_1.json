@@ -1,0 +1,184 @@
+[
+  {
+    "uuid": "6d05804bb8d7-ce9c739adff4",
+    "domain": "european_football_1",
+    "status": "success",
+    "error": "",
+    "duration_s": 12.74777183399965,
+    "llm_calls": 5,
+    "input_tokens": 4328,
+    "output_tokens": 298,
+    "executed_tool_calls": 3,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "What's the name of the football division in the Netherlands?",
+        "answer": "The football divisions in the Netherlands are not directly listed in the provided data. The data only includes divisions from Germany, namely Bundesliga and 2. Bundesliga.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "filter_data",
+              "arguments": {
+                "data_label": "retrieved_data_1",
+                "key_name": "country",
+                "value": "Deutschland",
+                "condition": "equal_to"
+              }
+            },
+            {
+              "name": "retrieve_data",
+              "arguments": {
+                "data_label": "filtered_data_1",
+                "key_name": "name",
+                "distinct": false,
+                "limit": -1
+              }
+            },
+            {
+              "name": "select_unique_values",
+              "arguments": {
+                "unique_array": [
+                  "Bundesliga",
+                  "2. Bundesliga"
+                ]
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "6d05804bb8d7-a2b149ee49b7",
+    "domain": "european_football_1",
+    "status": "success",
+    "error": "",
+    "duration_s": 28.351225165999494,
+    "llm_calls": 6,
+    "input_tokens": 10941,
+    "output_tokens": 470,
+    "executed_tool_calls": 4,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "How many times did the team Werder Bremen win as the away team in matches of the Bundesliga division?",
+        "answer": "The team Werder Bremen won 83 times as the away team in matches of the Bundesliga division.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "filter_data",
+              "arguments": {
+                "data_label": "retrieved_matchs_1",
+                "key_name": "divisions_name",
+                "value": "Bundesliga",
+                "condition": "equal_to"
+              }
+            },
+            {
+              "name": "filter_data",
+              "arguments": {
+                "key_name": "matchs_AwayTeam",
+                "value": "Werder Bremen",
+                "condition": "equal_to",
+                "data_label": "filtered_matchs_1"
+              }
+            },
+            {
+              "name": "filter_data",
+              "arguments": {
+                "data_label": "filtered_matchs_2",
+                "key_name": "matchs_FTR",
+                "value": "A",
+                "condition": "equal_to"
+              }
+            },
+            {
+              "name": "aggregate_data",
+              "arguments": {
+                "data_label": "filtered_matchs_3",
+                "key_name": "matchs_FTR",
+                "aggregation_operation": "count",
+                "distinct": false,
+                "limit": -1
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "6d05804bb8d7-edec4181914e",
+    "domain": "european_football_1",
+    "status": "success",
+    "error": "",
+    "duration_s": 32.4861188750001,
+    "llm_calls": 7,
+    "input_tokens": 12231,
+    "output_tokens": 568,
+    "executed_tool_calls": 5,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 1,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "How many final-time home-team goals were there in total in all the matches of the Bundesliga division in the 2021 season?",
+        "answer": "There were a total of 513 final-time home-team goals in all the matches of the Bundesliga division in the 2021 season.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "filter_data",
+              "arguments": {
+                "data_label": "retrieved_matchs_1",
+                "key_name": "divisions_name",
+                "value": "Bundesliga",
+                "condition": "equal_to"
+              }
+            },
+            {
+              "name": "filter_data",
+              "arguments": {
+                "data_label": "filtered_matchs_1",
+                "key_name": "matchs_season",
+                "value": 2021,
+                "condition": "equal_to"
+              }
+            },
+            {
+              "name": "aggregate_data",
+              "arguments": {
+                "data_label": "filtered_matchs_2",
+                "key_name": "matchs_FTHG",
+                "aggregation_operation": "sum",
+                "distinct": false,
+                "limit": -1
+              }
+            },
+            {
+              "name": "aggregate_data",
+              "arguments": {
+                "aggregation_operation": "sum",
+                "distinct": false,
+                "limit": -1,
+                "data_label": "filtered_matchs_2",
+                "key_name": "matchs_FTHG"
+              }
+            },
+            {
+              "name": "Calculator",
+              "arguments": {
+                "operation": "add",
+                "input_1": 513,
+                "input_2": 0
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+]

@@ -1,0 +1,94 @@
+[
+  {
+    "uuid": "ac8f8d8803cd-7a635f66a9f8",
+    "domain": "shakespeare",
+    "status": "success",
+    "error": "",
+    "duration_s": 20.398406667000017,
+    "llm_calls": 3,
+    "input_tokens": 7598,
+    "output_tokens": 74,
+    "executed_tool_calls": 1,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 1,
+        "query": "How many acts are there in Sonnets?",
+        "answer": "The Sonnets consist of 1 act.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_count_distinct_characters",
+              "arguments": {
+                "title": "Sonnets"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "ac8f8d8803cd-7e06af362eda",
+    "domain": "shakespeare",
+    "status": "success",
+    "error": "",
+    "duration_s": 6.793284166999001,
+    "llm_calls": 3,
+    "input_tokens": 7599,
+    "output_tokens": 108,
+    "executed_tool_calls": 1,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 1,
+        "query": "What percentage of all scenes are tragic scenes in Shakespeare's work in 1594?",
+        "answer": "44.83% of all scenes in Shakespeare's work in 1594 are tragic scenes.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_percentage_scenes_genre_date",
+              "arguments": {
+                "genre_type": "Tragedy",
+                "date": "1594"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "ac8f8d8803cd-dc489c63352f",
+    "domain": "shakespeare",
+    "status": "success",
+    "error": "",
+    "duration_s": 7.215694291999171,
+    "llm_calls": 3,
+    "input_tokens": 7612,
+    "output_tokens": 95,
+    "executed_tool_calls": 1,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 2,
+        "query": "How many scenes are there in the 5th act of \"History of Henry VIII\"?",
+        "answer": "The 5th act of \"History of Henry VIII\" has 15 scenes.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_sum_scenes",
+              "arguments": {
+                "act": 5,
+                "long_title": "History of Henry VIII"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+]

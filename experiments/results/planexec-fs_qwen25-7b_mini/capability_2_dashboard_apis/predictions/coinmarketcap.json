@@ -1,0 +1,109 @@
+[
+  {
+    "uuid": "06e387dae8db-0040ba6f6259",
+    "domain": "coinmarketcap",
+    "status": "success",
+    "error": "",
+    "duration_s": 18.967325208001057,
+    "llm_calls": 3,
+    "input_tokens": 3477,
+    "output_tokens": 111,
+    "executed_tool_calls": 1,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "What is the average monthly circulating supply for Frozen in 2014.",
+        "answer": "The average monthly circulating supply for Frozen in 2014 was 102,415,334.30652.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_coin_avg_monthly_circulating_supply",
+              "arguments": {
+                "year": "2014",
+                "coin_name": "Frozen"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "06e387dae8db-a00ef0356ef7",
+    "domain": "coinmarketcap",
+    "status": "success",
+    "error": "",
+    "duration_s": 3.6544465830011177,
+    "llm_calls": 3,
+    "input_tokens": 3415,
+    "output_tokens": 82,
+    "executed_tool_calls": 1,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "Name the coin under the token category that gives the highest max profit.",
+        "answer": "The coin under the token category that gives the highest max profit is Travel1Click.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_coin_highest_price_range",
+              "arguments": {
+                "category": "token"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "06e387dae8db-6a51b1994273",
+    "domain": "coinmarketcap",
+    "status": "success",
+    "error": "",
+    "duration_s": 13.997802083000352,
+    "llm_calls": 7,
+    "input_tokens": 8218,
+    "output_tokens": 435,
+    "executed_tool_calls": 4,
+    "failed_tool_calls": 1,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "What is the name of the coin with the highest price?",
+        "answer": "The tool calls did not provide the name of the coin with the highest price. However, the highest price date for Bitcoin was on 2021-04-13.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_coin_name_highest_market_cap",
+              "arguments": {
+                "year": "2023"
+              }
+            },
+            {
+              "name": "get_coin_name_highest_market_cap",
+              "arguments": {}
+            },
+            {
+              "name": "get_coin_highest_price_date",
+              "arguments": {
+                "coin_name": ""
+              }
+            },
+            {
+              "name": "get_coin_highest_price_date",
+              "arguments": {
+                "coin_name": "Bitcoin"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+]

@@ -1,0 +1,116 @@
+{
+  "capability_1_bi_apis": {
+    "expected": 91,
+    "failures": {
+      "iteration_limit": 0,
+      "timeout": 1,
+      "other_error": 2
+    },
+    "failed_domains": [
+      "coinmarketcap"
+    ],
+    "predicted": 91,
+    "error": 3,
+    "success": 88,
+    "duration_s": 2923.697843831992,
+    "llm_calls": 467,
+    "input_tokens": 868205,
+    "output_tokens": 31134,
+    "executed_tool_calls": 284,
+    "failed_tool_calls": 26,
+    "repeated_tool_calls": 18,
+    "scores": {
+      "gpt-oss-20b": {
+        "evaluated": 91,
+        "correct": 36.0,
+        "score": 0.3956043956043956,
+        "missing_predictions": 0,
+        "judge_errors": 0
+      }
+    }
+  },
+  "capability_2_dashboard_apis": {
+    "expected": 119,
+    "failures": {
+      "iteration_limit": 0,
+      "timeout": 0,
+      "other_error": 0
+    },
+    "failed_domains": [],
+    "predicted": 119,
+    "error": 0,
+    "success": 119,
+    "duration_s": 1998.0921636669846,
+    "llm_calls": 400,
+    "input_tokens": 985907,
+    "output_tokens": 21536,
+    "executed_tool_calls": 159,
+    "failed_tool_calls": 16,
+    "repeated_tool_calls": 19,
+    "scores": {
+      "gpt-oss-20b": {
+        "evaluated": 119,
+        "correct": 59.0,
+        "score": 0.4957983193277311,
+        "missing_predictions": 0,
+        "judge_errors": 0
+      }
+    }
+  },
+  "capability_3_multihop_reasoning": {
+    "expected": 74,
+    "failures": {
+      "iteration_limit": 0,
+      "timeout": 2,
+      "other_error": 0
+    },
+    "failed_domains": [],
+    "predicted": 74,
+    "error": 2,
+    "success": 72,
+    "duration_s": 1910.082455252017,
+    "llm_calls": 393,
+    "input_tokens": 634373,
+    "output_tokens": 23388,
+    "executed_tool_calls": 227,
+    "failed_tool_calls": 16,
+    "repeated_tool_calls": 43,
+    "scores": {
+      "gpt-oss-20b": {
+        "evaluated": 74,
+        "correct": 11.0,
+        "score": 0.14864864864864866,
+        "missing_predictions": 0,
+        "judge_errors": 0
+      }
+    }
+  },
+  "capability_4_multiturn": {
+    "expected": 106,
+    "failures": {
+      "iteration_limit": 0,
+      "timeout": 0,
+      "other_error": 0
+    },
+    "failed_domains": [],
+    "predicted": 106,
+    "error": 0,
+    "success": 106,
+    "duration_s": 2005.00782462799,
+    "llm_calls": 383,
+    "input_tokens": 1021552,
+    "output_tokens": 18480,
+    "executed_tool_calls": 155,
+    "failed_tool_calls": 18,
+    "repeated_tool_calls": 18,
+    "scores": {
+      "gpt-oss-20b": {
+        "evaluated": 106,
+        "correct": 50.0,
+        "score": 0.4716981132075472,
+        "missing_predictions": 0,
+        "judge_errors": 0
+      }
+    }
+  }
+}

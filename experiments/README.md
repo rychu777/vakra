@@ -77,6 +77,14 @@ details. A variant that changes only some capabilities returns the `react` agent
 The variant name is part of the experiment config, so a new variant always needs a new `--name`.
 Experiments from before the registry count as `react`.
 
+Registered variants:
+
+| Variant | Agent |
+|---|---|
+| `react` | the organizers' LangGraph ReAct agent (baseline) |
+| `plan_execute` | planner + executor (`agents/plan_execute_agent.py`): a JSON plan with one tool per step, one executor call per step with only that tool bound, retries on errors and empty results, one replan, a separate answer call; falls back to `react` when the plan is unusable |
+| `plan_execute_fewshot` | `plan_execute` with the plans of the most similar `data/train` questions as examples for the planner (`agents/components/example_store.py`); the items of `dev` (and so `dev_mini`) are never used as examples |
+
 The tool shortlist size needs no new code: it is `--top-k-tools`, e.g. `--name topk5_qwen25-7b --top-k-tools 5`.
 With the default 128, most domains are not shortlisted at all (only domains with more than 128 tools are).
 
@@ -170,6 +178,9 @@ Each prediction record has, besides the answer and the tool call sequence:
 The counts include the calls made before a timeout or an error. The three tool call counts are
 recorded since 2026-11-30; summaries show `-` for older predictions (e.g. `baseline_qwen25-7b`).
 
+Finished runs worth keeping are copied to `experiments/results/<name>/`, which is committed
+(see `experiments/results/README.md`).
+
 Error analysis: `scripts/error_analysis_script.py` (inputs: `data/dev/<capability>/input`, `.../output`,
 `predictions/`, `eval/<judge>/results.json`).
 
@@ -187,3 +198,4 @@ python scripts/compare_experiments.py baseline_qwen25-7b topk5_qwen25-7b --items
 `--items dev_mini` compares on the `dev_mini` items, so an experiment that ran on `dev` can be
 compared with quick runs on `dev_mini` without running it again. `--judge` picks the judge
 (default `gpt-oss-20b`). Items without a prediction or a score count as 0 and are reported.
+An experiment missing from `output/experiments/` is read from `experiments/results/`.

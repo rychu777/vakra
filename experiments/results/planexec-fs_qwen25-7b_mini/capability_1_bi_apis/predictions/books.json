@@ -1,0 +1,177 @@
+[
+  {
+    "uuid": "6e317bcd6839-188808fc950e",
+    "domain": "books",
+    "status": "success",
+    "error": "",
+    "duration_s": 10.627216790999228,
+    "llm_calls": 4,
+    "input_tokens": 4243,
+    "output_tokens": 206,
+    "executed_tool_calls": 2,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "What is the publication date of the book with the most pages?",
+        "answer": "The book with the most pages was published on 2004-10-17.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "sort_data",
+              "arguments": {
+                "key_name": "num_pages",
+                "ascending": false,
+                "data_label": "retrieved_book_1"
+              }
+            },
+            {
+              "name": "retrieve_data",
+              "arguments": {
+                "distinct": false,
+                "limit": 1,
+                "data_label": "sorted_book_1",
+                "key_name": "publication_date"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "6e317bcd6839-af1facd900db",
+    "domain": "books",
+    "status": "success",
+    "error": "",
+    "duration_s": 5.082671957999992,
+    "llm_calls": 3,
+    "input_tokens": 2398,
+    "output_tokens": 127,
+    "executed_tool_calls": 1,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "List all the authors named \"George\".",
+        "answer": "The authors named \"George\" are George Young, George Adamson, and George A. Reisch.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "filter_data",
+              "arguments": {
+                "data_label": "retrieved_author_1",
+                "key_name": "author_name",
+                "value": "George%",
+                "condition": "like"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "6e317bcd6839-cb84d7ae9dd2",
+    "domain": "books",
+    "status": "success",
+    "error": "",
+    "duration_s": 36.62666920800075,
+    "llm_calls": 10,
+    "input_tokens": 21592,
+    "output_tokens": 754,
+    "executed_tool_calls": 8,
+    "failed_tool_calls": 2,
+    "repeated_tool_calls": 3,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "How many books were published by Brava in 2006?",
+        "answer": "6 books were published by Thomas Nelson in 2006.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "filter_data",
+              "arguments": {
+                "data_label": "retrieved_book_1",
+                "key_name": "book_publisher_id",
+                "value": 1967,
+                "condition": "equal_to"
+              }
+            },
+            {
+              "name": "transform_data",
+              "arguments": {
+                "data_label": "filtered_book_1",
+                "key_name": "book_publication_date",
+                "operation_type": "datetime",
+                "operation_args": {
+                  "pattern": "%Y"
+                }
+              }
+            },
+            {
+              "name": "filter_data",
+              "arguments": {
+                "data_label": "transformed_book_1",
+                "key_name": "book_publication_date",
+                "value": 2006,
+                "condition": "equal_to"
+              }
+            },
+            {
+              "name": "aggregate_data",
+              "arguments": {
+                "data_label": "filtered_book_2",
+                "aggregation_operation": "count",
+                "distinct": false,
+                "limit": -1
+              }
+            },
+            {
+              "name": "aggregate_data",
+              "arguments": {
+                "distinct": false,
+                "limit": -1,
+                "key_name": "book_book_id",
+                "aggregation_operation": "count",
+                "data_label": "filtered_book_2"
+              }
+            },
+            {
+              "name": "aggregate_data",
+              "arguments": {
+                "limit": -1,
+                "data_label": "filtered_book_2",
+                "key_name": "book_book_id",
+                "aggregation_operation": "count",
+                "distinct": false
+              }
+            },
+            {
+              "name": "aggregate_data",
+              "arguments": {
+                "data_label": "filtered_book_2",
+                "aggregation_operation": "count",
+                "distinct": false,
+                "limit": -1
+              }
+            },
+            {
+              "name": "aggregate_data",
+              "arguments": {
+                "key_name": "book_book_id",
+                "aggregation_operation": "count",
+                "data_label": "filtered_book_2",
+                "distinct": false,
+                "limit": -1
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+]

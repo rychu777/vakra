@@ -1,0 +1,129 @@
+[
+  {
+    "uuid": "2b28654158b1-79cef2e0252d",
+    "domain": "college_completion",
+    "status": "success",
+    "error": "",
+    "duration_s": 28.078857833001166,
+    "llm_calls": 6,
+    "input_tokens": 9365,
+    "output_tokens": 471,
+    "executed_tool_calls": 3,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 1,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "Between 2011 to 2013, what is the average number of male Hispanic degree-seeking students at 2-year institutions who graduated within 150 percent of normal/expected time in the school with the biggest cohort size?",
+        "answer": "The tools did not return the information needed to calculate the average number of male Hispanic degree-seeking students who graduated within 150 percent of normal/expected time at the institution with the biggest cohort size between 2011 and 2013.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_institution_highest_grad_value",
+              "arguments": {
+                "state_abbr": "",
+                "level": "2-year",
+                "control": ""
+              }
+            },
+            {
+              "name": "get_institution_highest_grad_value",
+              "arguments": {
+                "control": "",
+                "level": "2-year",
+                "state_abbr": ""
+              }
+            },
+            {
+              "name": "get_avg_grad_150",
+              "arguments": {
+                "chronname": "Institution X",
+                "start_year": 2011,
+                "end_year": 2013,
+                "gender": "M",
+                "race": "H"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "2b28654158b1-fc29d84a34e2",
+    "domain": "college_completion",
+    "status": "success",
+    "error": "",
+    "duration_s": 6.520166791999145,
+    "llm_calls": 3,
+    "input_tokens": 6703,
+    "output_tokens": 169,
+    "executed_tool_calls": 1,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "What is the percentage of the number of 4-year public schools from Madison Area Technical College's home state in the state that has the most number of graduate cohort in 2012 from a private institute for profit, which is also the state with the highest number of students in the race of all students based on the control of the institution and level of the institution?",
+        "answer": "The information provided does not include the percentage of 4-year public schools from Madison Area Technical College's home state in the state with the most graduate cohort in 2012 from a private for-profit institution, nor does it provide the state with the highest number of students based on the control of the institution and level of the institution. Therefore, I cannot determine the requested percentage.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_institution_name_by_year_control",
+              "arguments": {
+                "year": 2012,
+                "control": "Private for-profit"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "2b28654158b1-9367f9117ff6",
+    "domain": "college_completion",
+    "status": "success",
+    "error": "",
+    "duration_s": 9.344409249999444,
+    "llm_calls": 5,
+    "input_tokens": 7930,
+    "output_tokens": 250,
+    "executed_tool_calls": 3,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "Among the race of all students, what is the percentage of Black students in the type and level of institution with the highest number of students?",
+        "answer": "The type and level of institution with the highest number of students is Private for-profit, 4-year. However, the percentage of Black students in this type and level of institution could not be determined from the available data.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_distinct_control_level_max_student_count",
+              "arguments": {
+                "race": "B"
+              }
+            },
+            {
+              "name": "get_percentage_graduates_state_year",
+              "arguments": {
+                "year": 2020,
+                "state": "NJ",
+                "race": "B"
+              }
+            },
+            {
+              "name": "get_percentage_graduates_state_year",
+              "arguments": {
+                "race": "B",
+                "state": "New Jersey",
+                "year": 2020
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+]

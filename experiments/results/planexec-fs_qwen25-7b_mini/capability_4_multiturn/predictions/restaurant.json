@@ -1,0 +1,93 @@
+[
+  {
+    "uuid": "ee275d64dafc-1f4097319815",
+    "domain": "restaurant",
+    "status": "success",
+    "error": "",
+    "duration_s": 22.349540916999104,
+    "llm_calls": 3,
+    "input_tokens": 7900,
+    "output_tokens": 127,
+    "executed_tool_calls": 1,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 1,
+        "query": "List all the cities in Sonoma County.",
+        "answer": "The cities in Sonoma County are: bodega bay, cotati, forestville, glen ellen, healdsburg, jenner, kenwood, pengrove, petaluma, rohnert park, santa rosa, sebastopol, and sonoma.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_cities_by_county",
+              "arguments": {
+                "county": "sonoma county"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "ee275d64dafc-385f613e4492",
+    "domain": "restaurant",
+    "status": "success",
+    "error": "",
+    "duration_s": 7.24536554199949,
+    "llm_calls": 3,
+    "input_tokens": 7909,
+    "output_tokens": 106,
+    "executed_tool_calls": 1,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 2,
+        "query": "How many restaurants in Broadway, Oakland received a review of no more than 3?",
+        "answer": "Based on the tool call results, there are 0 restaurants on Broadway in Oakland that received a review of no more than 3.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_count_restaurants_by_review_street_num",
+              "arguments": {
+                "review": 3,
+                "street_num": 1
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "ee275d64dafc-a8675fc91c4e",
+    "domain": "restaurant",
+    "status": "success",
+    "error": "",
+    "duration_s": 6.663265375000265,
+    "llm_calls": 3,
+    "input_tokens": 7905,
+    "output_tokens": 79,
+    "executed_tool_calls": 1,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 1,
+        "query": "How many restaurants are on Irving Street?",
+        "answer": "There are 14 restaurants on Irving Street.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_count_restaurants_by_street",
+              "arguments": {
+                "street_name": "irving"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+]

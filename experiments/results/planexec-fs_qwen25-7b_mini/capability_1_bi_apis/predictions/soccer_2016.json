@@ -1,0 +1,200 @@
+[
+  {
+    "uuid": "fe971e7f850a-f1a6df2c4bb0",
+    "domain": "soccer_2016",
+    "status": "success",
+    "error": "",
+    "duration_s": 36.87633645799906,
+    "llm_calls": 7,
+    "input_tokens": 17538,
+    "output_tokens": 550,
+    "executed_tool_calls": 5,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "Give the name of the striker in the match no. 419169, over no.3, ball no.2, inning no.2.",
+        "answer": "The striker in the match no. 419169, over no. 3, ball no. 2, inning no. 2 is JH Kallis.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "select_data_equal_to",
+              "arguments": {
+                "key_name": "Ball_by_Ball_Match_Id",
+                "value": 419169,
+                "data_label": "retrieved_Ball_1"
+              }
+            },
+            {
+              "name": "select_data_equal_to",
+              "arguments": {
+                "data_label": "filtered_Ball_1",
+                "key_name": "Ball_by_Ball_Over_Id",
+                "value": 3
+              }
+            },
+            {
+              "name": "select_data_equal_to",
+              "arguments": {
+                "data_label": "filtered_Ball_2",
+                "key_name": "Ball_by_Ball_Ball_Id",
+                "value": 2
+              }
+            },
+            {
+              "name": "select_data_equal_to",
+              "arguments": {
+                "data_label": "filtered_Ball_3",
+                "key_name": "Ball_by_Ball_Innings_No",
+                "value": 2
+              }
+            },
+            {
+              "name": "compute_data_min",
+              "arguments": {
+                "distinct": false,
+                "data_label": "filtered_Ball_4",
+                "key_name": "Ball_by_Ball_Striker"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "fe971e7f850a-1f165769876d",
+    "domain": "soccer_2016",
+    "status": "success",
+    "error": "",
+    "duration_s": 28.67728179200094,
+    "llm_calls": 8,
+    "input_tokens": 14520,
+    "output_tokens": 541,
+    "executed_tool_calls": 6,
+    "failed_tool_calls": 1,
+    "repeated_tool_calls": 1,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "What is the nationality of the 7th season Purple Cap winner?",
+        "answer": "The nationality of the 7th season Purple Cap winner is Australia.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "select_data_equal_to",
+              "arguments": {
+                "data_label": "retrieved_Season_1",
+                "key_name": "Season_Season_Id",
+                "value": 7
+              }
+            },
+            {
+              "name": "select_data_equal_to",
+              "arguments": {
+                "data_label": "filtered_Season_1",
+                "key_name": "Season_Purple_Cap",
+                "value": 131
+              }
+            },
+            {
+              "name": "select_data_equal_to",
+              "arguments": {
+                "data_label": "filtered_Season_1",
+                "key_name": "Season_Purple_Cap",
+                "value": 131
+              }
+            },
+            {
+              "name": "select_data_equal_to",
+              "arguments": {
+                "data_label": "filtered_Season_3",
+                "key_name": "Player_Player_Id",
+                "value": 133
+              }
+            },
+            {
+              "name": "select_unique_values",
+              "arguments": {}
+            },
+            {
+              "name": "select_unique_values",
+              "arguments": {
+                "unique_array": [
+                  {
+                    "Player_Country_Name": 1
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "fe971e7f850a-d17ca3fab3b6",
+    "domain": "soccer_2016",
+    "status": "success",
+    "error": "",
+    "duration_s": 21.29309191700122,
+    "llm_calls": 7,
+    "input_tokens": 9239,
+    "output_tokens": 481,
+    "executed_tool_calls": 5,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 2,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "Give the country where St. George's Park is located.",
+        "answer": "The information about St. George's Park could not be found in the provided dataset.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "select_data_equal_to",
+              "arguments": {
+                "data_label": "retrieved_Venue_1",
+                "key_name": "Venue_Venue_Name",
+                "value": "St. George's Park"
+              }
+            },
+            {
+              "name": "select_data_equal_to",
+              "arguments": {
+                "data_label": "retrieved_Venue_1",
+                "key_name": "Venue_Venue_Name",
+                "value": "St. George's Park"
+              }
+            },
+            {
+              "name": "select_data_equal_to",
+              "arguments": {
+                "value": "St. George's Park",
+                "data_label": "filtered_Venue_2",
+                "key_name": "City_City_Name"
+              }
+            },
+            {
+              "name": "select_data_equal_to",
+              "arguments": {
+                "data_label": "filtered_Venue_2",
+                "key_name": "City_City_Name",
+                "value": "St. George's Park"
+              }
+            },
+            {
+              "name": "compute_data_mean",
+              "arguments": {
+                "key_name": "Country_Country_Name",
+                "distinct": false,
+                "data_label": "filtered_Venue_2"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+]

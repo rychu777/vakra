@@ -1,0 +1,4003 @@
+{
+  "capability_name": "capability_bi_apis",
+  "groundtruth_dir": "/Users/rychu/Desktop/DNNs/vakra/data/dev_mini/capability_1_bi_apis/output",
+  "prediction_dir": "/Users/rychu/Desktop/DNNs/vakra/output/experiments/planexec-fs_qwen25-7b_mini/capability_1_bi_apis/predictions",
+  "domains": {
+    "address": {
+      "domain": "address",
+      "n_groundtruth": 3,
+      "n_prediction": 3,
+      "n_paired": 3,
+      "missing_prediction_uuids": [],
+      "extra_prediction_uuids": [],
+      "dialogues": [
+        {
+          "uuid": "d80c9bf910f1-8859742e10cd",
+          "score": 0.0,
+          "metadata": {
+            "capability": "capability_bi_apis",
+            "domain": "address",
+            "policy": {
+              "dialogue_aggregate": "mean",
+              "execute_mcp_tools": true
+            }
+          },
+          "details": {
+            "dialogue_score": 0.0,
+            "num_turns": 1,
+            "per_turn": [
+              {
+                "turn_id": 0,
+                "query": "For the county represented by Thompson Bennie G, how many bad aliases does it have?",
+                "pred_answer": "The county represented by Thompson Bennie G has 282 bad aliases.",
+                "score": 0.0,
+                "metadata": {
+                  "gt_steps": 4,
+                  "pred_steps": 4,
+                  "extra_steps": 0,
+                  "exactmatch_score": 0.0,
+                  "answer_score": 0.0,
+                  "groundedness_score": null,
+                  "score_explanation": {
+                    "answer": "Prediction does not match the ground truth number.",
+                    "exactmatch": "Missing expected tool_responses.\nMissing: ['210']\n",
+                    "groundedness": null
+                  }
+                }
+              }
+            ],
+            "aggregate": "mean"
+          }
+        },
+        {
+          "uuid": "d80c9bf910f1-29068be5de47",
+          "score": 1.0,
+          "metadata": {
+            "capability": "capability_bi_apis",
+            "domain": "address",
+            "policy": {
+              "dialogue_aggregate": "mean",
+              "execute_mcp_tools": true
+            }
+          },
+          "details": {
+            "dialogue_score": 1.0,
+            "num_turns": 1,
+            "per_turn": [
+              {
+                "turn_id": 0,
+                "query": "Which state is area code 878 in? Give the name of the state.",
+                "pred_answer": "The state for area code 878 is Pennsylvania.",
+                "score": 1.0,
+                "metadata": {
+                  "gt_steps": 3,
+                  "pred_steps": 3,
+                  "extra_steps": 0,
+                  "exactmatch_score": 0.0,
+                  "answer_score": 1.0,
+                  "groundedness_score": 1.0,
+                  "score_explanation": {
+                    "answer": "Matches the ground truth (Pennsylvania).",
+                    "exactmatch": "Missing expected tool_responses.\nMissing: [\"['PA', 'PA', 'PA', 'PA', 'PA', 'PA', 'PA', 'PA', 'PA', 'PA', 'PA', 'PA', 'PA', 'PA', 'PA', 'PA', 'PA', 'PA', 'PA', 'PA', 'PA', 'PA', 'PA', 'PA', 'PA', 'PA', 'PA', 'PA', 'PA', 'PA', 'PA', 'PA', 'PA', 'PA', 'PA', 'PA', 'PA', 'PA', 'PA', 'PA', 'PA', 'PA', 'PA', 'PA', 'PA', 'PA', 'PA', 'PA', 'PA', 'PA', 'PA', 'PA', 'PA', 'PA', 'PA', 'PA', 'PA', 'PA', 'PA', 'PA', 'PA', 'PA', 'PA', 'PA', 'PA', 'PA', 'PA', 'PA', 'PA', 'PA', 'PA', 'PA', 'PA', 'PA', 'PA', 'PA', 'PA', 'PA', 'PA', 'PA', 'PA', 'PA', 'PA', 'PA', 'PA', 'PA', 'PA', 'PA', 'PA', 'PA', 'PA', 'PA', 'PA', 'PA', 'PA', 'PA', 'PA', 'PA', 'PA', 'PA', 'PA', 'PA', 'PA', 'PA', 'PA', 'PA', 'PA', 'PA', 'PA', 'PA', 'PA', 'PA', 'PA', 'PA', 'PA', 'PA', 'PA', 'PA', 'PA', 'PA', 'PA', 'PA', 'PA']\"]\n",
+                    "groundedness": "The response directly states that area code 878 is in Pennsylvania, which is supported by the document’s records showing the state code “pa” for area code 878."
+                  }
+                }
+              }
+            ],
+            "aggregate": "mean"
+          }
+        },
+        {
+          "uuid": "d80c9bf910f1-3d03baa7ba4c",
+          "score": 1.0,
+          "metadata": {
+            "capability": "capability_bi_apis",
+            "domain": "address",
+            "policy": {
+              "dialogue_aggregate": "mean",
+              "execute_mcp_tools": true
+            }
+          },
+          "details": {
+            "dialogue_score": 1.0,
+            "num_turns": 1,
+            "per_turn": [
+              {
+                "turn_id": 0,
+                "query": "Name both the alias and the bad alias of zip code 38015.",
+                "pred_answer": "The alias for zip code 38015 is Burlison, and the bad alias is Randolph.",
+                "score": 1.0,
+                "metadata": {
+                  "gt_steps": 4,
+                  "pred_steps": 7,
+                  "extra_steps": 3,
+                  "exactmatch_score": 0.0,
+                  "answer_score": 1.0,
+                  "groundedness_score": 1.0,
+                  "score_explanation": {
+                    "answer": "Matches the two items exactly.",
+                    "exactmatch": "Missing expected tool_responses.\nMissing: [\"['Burlison', 'Randolph']\"]\n",
+                    "groundedness": "The response directly states the alias and bad alias for zip code 38015, which are explicitly provided in the document (filtered_alias_1 record)."
+                  }
+                }
+              }
+            ],
+            "aggregate": "mean"
+          }
+        }
+      ],
+      "summary": {
+        "num_samples": 3,
+        "num_correct": 2.0,
+        "mean_dialogue_score": 0.6666666666666666,
+        "min_dialogue_score": 0.0,
+        "max_dialogue_score": 1.0
+      }
+    },
+    "airline": {
+      "domain": "airline",
+      "n_groundtruth": 3,
+      "n_prediction": 3,
+      "n_paired": 3,
+      "missing_prediction_uuids": [],
+      "extra_prediction_uuids": [],
+      "dialogues": [
+        {
+          "uuid": "1b288c5c6dc9-bf4e172b5be8",
+          "score": 0.0,
+          "metadata": {
+            "capability": "capability_bi_apis",
+            "domain": "airline",
+            "policy": {
+              "dialogue_aggregate": "mean",
+              "execute_mcp_tools": true
+            }
+          },
+          "details": {
+            "dialogue_score": 0.0,
+            "num_turns": 1,
+            "per_turn": [
+              {
+                "turn_id": 0,
+                "query": "Tell the number of fights landed earlier on Miami Airport on 2018/8/12.",
+                "pred_answer": "The number of fights landed earlier on Miami Airport on 2018/8/12 is 239.",
+                "score": 0.0,
+                "metadata": {
+                  "gt_steps": 5,
+                  "pred_steps": 7,
+                  "extra_steps": 2,
+                  "exactmatch_score": 0.0,
+                  "answer_score": 0.0,
+                  "groundedness_score": null,
+                  "score_explanation": {
+                    "answer": "Prediction does not match the ground truth number.",
+                    "exactmatch": "Missing expected tool_responses.\nMissing: ['110']\n",
+                    "groundedness": null
+                  }
+                }
+              }
+            ],
+            "aggregate": "mean"
+          }
+        },
+        {
+          "uuid": "1b288c5c6dc9-e3e03ef39c30",
+          "score": 0.0,
+          "metadata": {
+            "capability": "capability_bi_apis",
+            "domain": "airline",
+            "policy": {
+              "dialogue_aggregate": "mean",
+              "execute_mcp_tools": true
+            }
+          },
+          "details": {
+            "dialogue_score": 0.0,
+            "num_turns": 1,
+            "per_turn": [
+              {
+                "turn_id": 0,
+                "query": "Provide the name of the airport which landed the most number of flights on 2018/8/15.",
+                "pred_answer": "The airport that landed the most number of flights on 2018/8/15 is Dallas/Fort Worth International, with the description \"Dallas/Fort Worth, TX: Dallas/Fort Worth International\".",
+                "score": 0.0,
+                "metadata": {
+                  "gt_steps": 4,
+                  "pred_steps": 6,
+                  "extra_steps": 2,
+                  "exactmatch_score": 0.0,
+                  "answer_score": 0.0,
+                  "groundedness_score": null,
+                  "score_explanation": {
+                    "answer": "The prediction names Dallas/Fort Worth International, whereas the ground truth specifies Yuma MCAS/Yuma International. They do not match.",
+                    "exactmatch": "Missing expected tool_responses.\nMissing: ['Yuma, AZ: Yuma MCAS/Yuma International']\n",
+                    "groundedness": null
+                  }
+                }
+              }
+            ],
+            "aggregate": "mean"
+          }
+        },
+        {
+          "uuid": "1b288c5c6dc9-ba75728bc222",
+          "score": 0.0,
+          "metadata": {
+            "capability": "capability_bi_apis",
+            "domain": "airline",
+            "policy": {
+              "dialogue_aggregate": "mean",
+              "execute_mcp_tools": true
+            }
+          },
+          "details": {
+            "dialogue_score": 0.0,
+            "num_turns": 1,
+            "per_turn": [
+              {
+                "turn_id": 0,
+                "query": "Please list any three airports with their codes.",
+                "pred_answer": "Here are three airports with their codes:\n- 01A: Afognak Lake, AK: Afognak Lake Airport\n- 03A: Granite Mountain, AK: Bear Creek Mining Strip\n- 04A: Lik, AK: Lik Mining Camp",
+                "score": 0.0,
+                "metadata": {
+                  "gt_steps": 3,
+                  "pred_steps": 2,
+                  "extra_steps": 0,
+                  "exactmatch_score": 0.0,
+                  "answer_score": 0.0,
+                  "groundedness_score": null,
+                  "score_explanation": {
+                    "answer": "The prediction lists three airports, but the ground truth contains only one. Since the prediction does not match the exact set of items in the ground truth, it does not satisfy the scoring criteria.",
+                    "exactmatch": "Missing expected tool_responses.\nMissing: [\"[['01A', '03A', '04A'], ['Afognak Lake, AK: Afognak Lake Airport', 'Granite Mountain, AK: Bear Creek Mining Strip', 'Lik, AK: Lik Mining Camp']]\"]\n",
+                    "groundedness": null
+                  }
+                }
+              }
+            ],
+            "aggregate": "mean"
+          }
+        }
+      ],
+      "summary": {
+        "num_samples": 3,
+        "num_correct": 0.0,
+        "mean_dialogue_score": 0.0,
+        "min_dialogue_score": 0.0,
+        "max_dialogue_score": 0.0
+      }
+    },
+    "authors": {
+      "domain": "authors",
+      "n_groundtruth": 3,
+      "n_prediction": 3,
+      "n_paired": 3,
+      "missing_prediction_uuids": [],
+      "extra_prediction_uuids": [],
+      "dialogues": [
+        {
+          "uuid": "840942187214-40e57e5b5a58",
+          "score": 0.0,
+          "metadata": {
+            "capability": "capability_bi_apis",
+            "domain": "authors",
+            "policy": {
+              "dialogue_aggregate": "mean",
+              "execute_mcp_tools": true
+            }
+          },
+          "details": {
+            "dialogue_score": 0.0,
+            "num_turns": 1,
+            "per_turn": [
+              {
+                "turn_id": 0,
+                "query": "Among the papers published in the journal \"Molecular Brain\", how many of them were published in the year 2011?",
+                "pred_answer": "The information provided does not include any papers published in the journal \"Molecular Brain\" for the year 2011.",
+                "score": 0.0,
+                "metadata": {
+                  "gt_steps": 4,
+                  "pred_steps": 5,
+                  "extra_steps": 1,
+                  "exactmatch_score": 0.0,
+                  "answer_score": 0.0,
+                  "groundedness_score": null,
+                  "score_explanation": {
+                    "answer": "The prediction states there were no 2011 papers, but the ground truth says there was 1. They do not match.",
+                    "exactmatch": "Missing expected tool_responses.\nMissing: ['1']\n",
+                    "groundedness": null
+                  }
+                }
+              }
+            ],
+            "aggregate": "mean"
+          }
+        },
+        {
+          "uuid": "840942187214-42cc7b085a87",
+          "score": 0.0,
+          "metadata": {
+            "capability": "capability_bi_apis",
+            "domain": "authors",
+            "policy": {
+              "dialogue_aggregate": "mean",
+              "execute_mcp_tools": true
+            }
+          },
+          "details": {
+            "dialogue_score": 0.0,
+            "num_turns": 1,
+            "per_turn": [
+              {
+                "turn_id": 0,
+                "query": "List the short name of all conferences whose full name begins with International Symposium.",
+                "pred_answer": "The short name of the conference whose full name begins with \"International Symposium\" is not listed in the provided data.",
+                "score": 0.0,
+                "metadata": {
+                  "gt_steps": 3,
+                  "pred_steps": 3,
+                  "extra_steps": 0,
+                  "exactmatch_score": 0.0,
+                  "answer_score": 0.0,
+                  "groundedness_score": null,
+                  "score_explanation": {
+                    "answer": "The prediction claims no short names exist, but the ground truth lists many. It does not match the correct answer.",
+                    "exactmatch": "Missing expected tool_responses.\nMissing: [\"['ISAAC', 'ISCA', 'ISCIS', 'ISIPTA', 'ISLPED', 'ISMAR', 'ISOOMS', 'ISPD', 'ISQED', 'ISSAC', 'ISSTA', 'ISMM', 'MICRO', 'DOA', 'DPDS', 'HPCS', 'CODAS', 'EUROCODE', 'HPCA', 'ISA', 'ISADS', 'ISCOPE', 'ISEC', 'ISER', 'ISESS', 'ISMDA', 'ISOTAS', 'ISPA', 'ISPAN', 'ISPDC', 'ISSS', 'ISSS', 'ISWC', 'ITCC', 'MA', 'PDSE', 'Performance', 'SIGAL', 'PASCO', 'ISBMS', 'ISCC', 'ISDL', 'ISESE', 'ISM', 'ISMIR', 'ISMS', 'ISNN', 'ISPASS', 'ISSRE', 'ISVC', 'ISVD', 'ISWS', 'POSTA', 'WIKIS', 'ISCN', 'ISICT', 'ISUVR', 'ISW', 'ISIP', 'SIES', 'ISBRA', 'ISICA', 'ISECS', 'ISRR', 'ISAS', 'ISAUHC', 'ISTC', 'UMC', 'SSC', 'ISUC', 'UUST', 'VLSI-DAT', 'VLSI-TSA', 'ISWREP', 'ISWCS', 'WPMC', 'ISWPC', 'ISAC', 'ISBAST', 'METAMAT', 'CTS', 'CNSDSP', 'ISCID', 'CINTI', 'ISCIII', 'SBAC-PADW', '3CA', 'ELECTROMOTION', 'CNMT', 'CNDS', 'ISCSCT', 'CSA', 'ISCCS', 'ISCV', 'ISCCSP', 'ISDPE', 'ISDEIV', 'ANTS', 'APM', 'ISI', 'ISEEE', 'ISEIM', 'EMCEUROPE', 'EMAP', 'ISED', 'ISEIMA', 'EcoDesign', 'ISEFS', 'HIBIT', 'HONET', 'SHUSER', 'ISVC', 'ISIDF', 'ISPA', 'IEEC', 'ISISE', 'ISITC', 'ITSim', 'ISITA', 'INISTA', 'ISIC', 'INBS', 'IPTC', 'ISIMP', 'SISY', 'IUCE', 'LINDI', 'ANTEM/URSI', 'ISAPE', 'ISMA', 'ISMICT', 'MHS', 'MAPE', 'MMSE', 'NOCS', 'AT', 'ISNINC', 'ISNE', 'SYMPOL', 'OMODS', 'ISOT', 'PAAP', 'IPFA', 'PMA', 'PPID', 'SPEEDAM', 'ISPSD', 'SAMI', 'ISABEL', 'AISP', 'ISPS', 'ISRCS', 'SCAN', 'SSBSE', 'ISSPA', 'ISSCS', 'SIPNN', 'ISSLS', 'ISESEE', 'ISSCAA', 'ISTAS', 'IST']\"]\n",
+                    "groundedness": null
+                  }
+                }
+              }
+            ],
+            "aggregate": "mean"
+          }
+        },
+        {
+          "uuid": "840942187214-c3dc87c6f2c2",
+          "score": 1.0,
+          "metadata": {
+            "capability": "capability_bi_apis",
+            "domain": "authors",
+            "policy": {
+              "dialogue_aggregate": "mean",
+              "execute_mcp_tools": true
+            }
+          },
+          "details": {
+            "dialogue_score": 1.0,
+            "num_turns": 1,
+            "per_turn": [
+              {
+                "turn_id": 0,
+                "query": "Indicate the year and a full name of the journal in which the publication named 'Area Effects in Cepaea' was published.",
+                "pred_answer": "The publication 'Area Effects in Cepaea' was published in 1963 in the journal Philosophical Transactions of The Royal Society B: Biological Sciences.",
+                "score": 1.0,
+                "metadata": {
+                  "gt_steps": 4,
+                  "pred_steps": 5,
+                  "extra_steps": 1,
+                  "exactmatch_score": 0.0,
+                  "answer_score": 1.0,
+                  "groundedness_score": 1.0,
+                  "score_explanation": {
+                    "answer": "Matches exactly.",
+                    "exactmatch": "Missing expected tool_responses.\nMissing: [\"[1963, 'Philosophical Transactions of The Royal Society B: Biological Sciences']\"]\n",
+                    "groundedness": "The response accurately states the year (1963) and full journal name (“philosophical transactions of the royal society b: biological sciences”) for the publication “area effects in cepaea,” which is directly supported by the document’s data."
+                  }
+                }
+              }
+            ],
+            "aggregate": "mean"
+          }
+        }
+      ],
+      "summary": {
+        "num_samples": 3,
+        "num_correct": 1.0,
+        "mean_dialogue_score": 0.3333333333333333,
+        "min_dialogue_score": 0.0,
+        "max_dialogue_score": 1.0
+      }
+    },
+    "beer_factory": {
+      "domain": "beer_factory",
+      "n_groundtruth": 3,
+      "n_prediction": 3,
+      "n_paired": 3,
+      "missing_prediction_uuids": [],
+      "extra_prediction_uuids": [],
+      "dialogues": [
+        {
+          "uuid": "a823e527d383-f4a2dc08d857",
+          "score": 1.0,
+          "metadata": {
+            "capability": "capability_bi_apis",
+            "domain": "beer_factory",
+            "policy": {
+              "dialogue_aggregate": "mean",
+              "execute_mcp_tools": true
+            }
+          },
+          "details": {
+            "dialogue_score": 1.0,
+            "num_turns": 1,
+            "per_turn": [
+              {
+                "turn_id": 0,
+                "query": "For the customer who leaves the review content of \"Tastes like Australia.\", when was his/her first purchase date?",
+                "pred_answer": "The customer who left the review content of \"Tastes like Australia.\" has a first purchase date of 2012-08-22.",
+                "score": 1.0,
+                "metadata": {
+                  "gt_steps": 3,
+                  "pred_steps": 3,
+                  "extra_steps": 0,
+                  "exactmatch_score": 0.0,
+                  "answer_score": 1.0,
+                  "groundedness_score": 1.0,
+                  "score_explanation": {
+                    "answer": "Matches the exact date.",
+                    "exactmatch": "Missing expected tool_responses.\nMissing: ['2012-08-22']\n",
+                    "groundedness": "The claim directly matches the record in the document showing the review text and the first purchase date."
+                  }
+                }
+              }
+            ],
+            "aggregate": "mean"
+          }
+        },
+        {
+          "uuid": "a823e527d383-5e423eff390e",
+          "score": 0.0,
+          "metadata": {
+            "capability": "capability_bi_apis",
+            "domain": "beer_factory",
+            "policy": {
+              "dialogue_aggregate": "mean",
+              "execute_mcp_tools": true
+            }
+          },
+          "details": {
+            "dialogue_score": 0.0,
+            "num_turns": 1,
+            "per_turn": [
+              {
+                "turn_id": 0,
+                "query": "How many sweet bottled root beers that do not contain cane sugar were purchased in 2015 through the selling company located in Sac State American River Courtyard?",
+                "pred_answer": "Based on the provided data, there were no sweet bottled root beers that do not contain cane sugar and were purchased in 2015 through the selling company located in Sac State American River Courtyard.",
+                "score": 0.0,
+                "metadata": {
+                  "gt_steps": 7,
+                  "pred_steps": 7,
+                  "extra_steps": 0,
+                  "exactmatch_score": 0.0,
+                  "answer_score": 0.0,
+                  "groundedness_score": null,
+                  "score_explanation": {
+                    "answer": "The prediction states zero purchases, while the ground truth is 131, so it does not match.",
+                    "exactmatch": "Missing expected tool_responses.\nMissing: ['131']\n",
+                    "groundedness": null
+                  }
+                }
+              }
+            ],
+            "aggregate": "mean"
+          }
+        },
+        {
+          "uuid": "a823e527d383-35ef403b9e7e",
+          "score": 0.0,
+          "metadata": {
+            "capability": "capability_bi_apis",
+            "domain": "beer_factory",
+            "policy": {
+              "dialogue_aggregate": "mean",
+              "execute_mcp_tools": true
+            }
+          },
+          "details": {
+            "dialogue_score": 0.0,
+            "num_turns": 1,
+            "per_turn": [
+              {
+                "turn_id": 0,
+                "query": "How many stars did Urijah Faber rate for Frostie?",
+                "pred_answer": "Urijah Faber rated Frostie (BrandID 10014) with 1 star.",
+                "score": 0.0,
+                "metadata": {
+                  "gt_steps": 5,
+                  "pred_steps": 4,
+                  "extra_steps": 0,
+                  "exactmatch_score": 0.0,
+                  "answer_score": 0.0,
+                  "groundedness_score": null,
+                  "score_explanation": {
+                    "answer": "Prediction gives 1 star, but ground truth is 3 stars.",
+                    "exactmatch": "Missing expected tool_responses.\nMissing: ['3']\n",
+                    "groundedness": null
+                  }
+                }
+              }
+            ],
+            "aggregate": "mean"
+          }
+        }
+      ],
+      "summary": {
+        "num_samples": 3,
+        "num_correct": 1.0,
+        "mean_dialogue_score": 0.3333333333333333,
+        "min_dialogue_score": 0.0,
+        "max_dialogue_score": 1.0
+      }
+    },
+    "bike_share_1": {
+      "domain": "bike_share_1",
+      "n_groundtruth": 3,
+      "n_prediction": 3,
+      "n_paired": 3,
+      "missing_prediction_uuids": [],
+      "extra_prediction_uuids": [],
+      "dialogues": [
+        {
+          "uuid": "10050cfaf017-7af5b9000fc6",
+          "score": 1.0,
+          "metadata": {
+            "capability": "capability_bi_apis",
+            "domain": "bike_share_1",
+            "policy": {
+              "dialogue_aggregate": "mean",
+              "execute_mcp_tools": true
+            }
+          },
+          "details": {
+            "dialogue_score": 1.0,
+            "num_turns": 1,
+            "per_turn": [
+              {
+                "turn_id": 0,
+                "query": "What is the average duration of bike trips in the city of Palo Alto?",
+                "pred_answer": "The average duration of bike trips in the city of Palo Alto is approximately 3964 seconds.",
+                "score": 1.0,
+                "metadata": {
+                  "gt_steps": 3,
+                  "pred_steps": 3,
+                  "extra_steps": 0,
+                  "exactmatch_score": 1.0,
+                  "answer_score": null,
+                  "groundedness_score": 1.0,
+                  "score_explanation": {
+                    "answer": null,
+                    "exactmatch": "All expected tool_responses are present in actual.",
+                    "groundedness": "The response restates the average duration value (3963.8877095831413) that appears in the document, so it is fully grounded."
+                  }
+                }
+              }
+            ],
+            "aggregate": "mean"
+          }
+        },
+        {
+          "uuid": "10050cfaf017-6817ccfcb24d",
+          "score": 0.0,
+          "metadata": {
+            "capability": "capability_bi_apis",
+            "domain": "bike_share_1",
+            "policy": {
+              "dialogue_aggregate": "mean",
+              "execute_mcp_tools": true
+            }
+          },
+          "details": {
+            "dialogue_score": 0.0,
+            "num_turns": 1,
+            "per_turn": [
+              {
+                "turn_id": 0,
+                "query": "How many trips which subscription types were Subscriber and ended in San Jose city?",
+                "pred_answer": "There are 0 trips with subscription type Subscriber that ended in San Jose city.",
+                "score": 0.0,
+                "metadata": {
+                  "gt_steps": 4,
+                  "pred_steps": 4,
+                  "extra_steps": 0,
+                  "exactmatch_score": 0.0,
+                  "answer_score": 0.0,
+                  "groundedness_score": null,
+                  "score_explanation": {
+                    "answer": "The prediction states 0 trips, but the ground truth is 31594, so it does not match.",
+                    "exactmatch": "Missing expected tool_responses.\nMissing: ['31594']\n",
+                    "groundedness": null
+                  }
+                }
+              }
+            ],
+            "aggregate": "mean"
+          }
+        },
+        {
+          "uuid": "10050cfaf017-c1a3b65506af",
+          "score": 0.0,
+          "metadata": {
+            "capability": "capability_bi_apis",
+            "domain": "bike_share_1",
+            "policy": {
+              "dialogue_aggregate": "mean",
+              "execute_mcp_tools": true
+            }
+          },
+          "details": {
+            "dialogue_score": 0.0,
+            "num_turns": 1,
+            "per_turn": [
+              {
+                "turn_id": 0,
+                "query": "Please calculate the average duration of trips started at South Van Ness at Market in 2015.",
+                "pred_answer": "There are no trip records in the dataset for the year 2015 that started at South Van Ness at Market.",
+                "score": 0.0,
+                "metadata": {
+                  "gt_steps": 4,
+                  "pred_steps": 5,
+                  "extra_steps": 1,
+                  "exactmatch_score": 0.0,
+                  "answer_score": 0.0,
+                  "groundedness_score": null,
+                  "score_explanation": {
+                    "answer": "The prediction states there are no records, while the ground truth gives a numeric average. They do not match.",
+                    "exactmatch": "Missing expected tool_responses.\nMissing: ['831.1239029426949']\n",
+                    "groundedness": null
+                  }
+                }
+              }
+            ],
+            "aggregate": "mean"
+          }
+        }
+      ],
+      "summary": {
+        "num_samples": 3,
+        "num_correct": 1.0,
+        "mean_dialogue_score": 0.3333333333333333,
+        "min_dialogue_score": 0.0,
+        "max_dialogue_score": 1.0
+      }
+    },
+    "book_publishing_company": {
+      "domain": "book_publishing_company",
+      "n_groundtruth": 3,
+      "n_prediction": 3,
+      "n_paired": 3,
+      "missing_prediction_uuids": [],
+      "extra_prediction_uuids": [],
+      "dialogues": [
+        {
+          "uuid": "5661cd917583-e54b4404190f",
+          "score": 0.0,
+          "metadata": {
+            "capability": "capability_bi_apis",
+            "domain": "book_publishing_company",
+            "policy": {
+              "dialogue_aggregate": "mean",
+              "execute_mcp_tools": true
+            }
+          },
+          "details": {
+            "dialogue_score": 0.0,
+            "num_turns": 1,
+            "per_turn": [
+              {
+                "turn_id": 0,
+                "query": "What is the price of the book that sells the best?",
+                "pred_answer": "The price of the book that sells the best is $20.00, which is the book titled \"Secrets of Silicon Valley\".",
+                "score": 0.0,
+                "metadata": {
+                  "gt_steps": 4,
+                  "pred_steps": 5,
+                  "extra_steps": 1,
+                  "exactmatch_score": 0.0,
+                  "answer_score": 0.0,
+                  "groundedness_score": null,
+                  "score_explanation": {
+                    "answer": "Prediction gives $20.00, which does not match the ground truth price of 10.95.",
+                    "exactmatch": "Missing expected tool_responses.\nMissing: ['10.95']\n",
+                    "groundedness": null
+                  }
+                }
+              }
+            ],
+            "aggregate": "mean"
+          }
+        },
+        {
+          "uuid": "5661cd917583-7d126a36167d",
+          "score": 1.0,
+          "metadata": {
+            "capability": "capability_bi_apis",
+            "domain": "book_publishing_company",
+            "policy": {
+              "dialogue_aggregate": "mean",
+              "execute_mcp_tools": true
+            }
+          },
+          "details": {
+            "dialogue_score": 1.0,
+            "num_turns": 1,
+            "per_turn": [
+              {
+                "turn_id": 0,
+                "query": "In which country is the publisher of the book \"Life Without Fear\" located?",
+                "pred_answer": "The publisher of the book \"Life Without Fear\" is located in the USA.",
+                "score": 1.0,
+                "metadata": {
+                  "gt_steps": 3,
+                  "pred_steps": 4,
+                  "extra_steps": 1,
+                  "exactmatch_score": 0.0,
+                  "answer_score": 1.0,
+                  "groundedness_score": 1.0,
+                  "score_explanation": {
+                    "answer": "Matches the ground truth.",
+                    "exactmatch": "Missing expected tool_responses.\nMissing: ['USA']\n",
+                    "groundedness": "The claim that the publisher of \"life without fear\" is located in the USA is directly supported by the document, which lists the publisher's country as \"usa\"."
+                  }
+                }
+              }
+            ],
+            "aggregate": "mean"
+          }
+        },
+        {
+          "uuid": "5661cd917583-df184354abd3",
+          "score": 1.0,
+          "metadata": {
+            "capability": "capability_bi_apis",
+            "domain": "book_publishing_company",
+            "policy": {
+              "dialogue_aggregate": "mean",
+              "execute_mcp_tools": true
+            }
+          },
+          "details": {
+            "dialogue_score": 1.0,
+            "num_turns": 1,
+            "per_turn": [
+              {
+                "turn_id": 0,
+                "query": "Which job level is O'Rourke at?",
+                "pred_answer": "O'Rourke's job level is 100.",
+                "score": 1.0,
+                "metadata": {
+                  "gt_steps": 3,
+                  "pred_steps": 2,
+                  "extra_steps": 0,
+                  "exactmatch_score": 0.0,
+                  "answer_score": 1.0,
+                  "groundedness_score": 1.0,
+                  "score_explanation": {
+                    "answer": "Matches the ground truth number 100.",
+                    "exactmatch": "Missing expected tool_responses.\nMissing: ['100']\n",
+                    "groundedness": "The response directly states the job level (100) for O'Rourke, which is exactly the value present in the document’s filtered record."
+                  }
+                }
+              }
+            ],
+            "aggregate": "mean"
+          }
+        }
+      ],
+      "summary": {
+        "num_samples": 3,
+        "num_correct": 2.0,
+        "mean_dialogue_score": 0.6666666666666666,
+        "min_dialogue_score": 0.0,
+        "max_dialogue_score": 1.0
+      }
+    },
+    "books": {
+      "domain": "books",
+      "n_groundtruth": 3,
+      "n_prediction": 3,
+      "n_paired": 3,
+      "missing_prediction_uuids": [],
+      "extra_prediction_uuids": [],
+      "dialogues": [
+        {
+          "uuid": "6e317bcd6839-188808fc950e",
+          "score": 1.0,
+          "metadata": {
+            "capability": "capability_bi_apis",
+            "domain": "books",
+            "policy": {
+              "dialogue_aggregate": "mean",
+              "execute_mcp_tools": true
+            }
+          },
+          "details": {
+            "dialogue_score": 1.0,
+            "num_turns": 1,
+            "per_turn": [
+              {
+                "turn_id": 0,
+                "query": "What is the publication date of the book with the most pages?",
+                "pred_answer": "The book with the most pages was published on 2004-10-17.",
+                "score": 1.0,
+                "metadata": {
+                  "gt_steps": 3,
+                  "pred_steps": 3,
+                  "extra_steps": 0,
+                  "exactmatch_score": 0.0,
+                  "answer_score": 1.0,
+                  "groundedness_score": 1.0,
+                  "score_explanation": {
+                    "answer": "Matches the date exactly.",
+                    "exactmatch": "Missing expected tool_responses.\nMissing: ['2004-10-17']\n",
+                    "groundedness": "The response restates the publication date (2004‑10‑17) of the record with the highest num_pages (6576) from the sorted_book_1 data, which is directly present in the document."
+                  }
+                }
+              }
+            ],
+            "aggregate": "mean"
+          }
+        },
+        {
+          "uuid": "6e317bcd6839-af1facd900db",
+          "score": 0.0,
+          "metadata": {
+            "capability": "capability_bi_apis",
+            "domain": "books",
+            "policy": {
+              "dialogue_aggregate": "mean",
+              "execute_mcp_tools": true
+            }
+          },
+          "details": {
+            "dialogue_score": 0.0,
+            "num_turns": 1,
+            "per_turn": [
+              {
+                "turn_id": 0,
+                "query": "List all the authors named \"George\".",
+                "pred_answer": "The authors named \"George\" are George Young, George Adamson, and George A. Reisch.",
+                "score": 0.0,
+                "metadata": {
+                  "gt_steps": 3,
+                  "pred_steps": 2,
+                  "extra_steps": 0,
+                  "exactmatch_score": 0.0,
+                  "answer_score": 0.0,
+                  "groundedness_score": null,
+                  "score_explanation": {
+                    "answer": "The prediction lists only three authors, while the ground truth lists many more. It does not match the full set of items.",
+                    "exactmatch": "Missing expected tool_responses.\nMissing: [\"['George Young', 'George Adamson', 'George A. Reisch', 'George Alec Effinger', 'George Balanchine', 'George Beahm', 'George Bernard Shaw', 'George Breitman', 'George Clayton Johnson', 'George Condo', 'George Crile', 'George Cruikshank', 'George D. Economou', 'George D. Schade', 'George E. Stanley', 'George Egerton', 'George Eliot', 'George F. Jewsbury', 'George Ford', 'George Gamow', 'George Gesner', 'George Gibian', 'George Gladir', 'George Grant', 'George H. Scherr', 'George H. Wood', 'George Henrik von Wright', 'George Henry Jennings', 'George Herbert Palmer', 'George J. Becker', 'George J. Firmage', 'George Lakoff', 'George Lucas', 'George M. Towle', 'George MacDonald', 'George MacDonald Fraser', 'George Orwell', 'George Ovitt Jr.', 'George Pelecanos', 'George Pérez', 'George Plimpton', 'George Pratt', 'George R. Stewart', 'George R.R. Martin', 'George Rawlinson', 'George Reavy', 'George Ritzer', 'George S. Clason', 'George Saintsbury', 'George Saunders', 'George Seferis', 'George Selden', 'George Smoot', 'George Stade', 'George Stalk Jr.', 'George Steiner', 'George Sullivan', 'George Thibaut', 'George Thomson', 'George Ulrich', 'George Washington', 'George Weigel', 'George Zebrowski', 'Georges Bataille', 'Georges Perec', 'Georges Simenon', 'Georgette Heyer']\"]\n",
+                    "groundedness": null
+                  }
+                }
+              }
+            ],
+            "aggregate": "mean"
+          }
+        },
+        {
+          "uuid": "6e317bcd6839-cb84d7ae9dd2",
+          "score": 0.0,
+          "metadata": {
+            "capability": "capability_bi_apis",
+            "domain": "books",
+            "policy": {
+              "dialogue_aggregate": "mean",
+              "execute_mcp_tools": true
+            }
+          },
+          "details": {
+            "dialogue_score": 0.0,
+            "num_turns": 1,
+            "per_turn": [
+              {
+                "turn_id": 0,
+                "query": "How many books were published by Brava in 2006?",
+                "pred_answer": "6 books were published by Thomas Nelson in 2006.",
+                "score": 0.0,
+                "metadata": {
+                  "gt_steps": 5,
+                  "pred_steps": 9,
+                  "extra_steps": 4,
+                  "exactmatch_score": 0.0,
+                  "answer_score": 0.0,
+                  "groundedness_score": null,
+                  "score_explanation": {
+                    "answer": "Prediction does not match the ground truth answer.",
+                    "exactmatch": "Missing expected tool_responses.\nMissing: ['1']\n",
+                    "groundedness": null
+                  }
+                }
+              }
+            ],
+            "aggregate": "mean"
+          }
+        }
+      ],
+      "summary": {
+        "num_samples": 3,
+        "num_correct": 1.0,
+        "mean_dialogue_score": 0.3333333333333333,
+        "min_dialogue_score": 0.0,
+        "max_dialogue_score": 1.0
+      }
+    },
+    "cars": {
+      "domain": "cars",
+      "n_groundtruth": 3,
+      "n_prediction": 3,
+      "n_paired": 3,
+      "missing_prediction_uuids": [],
+      "extra_prediction_uuids": [],
+      "dialogues": [
+        {
+          "uuid": "1f58b1e965af-49f2b72eddcb",
+          "score": 0.0,
+          "metadata": {
+            "capability": "capability_bi_apis",
+            "domain": "cars",
+            "policy": {
+              "dialogue_aggregate": "mean",
+              "execute_mcp_tools": true
+            }
+          },
+          "details": {
+            "dialogue_score": 0.0,
+            "num_turns": 1,
+            "per_turn": [
+              {
+                "turn_id": 0,
+                "query": "What is the acceleration of the most expensive car?",
+                "pred_answer": "The acceleration of the most expensive car is 11.0, as the most expensive car in the dataset has an acceleration of 11.0 seconds.",
+                "score": 0.0,
+                "metadata": {
+                  "gt_steps": 4,
+                  "pred_steps": 3,
+                  "extra_steps": 0,
+                  "exactmatch_score": 0.0,
+                  "answer_score": 0.0,
+                  "groundedness_score": null,
+                  "score_explanation": {
+                    "answer": "Prediction gives 11.0, but ground truth is 14.5.",
+                    "exactmatch": "Missing expected tool_responses.\nMissing: ['14.5']\n",
+                    "groundedness": null
+                  }
+                }
+              }
+            ],
+            "aggregate": "mean"
+          }
+        },
+        {
+          "uuid": "1f58b1e965af-29698d7878a1",
+          "score": 0.0,
+          "metadata": {
+            "capability": "capability_bi_apis",
+            "domain": "cars",
+            "policy": {
+              "dialogue_aggregate": "mean",
+              "execute_mcp_tools": true
+            }
+          },
+          "details": {
+            "dialogue_score": 0.0,
+            "num_turns": 1,
+            "per_turn": [
+              {
+                "turn_id": 0,
+                "query": "Show the origin country of Chevrolet Malibu.",
+                "pred_answer": "The origin country of Chevrolet Malibu is USA.",
+                "score": 0.0,
+                "metadata": {
+                  "gt_steps": 3,
+                  "pred_steps": 5,
+                  "extra_steps": 2,
+                  "exactmatch_score": 0.0,
+                  "answer_score": 0.0,
+                  "groundedness_score": null,
+                  "score_explanation": {
+                    "answer": "The prediction lists only one \"usa\", while the ground truth lists four \"usa\" entries; the items do not match exactly.",
+                    "exactmatch": "Missing expected tool_responses.\nMissing: [\"['USA', 'USA', 'USA', 'USA']\"]\n",
+                    "groundedness": null
+                  }
+                }
+              }
+            ],
+            "aggregate": "mean"
+          }
+        },
+        {
+          "uuid": "1f58b1e965af-52e2e4ca86f7",
+          "score": 0.0,
+          "metadata": {
+            "capability": "capability_bi_apis",
+            "domain": "cars",
+            "policy": {
+              "dialogue_aggregate": "mean",
+              "execute_mcp_tools": true
+            }
+          },
+          "details": {
+            "dialogue_score": 0.0,
+            "num_turns": 1,
+            "per_turn": [
+              {
+                "turn_id": 0,
+                "query": "Which country produced the car with the lowest mileage per gallon?",
+                "pred_answer": "The car with the lowest mileage per gallon was produced in the USA. All cars in the dataset were produced in the USA, and the lowest mpg value found is 15.0, which corresponds to a car from 1970.",
+                "score": 0.0,
+                "metadata": {
+                  "gt_steps": 4,
+                  "pred_steps": 2,
+                  "extra_steps": 0,
+                  "exactmatch_score": 0.0,
+                  "answer_score": 1.0,
+                  "groundedness_score": 0.0,
+                  "score_explanation": {
+                    "answer": "The prediction correctly states that the lowest‑mpg car was produced in the USA, matching the ground truth.",
+                    "exactmatch": "Missing expected tool_responses.\nMissing: ['USA']\n",
+                    "groundedness": "The response incorrectly asserts that every car in the dataset was produced in the USA, a claim not supported by the document."
+                  }
+                }
+              }
+            ],
+            "aggregate": "mean"
+          }
+        }
+      ],
+      "summary": {
+        "num_samples": 3,
+        "num_correct": 0.0,
+        "mean_dialogue_score": 0.0,
+        "min_dialogue_score": 0.0,
+        "max_dialogue_score": 0.0
+      }
+    },
+    "codebase_comments": {
+      "domain": "codebase_comments",
+      "n_groundtruth": 3,
+      "n_prediction": 3,
+      "n_paired": 3,
+      "missing_prediction_uuids": [],
+      "extra_prediction_uuids": [],
+      "dialogues": [
+        {
+          "uuid": "1960f609e439-e921d540a229",
+          "score": 1.0,
+          "metadata": {
+            "capability": "capability_bi_apis",
+            "domain": "codebase_comments",
+            "policy": {
+              "dialogue_aggregate": "mean",
+              "execute_mcp_tools": true
+            }
+          },
+          "details": {
+            "dialogue_score": 1.0,
+            "num_turns": 1,
+            "per_turn": [
+              {
+                "turn_id": 0,
+                "query": "How many solution paths that needs to be compiled if user wants to implement it in \"https://github.com/jeffdik/tachy.git\"?",
+                "pred_answer": "The number of solution paths that need to be compiled if the user wants to implement it in \"https://github.com/jeffdik/tachy.git\" is 12.",
+                "score": 1.0,
+                "metadata": {
+                  "gt_steps": 4,
+                  "pred_steps": 4,
+                  "extra_steps": 0,
+                  "exactmatch_score": 1.0,
+                  "answer_score": null,
+                  "groundedness_score": 1.0,
+                  "score_explanation": {
+                    "answer": null,
+                    "exactmatch": "All expected tool_responses are present in actual.",
+                    "groundedness": "The response’s claim that 12 solution paths need to be compiled directly matches the document’s “num_records”: 12 for the specified repository."
+                  }
+                }
+              }
+            ],
+            "aggregate": "mean"
+          }
+        },
+        {
+          "uuid": "1960f609e439-383cd82ef82f",
+          "score": 1.0,
+          "metadata": {
+            "capability": "capability_bi_apis",
+            "domain": "codebase_comments",
+            "policy": {
+              "dialogue_aggregate": "mean",
+              "execute_mcp_tools": true
+            }
+          },
+          "details": {
+            "dialogue_score": 1.0,
+            "num_turns": 1,
+            "per_turn": [
+              {
+                "turn_id": 0,
+                "query": "Please provide the path of solution of method whose tokenized name is html parser feed.",
+                "pred_answer": "The path of the solution for the method whose tokenized name is \"html parser feed\" is wallerdev_htmlsharp\\HtmlSharp.sln.",
+                "score": 1.0,
+                "metadata": {
+                  "gt_steps": 3,
+                  "pred_steps": 6,
+                  "extra_steps": 3,
+                  "exactmatch_score": 0.0,
+                  "answer_score": 1.0,
+                  "groundedness_score": 1.0,
+                  "score_explanation": {
+                    "answer": "The prediction contains the exact path \"wallerdev_htmlsharp\\htmlsharp.sln\" matching the ground truth.",
+                    "exactmatch": "Missing expected tool_responses.\nMissing: ['wallerdev_htmlsharp\\\\HtmlSharp.sln']\n",
+                    "groundedness": "The response directly states the solution path that is explicitly listed in the document for the method with tokenized name \"html parser feed\"."
+                  }
+                }
+              }
+            ],
+            "aggregate": "mean"
+          }
+        },
+        {
+          "uuid": "1960f609e439-8816bd995ad2",
+          "score": 1.0,
+          "metadata": {
+            "capability": "capability_bi_apis",
+            "domain": "codebase_comments",
+            "policy": {
+              "dialogue_aggregate": "mean",
+              "execute_mcp_tools": true
+            }
+          },
+          "details": {
+            "dialogue_score": 1.0,
+            "num_turns": 1,
+            "per_turn": [
+              {
+                "turn_id": 0,
+                "query": "Please provide the path of solution of method whose full comment is Feeds data into the parser.",
+                "pred_answer": "The path of the solution for the method whose full comment is \"Feeds data into the parser\" is wallerdev_htmlsharp\\HtmlSharp.sln.",
+                "score": 1.0,
+                "metadata": {
+                  "gt_steps": 3,
+                  "pred_steps": 4,
+                  "extra_steps": 1,
+                  "exactmatch_score": 0.0,
+                  "answer_score": 1.0,
+                  "groundedness_score": 1.0,
+                  "score_explanation": {
+                    "answer": "The prediction correctly states the required path, matching the ground truth content, so it receives a score of 1.",
+                    "exactmatch": "Missing expected tool_responses.\nMissing: ['wallerdev_htmlsharp\\\\HtmlSharp.sln']\n",
+                    "groundedness": "The response restates the solution path that appears in the document for the method whose full comment is “feeds data into the parser,” so it is fully grounded."
+                  }
+                }
+              }
+            ],
+            "aggregate": "mean"
+          }
+        }
+      ],
+      "summary": {
+        "num_samples": 3,
+        "num_correct": 3.0,
+        "mean_dialogue_score": 1.0,
+        "min_dialogue_score": 1.0,
+        "max_dialogue_score": 1.0
+      }
+    },
+    "coinmarketcap": {
+      "domain": "coinmarketcap",
+      "n_groundtruth": 3,
+      "n_prediction": 3,
+      "n_paired": 3,
+      "missing_prediction_uuids": [],
+      "extra_prediction_uuids": [],
+      "dialogues": [
+        {
+          "uuid": "06e387dae8db-7705c9e06823",
+          "score": 0.0,
+          "metadata": {
+            "capability": "capability_bi_apis",
+            "domain": "coinmarketcap",
+            "policy": {
+              "dialogue_aggregate": "mean",
+              "execute_mcp_tools": true
+            }
+          },
+          "details": {
+            "dialogue_score": 0.0,
+            "num_turns": 1,
+            "per_turn": [
+              {
+                "turn_id": 0,
+                "query": "State the transaction date and the price when Bitcoin was bottomed?",
+                "pred_answer": "",
+                "score": 0.0,
+                "metadata": {
+                  "gt_steps": 5,
+                  "pred_steps": 1,
+                  "extra_steps": 0,
+                  "exactmatch_score": 0.0,
+                  "answer_score": 0.0,
+                  "groundedness_score": null,
+                  "score_explanation": {
+                    "answer": "The prediction is empty and does not provide the required transaction date and price.",
+                    "exactmatch": "Missing expected tool_responses.\nMissing: [\"['2013-07-05', 68.4309921264648]\"]\n",
+                    "groundedness": null
+                  }
+                }
+              }
+            ],
+            "aggregate": "mean"
+          }
+        },
+        {
+          "uuid": "06e387dae8db-3cb54308a712",
+          "score": 0.0,
+          "metadata": {
+            "capability": "capability_bi_apis",
+            "domain": "coinmarketcap",
+            "policy": {
+              "dialogue_aggregate": "mean",
+              "execute_mcp_tools": true
+            }
+          },
+          "details": {
+            "dialogue_score": 0.0,
+            "num_turns": 1,
+            "per_turn": [
+              {
+                "turn_id": 0,
+                "query": "Name the coin under the token category that gives the highest max profit.",
+                "pred_answer": "",
+                "score": 0.0,
+                "metadata": {
+                  "gt_steps": 7,
+                  "pred_steps": 1,
+                  "extra_steps": 0,
+                  "exactmatch_score": 0.0,
+                  "answer_score": 0.0,
+                  "groundedness_score": null,
+                  "score_explanation": {
+                    "answer": "The prediction is empty and does not provide an answer, so it does not match the ground truth.",
+                    "exactmatch": "Missing expected tool_responses.\nMissing: ['Travel1Click']\n",
+                    "groundedness": null
+                  }
+                }
+              }
+            ],
+            "aggregate": "mean"
+          }
+        },
+        {
+          "uuid": "06e387dae8db-47681520e99f",
+          "score": 0.0,
+          "metadata": {
+            "capability": "capability_bi_apis",
+            "domain": "coinmarketcap",
+            "policy": {
+              "dialogue_aggregate": "mean",
+              "execute_mcp_tools": true
+            }
+          },
+          "details": {
+            "dialogue_score": 0.0,
+            "num_turns": 1,
+            "per_turn": [
+              {
+                "turn_id": 0,
+                "query": "When did Bitcoin reach its highest price on 2013/4/29?",
+                "pred_answer": "",
+                "score": 0.0,
+                "metadata": {
+                  "gt_steps": 4,
+                  "pred_steps": 1,
+                  "extra_steps": 0,
+                  "exactmatch_score": 0.0,
+                  "answer_score": 0.0,
+                  "groundedness_score": null,
+                  "score_explanation": {
+                    "answer": "The prediction is empty and does not provide an answer.",
+                    "exactmatch": "Missing expected tool_responses.\nMissing: ['13:15:01']\n",
+                    "groundedness": null
+                  }
+                }
+              }
+            ],
+            "aggregate": "mean"
+          }
+        }
+      ],
+      "summary": {
+        "num_samples": 3,
+        "num_correct": 0.0,
+        "mean_dialogue_score": 0.0,
+        "min_dialogue_score": 0.0,
+        "max_dialogue_score": 0.0
+      }
+    },
+    "computer_student": {
+      "domain": "computer_student",
+      "n_groundtruth": 3,
+      "n_prediction": 3,
+      "n_paired": 3,
+      "missing_prediction_uuids": [],
+      "extra_prediction_uuids": [],
+      "dialogues": [
+        {
+          "uuid": "39a28b2592a2-dd1f0fd6952a",
+          "score": 1.0,
+          "metadata": {
+            "capability": "capability_bi_apis",
+            "domain": "computer_student",
+            "policy": {
+              "dialogue_aggregate": "mean",
+              "execute_mcp_tools": true
+            }
+          },
+          "details": {
+            "dialogue_score": 1.0,
+            "num_turns": 1,
+            "per_turn": [
+              {
+                "turn_id": 0,
+                "query": "How many people teaches course no.11?",
+                "pred_answer": "Course no.11 is taught by 5 people.",
+                "score": 1.0,
+                "metadata": {
+                  "gt_steps": 3,
+                  "pred_steps": 3,
+                  "extra_steps": 0,
+                  "exactmatch_score": 1.0,
+                  "answer_score": null,
+                  "groundedness_score": 1.0,
+                  "score_explanation": {
+                    "answer": null,
+                    "exactmatch": "All expected tool_responses are present in actual.",
+                    "groundedness": "The response directly restates the number of records (5) from the document, indicating 5 instructors for course no.11."
+                  }
+                }
+              }
+            ],
+            "aggregate": "mean"
+          }
+        },
+        {
+          "uuid": "39a28b2592a2-e00e77fb7090",
+          "score": 0.0,
+          "metadata": {
+            "capability": "capability_bi_apis",
+            "domain": "computer_student",
+            "policy": {
+              "dialogue_aggregate": "mean",
+              "execute_mcp_tools": true
+            }
+          },
+          "details": {
+            "dialogue_score": 0.0,
+            "num_turns": 1,
+            "per_turn": [
+              {
+                "turn_id": 0,
+                "query": "How many teachers are faculty employees?",
+                "pred_answer": "There are 2 faculty employees among the listed individuals.",
+                "score": 0.0,
+                "metadata": {
+                  "gt_steps": 3,
+                  "pred_steps": 4,
+                  "extra_steps": 1,
+                  "exactmatch_score": 0.0,
+                  "answer_score": 0.0,
+                  "groundedness_score": null,
+                  "score_explanation": {
+                    "answer": "The prediction states 2 faculty employees, while the ground truth is 3.",
+                    "exactmatch": "Missing expected tool_responses.\nMissing: ['3']\n",
+                    "groundedness": null
+                  }
+                }
+              }
+            ],
+            "aggregate": "mean"
+          }
+        },
+        {
+          "uuid": "39a28b2592a2-a223bf6c44c0",
+          "score": 0.0,
+          "metadata": {
+            "capability": "capability_bi_apis",
+            "domain": "computer_student",
+            "policy": {
+              "dialogue_aggregate": "mean",
+              "execute_mcp_tools": true
+            }
+          },
+          "details": {
+            "dialogue_score": 0.0,
+            "num_turns": 1,
+            "per_turn": [
+              {
+                "turn_id": 0,
+                "query": "Please list the IDs of all the faculty employees who teaches a basic or medium undergraduate course.",
+                "pred_answer": "The IDs of the faculty employees who teach a basic or medium undergraduate course are 52, 57, and 298.",
+                "score": 0.0,
+                "metadata": {
+                  "gt_steps": 4,
+                  "pred_steps": 3,
+                  "extra_steps": 0,
+                  "exactmatch_score": 0.0,
+                  "answer_score": 0.0,
+                  "groundedness_score": null,
+                  "score_explanation": {
+                    "answer": "The prediction lists IDs 52, 57, and 298, which do not match the single correct ID 375.",
+                    "exactmatch": "Missing expected tool_responses.\nMissing: ['375']\n",
+                    "groundedness": null
+                  }
+                }
+              }
+            ],
+            "aggregate": "mean"
+          }
+        }
+      ],
+      "summary": {
+        "num_samples": 3,
+        "num_correct": 1.0,
+        "mean_dialogue_score": 0.3333333333333333,
+        "min_dialogue_score": 0.0,
+        "max_dialogue_score": 1.0
+      }
+    },
+    "cookbook": {
+      "domain": "cookbook",
+      "n_groundtruth": 3,
+      "n_prediction": 3,
+      "n_paired": 3,
+      "missing_prediction_uuids": [],
+      "extra_prediction_uuids": [],
+      "dialogues": [
+        {
+          "uuid": "ec134bf7bda5-b10f8154ccac",
+          "score": 1.0,
+          "metadata": {
+            "capability": "capability_bi_apis",
+            "domain": "cookbook",
+            "policy": {
+              "dialogue_aggregate": "mean",
+              "execute_mcp_tools": true
+            }
+          },
+          "details": {
+            "dialogue_score": 1.0,
+            "num_turns": 1,
+            "per_turn": [
+              {
+                "turn_id": 0,
+                "query": "How many calories on average does a recipe that comes from \"Produce for Better Health Foundation and 5 a Day\" contain?",
+                "pred_answer": "The average number of calories in a recipe from \"Produce for Better Health Foundation and 5 a Day\" is approximately 167 calories.",
+                "score": 1.0,
+                "metadata": {
+                  "gt_steps": 3,
+                  "pred_steps": 3,
+                  "extra_steps": 0,
+                  "exactmatch_score": 1.0,
+                  "answer_score": null,
+                  "groundedness_score": 1.0,
+                  "score_explanation": {
+                    "answer": null,
+                    "exactmatch": "All expected tool_responses are present in actual.",
+                    "groundedness": "The response directly restates the average calorie value (167.23) provided in the document, so it is fully grounded."
+                  }
+                }
+              }
+            ],
+            "aggregate": "mean"
+          }
+        },
+        {
+          "uuid": "ec134bf7bda5-28c5c13281af",
+          "score": 1.0,
+          "metadata": {
+            "capability": "capability_bi_apis",
+            "domain": "cookbook",
+            "policy": {
+              "dialogue_aggregate": "mean",
+              "execute_mcp_tools": true
+            }
+          },
+          "details": {
+            "dialogue_score": 1.0,
+            "num_turns": 1,
+            "per_turn": [
+              {
+                "turn_id": 0,
+                "query": "How many cups of 1% lowfat milk should be added to no.1436 recipe?",
+                "pred_answer": "The recipe no.1436 calls for 1 cup of 1% lowfat milk.",
+                "score": 1.0,
+                "metadata": {
+                  "gt_steps": 5,
+                  "pred_steps": 6,
+                  "extra_steps": 1,
+                  "exactmatch_score": 0.0,
+                  "answer_score": 1.0,
+                  "groundedness_score": 1.0,
+                  "score_explanation": {
+                    "answer": "Matches the ground truth of 1 cup.",
+                    "exactmatch": "Missing expected tool_responses.\nMissing: ['1']\n",
+                    "groundedness": "The response directly restates the quantity (1 cup) of 1% lowfat milk specified in the document for recipe no.1436."
+                  }
+                }
+              }
+            ],
+            "aggregate": "mean"
+          }
+        },
+        {
+          "uuid": "ec134bf7bda5-bade8cc81968",
+          "score": 0.0,
+          "metadata": {
+            "capability": "capability_bi_apis",
+            "domain": "cookbook",
+            "policy": {
+              "dialogue_aggregate": "mean",
+              "execute_mcp_tools": true
+            }
+          },
+          "details": {
+            "dialogue_score": 0.0,
+            "num_turns": 1,
+            "per_turn": [
+              {
+                "turn_id": 0,
+                "query": "Among the recipes whose source is the National Potato Board, which recipe has the highest calories?",
+                "pred_answer": "The recipe with the highest calories among those sourced from the National Potato Board is \"Potato Sticks with Glazed Pork and Cabbage,\" which has 290.79 calories.",
+                "score": 0.0,
+                "metadata": {
+                  "gt_steps": 4,
+                  "pred_steps": 4,
+                  "extra_steps": 0,
+                  "exactmatch_score": 0.0,
+                  "answer_score": 1.0,
+                  "groundedness_score": 0.0,
+                  "score_explanation": {
+                    "answer": "Matches the recipe name exactly.",
+                    "exactmatch": "Missing expected tool_responses.\nMissing: ['Potato Sticks with Glazed Pork and Cabbage']\n",
+                    "groundedness": "The response incorrectly states the calorie value (290.79) for the recipe, which is not supported by the document; thus the claim is ungrounded."
+                  }
+                }
+              }
+            ],
+            "aggregate": "mean"
+          }
+        }
+      ],
+      "summary": {
+        "num_samples": 3,
+        "num_correct": 2.0,
+        "mean_dialogue_score": 0.6666666666666666,
+        "min_dialogue_score": 0.0,
+        "max_dialogue_score": 1.0
+      }
+    },
+    "disney": {
+      "domain": "disney",
+      "n_groundtruth": 3,
+      "n_prediction": 3,
+      "n_paired": 3,
+      "missing_prediction_uuids": [],
+      "extra_prediction_uuids": [],
+      "dialogues": [
+        {
+          "uuid": "34a533dfd727-8e9434bbcc3f",
+          "score": 1.0,
+          "metadata": {
+            "capability": "capability_bi_apis",
+            "domain": "disney",
+            "policy": {
+              "dialogue_aggregate": "mean",
+              "execute_mcp_tools": true
+            }
+          },
+          "details": {
+            "dialogue_score": 1.0,
+            "num_turns": 1,
+            "per_turn": [
+              {
+                "turn_id": 0,
+                "query": "Who is the hero character of the movie whose total gross was $222,527,828?",
+                "pred_answer": "The hero character of the movie with a total gross of $222,527,828 is Hiro Hamada from Big Hero 6.",
+                "score": 1.0,
+                "metadata": {
+                  "gt_steps": 3,
+                  "pred_steps": 5,
+                  "extra_steps": 2,
+                  "exactmatch_score": 0.0,
+                  "answer_score": 1.0,
+                  "groundedness_score": 1.0,
+                  "score_explanation": {
+                    "answer": "The prediction correctly identifies Hiro Hamada as the hero character, matching the ground truth.",
+                    "exactmatch": "Missing expected tool_responses.\nMissing: ['Hiro Hamada']\n",
+                    "groundedness": "The response directly states that Hiro Hamada is the hero of \"Big Hero 6,\" which matches the document’s record showing that movie’s total gross of $222,527,828 and its hero."
+                  }
+                }
+              }
+            ],
+            "aggregate": "mean"
+          }
+        },
+        {
+          "uuid": "34a533dfd727-cf8ec29eb8bc",
+          "score": 0.0,
+          "metadata": {
+            "capability": "capability_bi_apis",
+            "domain": "disney",
+            "policy": {
+              "dialogue_aggregate": "mean",
+              "execute_mcp_tools": true
+            }
+          },
+          "details": {
+            "dialogue_score": 0.0,
+            "num_turns": 1,
+            "per_turn": [
+              {
+                "turn_id": 0,
+                "query": "Who is the hero character of the adventure movie which was released on 2016/3/4?",
+                "pred_answer": "The information provided does not contain any adventure movie released on 2016/3/4.",
+                "score": 0.0,
+                "metadata": {
+                  "gt_steps": 4,
+                  "pred_steps": 7,
+                  "extra_steps": 3,
+                  "exactmatch_score": 0.0,
+                  "answer_score": 0.0,
+                  "groundedness_score": null,
+                  "score_explanation": {
+                    "answer": "Prediction does not match the ground truth answer.",
+                    "exactmatch": "Missing expected tool_responses.\nMissing: ['Judy Hopps']\n",
+                    "groundedness": null
+                  }
+                }
+              }
+            ],
+            "aggregate": "mean"
+          }
+        },
+        {
+          "uuid": "34a533dfd727-1bd5ad982571",
+          "score": 1.0,
+          "metadata": {
+            "capability": "capability_bi_apis",
+            "domain": "disney",
+            "policy": {
+              "dialogue_aggregate": "mean",
+              "execute_mcp_tools": true
+            }
+          },
+          "details": {
+            "dialogue_score": 1.0,
+            "num_turns": 1,
+            "per_turn": [
+              {
+                "turn_id": 0,
+                "query": "How many horror movies are there?",
+                "pred_answer": "There are 6 horror movies in the provided dataset.",
+                "score": 1.0,
+                "metadata": {
+                  "gt_steps": 3,
+                  "pred_steps": 6,
+                  "extra_steps": 3,
+                  "exactmatch_score": 1.0,
+                  "answer_score": null,
+                  "groundedness_score": 1.0,
+                  "score_explanation": {
+                    "answer": null,
+                    "exactmatch": "All expected tool_responses are present in actual.",
+                    "groundedness": "The response states there are 6 horror movies, which matches the 6 record count shown in the document’s filtered dataset."
+                  }
+                }
+              }
+            ],
+            "aggregate": "mean"
+          }
+        }
+      ],
+      "summary": {
+        "num_samples": 3,
+        "num_correct": 2.0,
+        "mean_dialogue_score": 0.6666666666666666,
+        "min_dialogue_score": 0.0,
+        "max_dialogue_score": 1.0
+      }
+    },
+    "european_football_1": {
+      "domain": "european_football_1",
+      "n_groundtruth": 3,
+      "n_prediction": 3,
+      "n_paired": 3,
+      "missing_prediction_uuids": [],
+      "extra_prediction_uuids": [],
+      "dialogues": [
+        {
+          "uuid": "6d05804bb8d7-ce9c739adff4",
+          "score": 0.0,
+          "metadata": {
+            "capability": "capability_bi_apis",
+            "domain": "european_football_1",
+            "policy": {
+              "dialogue_aggregate": "mean",
+              "execute_mcp_tools": true
+            }
+          },
+          "details": {
+            "dialogue_score": 0.0,
+            "num_turns": 1,
+            "per_turn": [
+              {
+                "turn_id": 0,
+                "query": "What's the name of the football division in the Netherlands?",
+                "pred_answer": "The football divisions in the Netherlands are not directly listed in the provided data. The data only includes divisions from Germany, namely Bundesliga and 2. Bundesliga.",
+                "score": 0.0,
+                "metadata": {
+                  "gt_steps": 3,
+                  "pred_steps": 4,
+                  "extra_steps": 1,
+                  "exactmatch_score": 0.0,
+                  "answer_score": 0.0,
+                  "groundedness_score": null,
+                  "score_explanation": {
+                    "answer": "Prediction does not provide the correct answer 'eredivisie' and is not a concise correct summary.",
+                    "exactmatch": "Missing expected tool_responses.\nMissing: ['Eredivisie']\n",
+                    "groundedness": null
+                  }
+                }
+              }
+            ],
+            "aggregate": "mean"
+          }
+        },
+        {
+          "uuid": "6d05804bb8d7-a2b149ee49b7",
+          "score": 1.0,
+          "metadata": {
+            "capability": "capability_bi_apis",
+            "domain": "european_football_1",
+            "policy": {
+              "dialogue_aggregate": "mean",
+              "execute_mcp_tools": true
+            }
+          },
+          "details": {
+            "dialogue_score": 1.0,
+            "num_turns": 1,
+            "per_turn": [
+              {
+                "turn_id": 0,
+                "query": "How many times did the team Werder Bremen win as the away team in matches of the Bundesliga division?",
+                "pred_answer": "The team Werder Bremen won 83 times as the away team in matches of the Bundesliga division.",
+                "score": 1.0,
+                "metadata": {
+                  "gt_steps": 5,
+                  "pred_steps": 5,
+                  "extra_steps": 0,
+                  "exactmatch_score": 1.0,
+                  "answer_score": null,
+                  "groundedness_score": 1.0,
+                  "score_explanation": {
+                    "answer": null,
+                    "exactmatch": "All expected tool_responses are present in actual.",
+                    "groundedness": "The response directly restates the number 83 from the document, which is the count of Werder Bremen away wins in the Bundesliga."
+                  }
+                }
+              }
+            ],
+            "aggregate": "mean"
+          }
+        },
+        {
+          "uuid": "6d05804bb8d7-edec4181914e",
+          "score": 1.0,
+          "metadata": {
+            "capability": "capability_bi_apis",
+            "domain": "european_football_1",
+            "policy": {
+              "dialogue_aggregate": "mean",
+              "execute_mcp_tools": true
+            }
+          },
+          "details": {
+            "dialogue_score": 1.0,
+            "num_turns": 1,
+            "per_turn": [
+              {
+                "turn_id": 0,
+                "query": "How many final-time home-team goals were there in total in all the matches of the Bundesliga division in the 2021 season?",
+                "pred_answer": "There were a total of 513 final-time home-team goals in all the matches of the Bundesliga division in the 2021 season.",
+                "score": 1.0,
+                "metadata": {
+                  "gt_steps": 4,
+                  "pred_steps": 6,
+                  "extra_steps": 2,
+                  "exactmatch_score": 1.0,
+                  "answer_score": null,
+                  "groundedness_score": 1.0,
+                  "score_explanation": {
+                    "answer": null,
+                    "exactmatch": "All expected tool_responses are present in actual.",
+                    "groundedness": "The response restates the numeric answer (513) that appears in the document, so it is fully grounded."
+                  }
+                }
+              }
+            ],
+            "aggregate": "mean"
+          }
+        }
+      ],
+      "summary": {
+        "num_samples": 3,
+        "num_correct": 2.0,
+        "mean_dialogue_score": 0.6666666666666666,
+        "min_dialogue_score": 0.0,
+        "max_dialogue_score": 1.0
+      }
+    },
+    "food_inspection": {
+      "domain": "food_inspection",
+      "n_groundtruth": 3,
+      "n_prediction": 3,
+      "n_paired": 3,
+      "missing_prediction_uuids": [],
+      "extra_prediction_uuids": [],
+      "dialogues": [
+        {
+          "uuid": "3683085b75b9-635c16a62292",
+          "score": 0.0,
+          "metadata": {
+            "capability": "capability_bi_apis",
+            "domain": "food_inspection",
+            "policy": {
+              "dialogue_aggregate": "mean",
+              "execute_mcp_tools": true
+            }
+          },
+          "details": {
+            "dialogue_score": 0.0,
+            "num_turns": 1,
+            "per_turn": [
+              {
+                "turn_id": 0,
+                "query": "How many restaurants have met all requirements in the inspection?",
+                "pred_answer": "11590 restaurants have met all requirements in the inspection.",
+                "score": 0.0,
+                "metadata": {
+                  "gt_steps": 3,
+                  "pred_steps": 4,
+                  "extra_steps": 1,
+                  "exactmatch_score": 0.0,
+                  "answer_score": 0.0,
+                  "groundedness_score": null,
+                  "score_explanation": {
+                    "answer": "The prediction gives a different number (11590) than the ground truth (2087).",
+                    "exactmatch": "Missing expected tool_responses.\nMissing: ['2087']\n",
+                    "groundedness": null
+                  }
+                }
+              }
+            ],
+            "aggregate": "mean"
+          }
+        },
+        {
+          "uuid": "3683085b75b9-59ba608a23bb",
+          "score": 1.0,
+          "metadata": {
+            "capability": "capability_bi_apis",
+            "domain": "food_inspection",
+            "policy": {
+              "dialogue_aggregate": "mean",
+              "execute_mcp_tools": true
+            }
+          },
+          "details": {
+            "dialogue_score": 1.0,
+            "num_turns": 1,
+            "per_turn": [
+              {
+                "turn_id": 0,
+                "query": "How many high risks violations did the Tiramisu Kitchen violate?",
+                "pred_answer": "The Tiramisu Kitchen violated 3 high risk violations.",
+                "score": 1.0,
+                "metadata": {
+                  "gt_steps": 4,
+                  "pred_steps": 4,
+                  "extra_steps": 0,
+                  "exactmatch_score": 1.0,
+                  "answer_score": null,
+                  "groundedness_score": 1.0,
+                  "score_explanation": {
+                    "answer": null,
+                    "exactmatch": "All expected tool_responses are present in actual.",
+                    "groundedness": "The response directly restates the fact that the document lists three high‑risk violations for Tiramisu Kitchen, which is fully supported by the provided data."
+                  }
+                }
+              }
+            ],
+            "aggregate": "mean"
+          }
+        },
+        {
+          "uuid": "3683085b75b9-0ace1c33c8e3",
+          "score": 0.0,
+          "metadata": {
+            "capability": "capability_bi_apis",
+            "domain": "food_inspection",
+            "policy": {
+              "dialogue_aggregate": "mean",
+              "execute_mcp_tools": true
+            }
+          },
+          "details": {
+            "dialogue_score": 0.0,
+            "num_turns": 1,
+            "per_turn": [
+              {
+                "turn_id": 0,
+                "query": "Among the establishments with a postal code of 94102, how many establishments have a score of 90 or more in 2015?",
+                "pred_answer": "There are 2799 establishments with a postal code of 94102 that have a score of 90 or more in 2015.",
+                "score": 0.0,
+                "metadata": {
+                  "gt_steps": 6,
+                  "pred_steps": 4,
+                  "extra_steps": 0,
+                  "exactmatch_score": 0.0,
+                  "answer_score": 0.0,
+                  "groundedness_score": null,
+                  "score_explanation": {
+                    "answer": "The prediction gives 2799, which does not match the ground truth of 128.",
+                    "exactmatch": "Missing expected tool_responses.\nMissing: ['128']\n",
+                    "groundedness": null
+                  }
+                }
+              }
+            ],
+            "aggregate": "mean"
+          }
+        }
+      ],
+      "summary": {
+        "num_samples": 3,
+        "num_correct": 1.0,
+        "mean_dialogue_score": 0.3333333333333333,
+        "min_dialogue_score": 0.0,
+        "max_dialogue_score": 1.0
+      }
+    },
+    "genes": {
+      "domain": "genes",
+      "n_groundtruth": 3,
+      "n_prediction": 3,
+      "n_paired": 3,
+      "missing_prediction_uuids": [],
+      "extra_prediction_uuids": [],
+      "dialogues": [
+        {
+          "uuid": "912d5f84749d-1c4e380e14a8",
+          "score": 0.0,
+          "metadata": {
+            "capability": "capability_bi_apis",
+            "domain": "genes",
+            "policy": {
+              "dialogue_aggregate": "mean",
+              "execute_mcp_tools": true
+            }
+          },
+          "details": {
+            "dialogue_score": 0.0,
+            "num_turns": 1,
+            "per_turn": [
+              {
+                "turn_id": 0,
+                "query": "What are the functions of the pair of genes that have the lowest expression correlation score?a",
+                "pred_answer": "The pair of genes with the lowest expression correlation score have the functions \"CELLULAR TRANSPORT AND TRANSPORT MECHANISMS\" and \"CELLULAR ORGANIZATION (proteins are localized to the corresponding organelle)\".",
+                "score": 0.0,
+                "metadata": {
+                  "gt_steps": 3,
+                  "pred_steps": 3,
+                  "extra_steps": 0,
+                  "exactmatch_score": 0.0,
+                  "answer_score": 0.0,
+                  "groundedness_score": null,
+                  "score_explanation": {
+                    "answer": "The prediction adds an extra function (“cellular organization …”) that is not present in the ground truth, so it does not exactly match the required set of items.",
+                    "exactmatch": "Missing expected tool_responses.\nMissing: ['CELLULAR TRANSPORT AND TRANSPORTMECHANISMS']\n",
+                    "groundedness": null
+                  }
+                }
+              }
+            ],
+            "aggregate": "mean"
+          }
+        },
+        {
+          "uuid": "912d5f84749d-71ab404b0168",
+          "score": 0.0,
+          "metadata": {
+            "capability": "capability_bi_apis",
+            "domain": "genes",
+            "policy": {
+              "dialogue_aggregate": "mean",
+              "execute_mcp_tools": true
+            }
+          },
+          "details": {
+            "dialogue_score": 0.0,
+            "num_turns": 1,
+            "per_turn": [
+              {
+                "turn_id": 0,
+                "query": "Please list the motif of the genes that are located in the cytoplasm and have 7 chromosomes.",
+                "pred_answer": "The motif of the genes that are located in the cytoplasm and have 7 chromosomes is not provided in the data, as all motif values are missing or represented by \"?\" in the filtered results.",
+                "score": 0.0,
+                "metadata": {
+                  "gt_steps": 5,
+                  "pred_steps": 4,
+                  "extra_steps": 0,
+                  "exactmatch_score": 0.0,
+                  "answer_score": 0.0,
+                  "groundedness_score": null,
+                  "score_explanation": {
+                    "answer": "Prediction does not match the ground truth list of gene IDs.",
+                    "exactmatch": "Missing expected tool_responses.\nMissing: [\"[['G235380', 'G235380', 'G235380', 'G235380', 'G235380', 'G235380', 'G235380', 'G235380', 'G235380', 'G235380', 'G235380', 'G235380', 'G235407', 'G235407', 'G235407', 'G235407', 'G235407', 'G235407', 'G235407', 'G235407', 'G235407', 'G235407', 'G235407', 'G235407', 'G235407', 'G235407', 'G235407', 'G235407', 'G235407', 'G235407', 'G235407', 'G235407', 'G235407', 'G235407', 'G235407', 'G235407', 'G235407', 'G235407', 'G235407', 'G235407', 'G235407', 'G235407', 'G235407', 'G235407', 'G235407', 'G235407', 'G235407', 'G235407', 'G235407', 'G235407', 'G235407', 'G235407', 'G235407', 'G235407', 'G235407', 'G235407', 'G235407', 'G235407', 'G235407', 'G235407', 'G235425', 'G235425', 'G235425', 'G235435', 'G235435', 'G235435', 'G235972', 'G235972', 'G237391', 'G237391', 'G237391', 'G237391', 'G237391', 'G237391', 'G237391', 'G237391', 'G237391', 'G237391', 'G237391', 'G237391', 'G238968', 'G238968', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673', 'G239673'], ['G235561', 'G235561', 'G235561', 'G235561', 'G235561', 'G235561', 'G235561', 'G235561', 'G235561', 'G235561', 'G235561', 'G235561', 'G234732', 'G235632', 'G235856', 'G234732', 'G235632', 'G235856', 'G234732', 'G235632', 'G235856', 'G234732', 'G235632', 'G235856', 'G234732', 'G235632', 'G235856', 'G234732', 'G235632', 'G235856', 'G234732', 'G235632', 'G235856', 'G234732', 'G235632', 'G235856', 'G234732', 'G235632', 'G235856', 'G234732', 'G235632', 'G235856', 'G234732', 'G235632', 'G235856', 'G234732', 'G235632', 'G235856', 'G234732', 'G235632', 'G235856', 'G234732', 'G235632', 'G235856', 'G234732', 'G235632', 'G235856', 'G234732', 'G235632', 'G235856', 'G237120', 'G237120', 'G237120', 'G234103', 'G234103', 'G234103', 'G237778', 'G237778', 'G235652', 'G235830', 'G235846', 'G235652', 'G235830', 'G235846', 'G235652', 'G235830', 'G235846', 'G235652', 'G235830', 'G235846', 'G234400', 'G234400', 'G234392', 'G234779', 'G235329', 'G236351', 'G236356', 'G237916', 'G238637', 'G240400', 'G234392', 'G234779', 'G235329', 'G236351', 'G236356', 'G237916', 'G238637', 'G240400', 'G234392', 'G234779', 'G235329', 'G236351', 'G236356', 'G237916', 'G238637', 'G240400', 'G234392', 'G234779', 'G235329', 'G236351', 'G236356', 'G237916', 'G238637', 'G240400', 'G234392', 'G234779', 'G235329', 'G236351', 'G236356', 'G237916', 'G238637', 'G240400', 'G234392', 'G234779', 'G235329', 'G236351', 'G236356', 'G237916', 'G238637', 'G240400', 'G234392', 'G234779', 'G235329', 'G236351', 'G236356', 'G237916', 'G238637', 'G240400', 'G234392', 'G234779', 'G235329', 'G236351', 'G236356', 'G237916', 'G238637', 'G240400', 'G234392', 'G234779', 'G235329', 'G236351', 'G236356', 'G237916', 'G238637', 'G240400', 'G234392', 'G234779', 'G235329', 'G236351', 'G236356', 'G237916', 'G238637', 'G240400', 'G234392', 'G234779', 'G235329', 'G236351', 'G236356', 'G237916', 'G238637', 'G240400', 'G234392', 'G234779', 'G235329', 'G236351', 'G236356', 'G237916', 'G238637', 'G240400', 'G234392', 'G234779', 'G235329', 'G236351', 'G236356', 'G237916', 'G238637', 'G240400', 'G234392', 'G234779', 'G235329', 'G236351', 'G236356', 'G237916', 'G238637', 'G240400', 'G234392', 'G234779', 'G235329', 'G236351', 'G236356', 'G237916', 'G238637', 'G240400', 'G234392', 'G234779', 'G235329', 'G236351', 'G236356', 'G237916', 'G238637', 'G240400', 'G234392', 'G234779', 'G235329', 'G236351', 'G236356', 'G237916', 'G238637', 'G240400', 'G234392', 'G234779', 'G235329', 'G236351', 'G236356', 'G237916', 'G238637', 'G240400', 'G234392', 'G234779', 'G235329', 'G236351', 'G236356', 'G237916', 'G238637', 'G240400', 'G234392', 'G234779', 'G235329', 'G236351', 'G236356', 'G237916', 'G238637', 'G240400', 'G234392', 'G234779', 'G235329', 'G236351', 'G236356', 'G237916', 'G238637', 'G240400', 'G234392', 'G234779', 'G235329', 'G236351', 'G236356', 'G237916', 'G238637', 'G240400', 'G234392', 'G234779', 'G235329', 'G236351', 'G236356', 'G237916', 'G238637', 'G240400', 'G234392', 'G234779', 'G235329', 'G236351', 'G236356', 'G237916', 'G238637', 'G240400']]\"]\n",
+                    "groundedness": null
+                  }
+                }
+              }
+            ],
+            "aggregate": "mean"
+          }
+        },
+        {
+          "uuid": "912d5f84749d-c59a6f6623dc",
+          "score": 0.0,
+          "metadata": {
+            "capability": "capability_bi_apis",
+            "domain": "genes",
+            "policy": {
+              "dialogue_aggregate": "mean",
+              "execute_mcp_tools": true
+            }
+          },
+          "details": {
+            "dialogue_score": 0.0,
+            "num_turns": 1,
+            "per_turn": [
+              {
+                "turn_id": 0,
+                "query": "What type of interactions occurs in genes whose function is cellular transport and transport medicine and are classified as non-essential?",
+                "pred_answer": "The provided data does not contain any genes classified as non-essential that are involved in cellular transport and transport medicine with the specified interactions.",
+                "score": 0.0,
+                "metadata": {
+                  "gt_steps": 4,
+                  "pred_steps": 6,
+                  "extra_steps": 2,
+                  "exactmatch_score": 0.0,
+                  "answer_score": 0.0,
+                  "groundedness_score": null,
+                  "score_explanation": {
+                    "answer": "The prediction states that no such genes exist, which contradicts the ground truth list of interactions. It does not provide the required interaction types, so it does not match the ground truth.",
+                    "exactmatch": "Missing expected tool_responses.\nMissing: [\"['Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Genetic-Physical', 'Genetic', 'Genetic', 'Genetic', 'Genetic', 'Genetic', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Genetic', 'Physical', 'Genetic', 'Physical', 'Genetic', 'Genetic-Physical', 'Genetic-Physical', 'Genetic-Physical', 'Physical', 'Genetic-Physical', 'Genetic-Physical', 'Genetic-Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Genetic-Physical', 'Genetic', 'Genetic', 'Genetic-Physical', 'Physical', 'Genetic', 'Genetic-Physical', 'Physical', 'Genetic', 'Genetic-Physical', 'Physical', 'Genetic', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Genetic', 'Physical', 'Genetic', 'Physical', 'Genetic', 'Genetic', 'Physical', 'Genetic', 'Genetic', 'Genetic', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Genetic', 'Genetic', 'Physical', 'Genetic', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Genetic', 'Physical', 'Physical', 'Genetic', 'Physical', 'Physical', 'Genetic', 'Genetic-Physical', 'Physical', 'Genetic', 'Genetic-Physical', 'Physical', 'Genetic', 'Genetic-Physical', 'Physical', 'Genetic', 'Genetic-Physical', 'Physical', 'Physical', 'Genetic', 'Genetic', 'Genetic', 'Genetic', 'Genetic', 'Genetic', 'Genetic', 'Genetic', 'Genetic', 'Genetic', 'Genetic', 'Genetic', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Genetic', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Genetic', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Genetic', 'Physical', 'Genetic', 'Physical', 'Physical', 'Genetic', 'Physical', 'Physical', 'Genetic-Physical', 'Physical', 'Physical', 'Physical', 'Genetic', 'Genetic', 'Genetic', 'Physical', 'Genetic', 'Physical', 'Physical', 'Genetic', 'Physical', 'Physical', 'Genetic-Physical', 'Physical', 'Physical', 'Physical', 'Genetic', 'Genetic', 'Genetic', 'Physical', 'Genetic', 'Physical', 'Physical', 'Genetic', 'Physical', 'Physical', 'Genetic-Physical', 'Physical', 'Physical', 'Physical', 'Genetic', 'Genetic', 'Genetic', 'Physical', 'Genetic', 'Physical', 'Physical', 'Genetic', 'Physical', 'Physical', 'Genetic-Physical', 'Physical', 'Physical', 'Physical', 'Genetic', 'Genetic', 'Genetic', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Genetic', 'Physical', 'Physical', 'Genetic', 'Genetic', 'Genetic', 'Physical', 'Genetic', 'Genetic', 'Genetic', 'Genetic', 'Genetic', 'Genetic', 'Genetic', 'Genetic', 'Genetic', 'Genetic', 'Genetic', 'Genetic', 'Genetic', 'Genetic', 'Genetic', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Genetic', 'Genetic-Physical', 'Genetic', 'Physical', 'Physical', 'Physical', 'Physical', 'Genetic', 'Physical', 'Physical', 'Physical', 'Genetic', 'Genetic', 'Physical', 'Physical', 'Genetic', 'Genetic', 'Physical', 'Physical', 'Genetic', 'Genetic', 'Physical', 'Physical', 'Genetic', 'Genetic', 'Physical', 'Physical', 'Genetic', 'Genetic', 'Physical', 'Physical', 'Genetic', 'Genetic', 'Physical', 'Physical', 'Genetic', 'Genetic', 'Physical', 'Physical', 'Genetic', 'Genetic', 'Physical', 'Physical', 'Genetic', 'Genetic', 'Physical', 'Physical', 'Genetic', 'Genetic', 'Physical', 'Physical', 'Genetic', 'Genetic', 'Physical', 'Physical', 'Genetic', 'Genetic', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical', 'Physical']\"]\n",
+                    "groundedness": null
+                  }
+                }
+              }
+            ],
+            "aggregate": "mean"
+          }
+        }
+      ],
+      "summary": {
+        "num_samples": 3,
+        "num_correct": 0.0,
+        "mean_dialogue_score": 0.0,
+        "min_dialogue_score": 0.0,
+        "max_dialogue_score": 0.0
+      }
+    },
+    "hockey": {
+      "domain": "hockey",
+      "n_groundtruth": 1,
+      "n_prediction": 1,
+      "n_paired": 1,
+      "missing_prediction_uuids": [],
+      "extra_prediction_uuids": [],
+      "dialogues": [
+        {
+          "uuid": "308738b8195d-f71f756e06b4",
+          "score": 0.0,
+          "metadata": {
+            "capability": "capability_bi_apis",
+            "domain": "hockey",
+            "policy": {
+              "dialogue_aggregate": "mean",
+              "execute_mcp_tools": true
+            }
+          },
+          "details": {
+            "dialogue_score": 0.0,
+            "num_turns": 1,
+            "per_turn": [
+              {
+                "turn_id": 0,
+                "query": "List all players' given name who are good at both left and right hand and playing the forward position.",
+                "pred_answer": "The given names of players who are good at both left and right hand and playing the forward position are Bo, Gary, and Jerry William.",
+                "score": 0.0,
+                "metadata": {
+                  "gt_steps": 4,
+                  "pred_steps": 6,
+                  "extra_steps": 2,
+                  "exactmatch_score": 0.0,
+                  "answer_score": 0.0,
+                  "groundedness_score": null,
+                  "score_explanation": {
+                    "answer": "The prediction lists names (bo, gary, jerry william) that do not match the ground truth list (none, charles).",
+                    "exactmatch": "Missing expected tool_responses.\nMissing: [\"[None, 'Charles']\"]\n",
+                    "groundedness": null
+                  }
+                }
+              }
+            ],
+            "aggregate": "mean"
+          }
+        }
+      ],
+      "summary": {
+        "num_samples": 1,
+        "num_correct": 0.0,
+        "mean_dialogue_score": 0.0,
+        "min_dialogue_score": 0.0,
+        "max_dialogue_score": 0.0
+      }
+    },
+    "ice_hockey_draft": {
+      "domain": "ice_hockey_draft",
+      "n_groundtruth": 3,
+      "n_prediction": 3,
+      "n_paired": 3,
+      "missing_prediction_uuids": [],
+      "extra_prediction_uuids": [],
+      "dialogues": [
+        {
+          "uuid": "d0d7be63ebc2-f467c8ea44a0",
+          "score": 0.0,
+          "metadata": {
+            "capability": "capability_bi_apis",
+            "domain": "ice_hockey_draft",
+            "policy": {
+              "dialogue_aggregate": "mean",
+              "execute_mcp_tools": true
+            }
+          },
+          "details": {
+            "dialogue_score": 0.0,
+            "num_turns": 1,
+            "per_turn": [
+              {
+                "turn_id": 0,
+                "query": "How many right-shooted players have a height of 5'7''?",
+                "pred_answer": "There are 125 right-shooted players with a height of 5'7'' (6'1\" in inches).",
+                "score": 0.0,
+                "metadata": {
+                  "gt_steps": 4,
+                  "pred_steps": 4,
+                  "extra_steps": 0,
+                  "exactmatch_score": 0.0,
+                  "answer_score": 0.0,
+                  "groundedness_score": null,
+                  "score_explanation": {
+                    "answer": "Prediction gives 125 instead of the correct 2.",
+                    "exactmatch": "Missing expected tool_responses.\nMissing: ['2']\n",
+                    "groundedness": null
+                  }
+                }
+              }
+            ],
+            "aggregate": "mean"
+          }
+        },
+        {
+          "uuid": "d0d7be63ebc2-f2d497655076",
+          "score": 0.0,
+          "metadata": {
+            "capability": "capability_bi_apis",
+            "domain": "ice_hockey_draft",
+            "policy": {
+              "dialogue_aggregate": "mean",
+              "execute_mcp_tools": true
+            }
+          },
+          "details": {
+            "dialogue_score": 0.0,
+            "num_turns": 1,
+            "per_turn": [
+              {
+                "turn_id": 0,
+                "query": "Who is the most valuable player who played in the 2000-2001 season of the International league?",
+                "pred_answer": "The most valuable player who played in the 2000-2001 season of the International League is Charlie Stephens and Jeremy Van Hoof, but since the tool returned a single value, we can only definitively state that Charlie Stephens had the highest CSS rank among the players in that season.",
+                "score": 0.0,
+                "metadata": {
+                  "gt_steps": 7,
+                  "pred_steps": 3,
+                  "extra_steps": 0,
+                  "exactmatch_score": 0.0,
+                  "answer_score": 0.0,
+                  "groundedness_score": null,
+                  "score_explanation": {
+                    "answer": "The prediction lists different names and does not match the ground truth answer.",
+                    "exactmatch": "Missing expected tool_responses.\nMissing: ['Andreas Salomonsson']\n",
+                    "groundedness": null
+                  }
+                }
+              }
+            ],
+            "aggregate": "mean"
+          }
+        },
+        {
+          "uuid": "d0d7be63ebc2-36564dc91f62",
+          "score": 0.0,
+          "metadata": {
+            "capability": "capability_bi_apis",
+            "domain": "ice_hockey_draft",
+            "policy": {
+              "dialogue_aggregate": "mean",
+              "execute_mcp_tools": true
+            }
+          },
+          "details": {
+            "dialogue_score": 0.0,
+            "num_turns": 1,
+            "per_turn": [
+              {
+                "turn_id": 0,
+                "query": "Who has played the most game plays in the 2000-2001 season of the International league?",
+                "pred_answer": "The data provided does not contain the specific information about who played the most games in the 2000-2001 season of the International league. The results are for the OHL league, not the International league as specified in the question.",
+                "score": 0.0,
+                "metadata": {
+                  "gt_steps": 7,
+                  "pred_steps": 3,
+                  "extra_steps": 0,
+                  "exactmatch_score": 0.0,
+                  "answer_score": 0.0,
+                  "groundedness_score": null,
+                  "score_explanation": {
+                    "answer": "The prediction does not provide the answer \"petr cajanek\" and instead states that the data is missing, so it does not match the ground truth.",
+                    "exactmatch": "Missing expected tool_responses.\nMissing: ['Petr Cajanek']\n",
+                    "groundedness": null
+                  }
+                }
+              }
+            ],
+            "aggregate": "mean"
+          }
+        }
+      ],
+      "summary": {
+        "num_samples": 3,
+        "num_correct": 0.0,
+        "mean_dialogue_score": 0.0,
+        "min_dialogue_score": 0.0,
+        "max_dialogue_score": 0.0
+      }
+    },
+    "law_episode": {
+      "domain": "law_episode",
+      "n_groundtruth": 3,
+      "n_prediction": 3,
+      "n_paired": 3,
+      "missing_prediction_uuids": [],
+      "extra_prediction_uuids": [],
+      "dialogues": [
+        {
+          "uuid": "e71440999ce8-39fda688c2f6",
+          "score": 1.0,
+          "metadata": {
+            "capability": "capability_bi_apis",
+            "domain": "law_episode",
+            "policy": {
+              "dialogue_aggregate": "mean",
+              "execute_mcp_tools": true
+            }
+          },
+          "details": {
+            "dialogue_score": 1.0,
+            "num_turns": 1,
+            "per_turn": [
+              {
+                "turn_id": 0,
+                "query": "What is the title of the episode with the keyword \"laundering money\"?",
+                "pred_answer": "The title of the episode with the keyword \"laundering money\" is \"Refuge: Part 1\".",
+                "score": 1.0,
+                "metadata": {
+                  "gt_steps": 3,
+                  "pred_steps": 4,
+                  "extra_steps": 1,
+                  "exactmatch_score": 0.0,
+                  "answer_score": 1.0,
+                  "groundedness_score": 1.0,
+                  "score_explanation": {
+                    "answer": "Matches the exact title.",
+                    "exactmatch": "Missing expected tool_responses.\nMissing: ['Refuge: Part 1']\n",
+                    "groundedness": "The response directly cites the episode title from the document that matches the keyword \"laundering money\"."
+                  }
+                }
+              }
+            ],
+            "aggregate": "mean"
+          }
+        },
+        {
+          "uuid": "e71440999ce8-6452282b4202",
+          "score": 0.0,
+          "metadata": {
+            "capability": "capability_bi_apis",
+            "domain": "law_episode",
+            "policy": {
+              "dialogue_aggregate": "mean",
+              "execute_mcp_tools": true
+            }
+          },
+          "details": {
+            "dialogue_score": 0.0,
+            "num_turns": 1,
+            "per_turn": [
+              {
+                "turn_id": 0,
+                "query": "Please list all the keywords for the episodes with a rating of over 8.",
+                "pred_answer": "The keywords for the episodes with a rating of over 8 are: \n- russian\n- witness\n- mafia",
+                "score": 0.0,
+                "metadata": {
+                  "gt_steps": 3,
+                  "pred_steps": 3,
+                  "extra_steps": 0,
+                  "exactmatch_score": 0.0,
+                  "answer_score": 0.0,
+                  "groundedness_score": null,
+                  "score_explanation": {
+                    "answer": "The prediction lists only three keywords, whereas the ground truth contains many more. It does not match the full set, so the score is 0.",
+                    "exactmatch": "Missing expected tool_responses.\nMissing: [\"['russian', 'witness', 'mafia', 'russian mob', 'russian mafia', 'professional hitman', 'female hitman', 'hitman', 'murder of a witness', 'witness tampering', 'protected witness', 'witnessing', 'murder witness', 'witness to a crime', 'eyewitness', 'kill witness', 'child witness', 'witness to murder', 'witness for the prosecution', 'witness protection', 'mistress', 'bank president', 'bank', 'russian girl', 'columbian mafia', 'russian gang', 'russian woman', 'laundering money']\"]\n",
+                    "groundedness": null
+                  }
+                }
+              }
+            ],
+            "aggregate": "mean"
+          }
+        },
+        {
+          "uuid": "e71440999ce8-074a13fbdcea",
+          "score": 1.0,
+          "metadata": {
+            "capability": "capability_bi_apis",
+            "domain": "law_episode",
+            "policy": {
+              "dialogue_aggregate": "mean",
+              "execute_mcp_tools": true
+            }
+          },
+          "details": {
+            "dialogue_score": 1.0,
+            "num_turns": 1,
+            "per_turn": [
+              {
+                "turn_id": 0,
+                "query": "Write down the title, summary, and air date of the episode that garnered 72 10-star votes.",
+                "pred_answer": "The episode that garnered 72 10-star votes is titled \"Refuge: Part 2\". Its summary is \"Hitmen reach the last witness in the Russian mob case, which leads to the discovery of a money laundering scheme. And a related bomb scare at the police precinct forces McCoy to defy Schiff and go all out to prosecute the offenders.\" It aired on 1999-05-26.",
+                "score": 1.0,
+                "metadata": {
+                  "gt_steps": 6,
+                  "pred_steps": 4,
+                  "extra_steps": 0,
+                  "exactmatch_score": 0.0,
+                  "answer_score": 1.0,
+                  "groundedness_score": 1.0,
+                  "score_explanation": {
+                    "answer": "Matches title, summary, and air date exactly.",
+                    "exactmatch": "Missing expected tool_responses.\nMissing: [\"['Refuge: Part 2', 'Hitmen reach the last witness in the Russian mob case, which leads to the discovery of a money laundering scheme. And a related bomb scare at the police precinct forces McCoy to defy Schiff and go all out to prosecute the offenders.', '1999-05-26']\"]\n",
+                    "groundedness": "The response directly reproduces the title, summary, and air date for the episode with 72 ten‑star votes, all of which are present in the document."
+                  }
+                }
+              }
+            ],
+            "aggregate": "mean"
+          }
+        }
+      ],
+      "summary": {
+        "num_samples": 3,
+        "num_correct": 2.0,
+        "mean_dialogue_score": 0.6666666666666666,
+        "min_dialogue_score": 0.0,
+        "max_dialogue_score": 1.0
+      }
+    },
+    "menu": {
+      "domain": "menu",
+      "n_groundtruth": 3,
+      "n_prediction": 3,
+      "n_paired": 3,
+      "missing_prediction_uuids": [],
+      "extra_prediction_uuids": [],
+      "dialogues": [
+        {
+          "uuid": "398991009da1-9342dd68eb3d",
+          "score": 0.0,
+          "metadata": {
+            "capability": "capability_bi_apis",
+            "domain": "menu",
+            "policy": {
+              "dialogue_aggregate": "mean",
+              "execute_mcp_tools": true
+            }
+          },
+          "details": {
+            "dialogue_score": 0.0,
+            "num_turns": 1,
+            "per_turn": [
+              {
+                "turn_id": 0,
+                "query": "Please list the IDs of all the menus in which the dish \"Clear green turtle\" had appeared.",
+                "pred_answer": "The IDs of the menus in which the dish \"Clear green turtle\" had appeared are 1389, 1399, and 909.",
+                "score": 0.0,
+                "metadata": {
+                  "gt_steps": 3,
+                  "pred_steps": 2,
+                  "extra_steps": 0,
+                  "exactmatch_score": 0.0,
+                  "answer_score": 0.0,
+                  "groundedness_score": null,
+                  "score_explanation": {
+                    "answer": "The prediction lists IDs that are not in the ground truth list, so it does not match.",
+                    "exactmatch": "Missing expected tool_responses.\nMissing: ['[12510, 12579, 12626, 12630, 12704, 12812, 12840, 12882, 12887, 12923, 12975, 13000, 13054, 13122, 13449, 13990, 14146, 14457, 14585, 14714, 14816, 14841, 14849, 15008, 15314, 15331, 15337, 15369, 15468, 15688, 15709, 15712, 15724, 15851, 16100, 16657, 16737, 16849, 17006, 17101, 17267, 17436, 17437, 17440, 17441, 17751, 19379, 19720, 19722, 20272, 20716, 20834, 21150, 21190, 21218, 21377, 21379, 21457, 21501, 21584, 21609, 21637, 21659, 21690, 21714, 21805, 21806, 21909, 21948, 21966, 22006, 22007, 22109, 22199, 22214, 22236, 22375, 22395, 22524, 22532, 22651, 22663, 22798, 22900, 22932, 22980, 23012, 23050, 23066, 23079, 23241, 23349, 23557, 23640, 23811, 23877, 23960, 24026, 24030, 24091, 24237, 24241, 24299, 24349, 24376, 24435, 24443, 24510, 24598, 24635, 24664, 24676, 24699, 24703, 24717, 24749, 24776, 24802, 24874, 24911, 24951, 24954, 25063, 25099, 25195, 25256, 25333, 25354, 25359, 25385, 25443, 25462, 25505, 25557, 25628, 25638, 25644, 25650, 25695, 25725, 25747, 25826, 25904, 25944, 26236, 30706, 31490, 32917, 33737, 34865, 34869, 34989, 35069, 35090, 35244, 35290]']\n",
+                    "groundedness": null
+                  }
+                }
+              }
+            ],
+            "aggregate": "mean"
+          }
+        },
+        {
+          "uuid": "398991009da1-3bcb080bd91c",
+          "score": 1.0,
+          "metadata": {
+            "capability": "capability_bi_apis",
+            "domain": "menu",
+            "policy": {
+              "dialogue_aggregate": "mean",
+              "execute_mcp_tools": true
+            }
+          },
+          "details": {
+            "dialogue_score": 1.0,
+            "num_turns": 1,
+            "per_turn": [
+              {
+                "turn_id": 0,
+                "query": "What is the occasion for menu with ID 12463?",
+                "pred_answer": "The occasion for the menu with ID 12463 is EASTER.",
+                "score": 1.0,
+                "metadata": {
+                  "gt_steps": 3,
+                  "pred_steps": 3,
+                  "extra_steps": 0,
+                  "exactmatch_score": 0.0,
+                  "answer_score": 1.0,
+                  "groundedness_score": 1.0,
+                  "score_explanation": {
+                    "answer": "Matches the ground truth exactly.",
+                    "exactmatch": "Missing expected tool_responses.\nMissing: ['EASTER;']\n",
+                    "groundedness": "The response directly restates the occasion (\"easter\") as given in the document for menu ID 12463."
+                  }
+                }
+              }
+            ],
+            "aggregate": "mean"
+          }
+        },
+        {
+          "uuid": "398991009da1-352c70f52305",
+          "score": 0.0,
+          "metadata": {
+            "capability": "capability_bi_apis",
+            "domain": "menu",
+            "policy": {
+              "dialogue_aggregate": "mean",
+              "execute_mcp_tools": true
+            }
+          },
+          "details": {
+            "dialogue_score": 0.0,
+            "num_turns": 1,
+            "per_turn": [
+              {
+                "turn_id": 0,
+                "query": "List down the image IDs for menu located at Manhattan Hotel.",
+                "pred_answer": "The image IDs for the menu located at Manhattan Hotel are: 4000009199.0, 466946.0, 4000009211.0.",
+                "score": 0.0,
+                "metadata": {
+                  "gt_steps": 3,
+                  "pred_steps": 4,
+                  "extra_steps": 1,
+                  "exactmatch_score": 0.0,
+                  "answer_score": 0.0,
+                  "groundedness_score": null,
+                  "score_explanation": {
+                    "answer": "The prediction lists only three image IDs, whereas the ground truth contains 27 IDs. It does not match the full set, so the score is 0.",
+                    "exactmatch": "Missing expected tool_responses.\nMissing: ['[4000009199.0, 466946.0, 4000009211.0, 466954.0, 4000009199.0, 466946.0, 4000009211.0, 466954.0, 4000008453.0, 466460.0, 4000008461.0, 466466.0, 4000008254.0, 475888.0, 4000009199.0, 466946.0, 4000008255.0, 475889.0, 4000008261.0, 475893.0, 4000008255.0, 475889.0, 4000008261.0, 475893.0, 4000019209.0, 473785.0]']\n",
+                    "groundedness": null
+                  }
+                }
+              }
+            ],
+            "aggregate": "mean"
+          }
+        }
+      ],
+      "summary": {
+        "num_samples": 3,
+        "num_correct": 1.0,
+        "mean_dialogue_score": 0.3333333333333333,
+        "min_dialogue_score": 0.0,
+        "max_dialogue_score": 1.0
+      }
+    },
+    "mondial_geo": {
+      "domain": "mondial_geo",
+      "n_groundtruth": 3,
+      "n_prediction": 3,
+      "n_paired": 3,
+      "missing_prediction_uuids": [],
+      "extra_prediction_uuids": [],
+      "dialogues": [
+        {
+          "uuid": "55b7e50368aa-19df6d02d40c",
+          "score": 1.0,
+          "metadata": {
+            "capability": "capability_bi_apis",
+            "domain": "mondial_geo",
+            "policy": {
+              "dialogue_aggregate": "mean",
+              "execute_mcp_tools": true
+            }
+          },
+          "details": {
+            "dialogue_score": 1.0,
+            "num_turns": 1,
+            "per_turn": [
+              {
+                "turn_id": 0,
+                "query": "Which country has the biggest percentage of the albanian ethnic group?",
+                "pred_answer": "The country with the biggest percentage of the Albanian ethnic group is Albania, with 95.0% of the population being Albanian.",
+                "score": 1.0,
+                "metadata": {
+                  "gt_steps": 4,
+                  "pred_steps": 4,
+                  "extra_steps": 0,
+                  "exactmatch_score": 0.0,
+                  "answer_score": 1.0,
+                  "groundedness_score": 1.0,
+                  "score_explanation": {
+                    "answer": "Matches the ground truth exactly.",
+                    "exactmatch": "Missing expected tool_responses.\nMissing: ['Albania']\n",
+                    "groundedness": "The response directly states that Albania has the highest Albanian ethnic percentage (95.0%), which is explicitly provided in the document."
+                  }
+                }
+              }
+            ],
+            "aggregate": "mean"
+          }
+        },
+        {
+          "uuid": "55b7e50368aa-85ae05263e23",
+          "score": 1.0,
+          "metadata": {
+            "capability": "capability_bi_apis",
+            "domain": "mondial_geo",
+            "policy": {
+              "dialogue_aggregate": "mean",
+              "execute_mcp_tools": true
+            }
+          },
+          "details": {
+            "dialogue_score": 1.0,
+            "num_turns": 1,
+            "per_turn": [
+              {
+                "turn_id": 0,
+                "query": "Which two countries does the Detroit River flow through? Give the full name of the country.",
+                "pred_answer": "The Detroit River flows through Canada and the United States.",
+                "score": 1.0,
+                "metadata": {
+                  "gt_steps": 3,
+                  "pred_steps": 2,
+                  "extra_steps": 0,
+                  "exactmatch_score": 0.0,
+                  "answer_score": 1.0,
+                  "groundedness_score": 1.0,
+                  "score_explanation": {
+                    "answer": "Matches both countries exactly.",
+                    "exactmatch": "Missing expected tool_responses.\nMissing: [\"['Canada', 'United States']\"]\n",
+                    "groundedness": "The response directly restates information present in the document."
+                  }
+                }
+              }
+            ],
+            "aggregate": "mean"
+          }
+        },
+        {
+          "uuid": "55b7e50368aa-6be9792d183f",
+          "score": 1.0,
+          "metadata": {
+            "capability": "capability_bi_apis",
+            "domain": "mondial_geo",
+            "policy": {
+              "dialogue_aggregate": "mean",
+              "execute_mcp_tools": true
+            }
+          },
+          "details": {
+            "dialogue_score": 1.0,
+            "num_turns": 1,
+            "per_turn": [
+              {
+                "turn_id": 0,
+                "query": "What's the percentage of people in Cayman Islands speak English?",
+                "pred_answer": "95.0% of people in the Cayman Islands speak English.",
+                "score": 1.0,
+                "metadata": {
+                  "gt_steps": 4,
+                  "pred_steps": 9,
+                  "extra_steps": 5,
+                  "exactmatch_score": 0.0,
+                  "answer_score": 1.0,
+                  "groundedness_score": 1.0,
+                  "score_explanation": {
+                    "answer": "Matches the exact number 95.0 and correctly answers the question.",
+                    "exactmatch": "Missing expected tool_responses.\nMissing: ['95.0']\n",
+                    "groundedness": "The claim directly matches the 95.0% figure for English speakers in the Cayman Islands provided in the document."
+                  }
+                }
+              }
+            ],
+            "aggregate": "mean"
+          }
+        }
+      ],
+      "summary": {
+        "num_samples": 3,
+        "num_correct": 3.0,
+        "mean_dialogue_score": 1.0,
+        "min_dialogue_score": 1.0,
+        "max_dialogue_score": 1.0
+      }
+    },
+    "music_tracker": {
+      "domain": "music_tracker",
+      "n_groundtruth": 3,
+      "n_prediction": 3,
+      "n_paired": 3,
+      "missing_prediction_uuids": [],
+      "extra_prediction_uuids": [],
+      "dialogues": [
+        {
+          "uuid": "afabd538bbfe-be97c3ba89fc",
+          "score": 1.0,
+          "metadata": {
+            "capability": "capability_bi_apis",
+            "domain": "music_tracker",
+            "policy": {
+              "dialogue_aggregate": "mean",
+              "execute_mcp_tools": true
+            }
+          },
+          "details": {
+            "dialogue_score": 1.0,
+            "num_turns": 1,
+            "per_turn": [
+              {
+                "turn_id": 0,
+                "query": "What are the tags of the release \"sugarhill gang\"?",
+                "pred_answer": "The tags for the release \"sugarhill gang\" are [\"new.york\"].",
+                "score": 1.0,
+                "metadata": {
+                  "gt_steps": 3,
+                  "pred_steps": 3,
+                  "extra_steps": 0,
+                  "exactmatch_score": 0.0,
+                  "answer_score": 1.0,
+                  "groundedness_score": 1.0,
+                  "score_explanation": {
+                    "answer": "Matches the ground truth tag exactly.",
+                    "exactmatch": "Missing expected tool_responses.\nMissing: ['new.york']\n",
+                    "groundedness": "The response directly restates the tag information provided in the document for the release \"sugarhill gang\"."
+                  }
+                }
+              }
+            ],
+            "aggregate": "mean"
+          }
+        },
+        {
+          "uuid": "afabd538bbfe-434035933044",
+          "score": 1.0,
+          "metadata": {
+            "capability": "capability_bi_apis",
+            "domain": "music_tracker",
+            "policy": {
+              "dialogue_aggregate": "mean",
+              "execute_mcp_tools": true
+            }
+          },
+          "details": {
+            "dialogue_score": 1.0,
+            "num_turns": 1,
+            "per_turn": [
+              {
+                "turn_id": 0,
+                "query": "How many releases by the artist michael jackson are tagged \"pop\"?",
+                "pred_answer": "The artist Michael Jackson has 18 releases tagged \"pop\".",
+                "score": 1.0,
+                "metadata": {
+                  "gt_steps": 4,
+                  "pred_steps": 4,
+                  "extra_steps": 0,
+                  "exactmatch_score": 1.0,
+                  "answer_score": null,
+                  "groundedness_score": 1.0,
+                  "score_explanation": {
+                    "answer": null,
+                    "exactmatch": "All expected tool_responses are present in actual.",
+                    "groundedness": "The response states that Michael Jackson has 18 releases tagged “pop,” which directly matches the 18 records in the document’s filtered_torrents_2 dataset with the tag “pop.”"
+                  }
+                }
+              }
+            ],
+            "aggregate": "mean"
+          }
+        },
+        {
+          "uuid": "afabd538bbfe-5de7380a680b",
+          "score": 0.0,
+          "metadata": {
+            "capability": "capability_bi_apis",
+            "domain": "music_tracker",
+            "policy": {
+              "dialogue_aggregate": "mean",
+              "execute_mcp_tools": true
+            }
+          },
+          "details": {
+            "dialogue_score": 0.0,
+            "num_turns": 1,
+            "per_turn": [
+              {
+                "turn_id": 0,
+                "query": "Among id from 10 to 50. Which artist tagged as \"new.york\" has the most downloads?",
+                "pred_answer": "The artist tagged as \"new.york\" with the most downloads among id from 10 to 50 is nas, with the torrent \"illmatic\" having 22,163 downloads.",
+                "score": 0.0,
+                "metadata": {
+                  "gt_steps": 6,
+                  "pred_steps": 7,
+                  "extra_steps": 1,
+                  "exactmatch_score": 0.0,
+                  "answer_score": 0.0,
+                  "groundedness_score": null,
+                  "score_explanation": {
+                    "answer": "The prediction names NAS, whereas the ground truth is GRANDMASTER FLASH & THE FURIOUS FIVE.",
+                    "exactmatch": "Missing expected tool_responses.\nMissing: ['grandmaster flash & the furious five']\n",
+                    "groundedness": null
+                  }
+                }
+              }
+            ],
+            "aggregate": "mean"
+          }
+        }
+      ],
+      "summary": {
+        "num_samples": 3,
+        "num_correct": 2.0,
+        "mean_dialogue_score": 0.6666666666666666,
+        "min_dialogue_score": 0.0,
+        "max_dialogue_score": 1.0
+      }
+    },
+    "olympics": {
+      "domain": "olympics",
+      "n_groundtruth": 3,
+      "n_prediction": 3,
+      "n_paired": 3,
+      "missing_prediction_uuids": [],
+      "extra_prediction_uuids": [],
+      "dialogues": [
+        {
+          "uuid": "5caddc4c49de-a6e86152e1a1",
+          "score": 1.0,
+          "metadata": {
+            "capability": "capability_bi_apis",
+            "domain": "olympics",
+            "policy": {
+              "dialogue_aggregate": "mean",
+              "execute_mcp_tools": true
+            }
+          },
+          "details": {
+            "dialogue_score": 1.0,
+            "num_turns": 1,
+            "per_turn": [
+              {
+                "turn_id": 0,
+                "query": "Show the name of the competitor id 90991.",
+                "pred_answer": "The name of the competitor with id 90991 is Fernando Lon Boissier.",
+                "score": 1.0,
+                "metadata": {
+                  "gt_steps": 3,
+                  "pred_steps": 2,
+                  "extra_steps": 0,
+                  "exactmatch_score": 0.0,
+                  "answer_score": 1.0,
+                  "groundedness_score": 1.0,
+                  "score_explanation": {
+                    "answer": "Matches the ground truth name exactly.",
+                    "exactmatch": "Missing expected tool_responses.\nMissing: ['Fernando Lon Boissier']\n",
+                    "groundedness": "The response directly states the competitor’s name, which is explicitly provided in the document for competitor id 90991."
+                  }
+                }
+              }
+            ],
+            "aggregate": "mean"
+          }
+        },
+        {
+          "uuid": "5caddc4c49de-dc5b236888f1",
+          "score": 1.0,
+          "metadata": {
+            "capability": "capability_bi_apis",
+            "domain": "olympics",
+            "policy": {
+              "dialogue_aggregate": "mean",
+              "execute_mcp_tools": true
+            }
+          },
+          "details": {
+            "dialogue_score": 1.0,
+            "num_turns": 1,
+            "per_turn": [
+              {
+                "turn_id": 0,
+                "query": "State the name of the city that held game id 3.",
+                "pred_answer": "The city that held game id 3 is Antwerpen.",
+                "score": 1.0,
+                "metadata": {
+                  "gt_steps": 3,
+                  "pred_steps": 3,
+                  "extra_steps": 0,
+                  "exactmatch_score": 0.0,
+                  "answer_score": 1.0,
+                  "groundedness_score": 1.0,
+                  "score_explanation": {
+                    "answer": "Matches the ground truth exactly.",
+                    "exactmatch": "Missing expected tool_responses.\nMissing: ['Antwerpen']\n",
+                    "groundedness": "The response directly restates the city name “antwerpen” for game id 3, which is explicitly provided in the document."
+                  }
+                }
+              }
+            ],
+            "aggregate": "mean"
+          }
+        },
+        {
+          "uuid": "5caddc4c49de-203482eb12cc",
+          "score": 0.0,
+          "metadata": {
+            "capability": "capability_bi_apis",
+            "domain": "olympics",
+            "policy": {
+              "dialogue_aggregate": "mean",
+              "execute_mcp_tools": true
+            }
+          },
+          "details": {
+            "dialogue_score": 0.0,
+            "num_turns": 1,
+            "per_turn": [
+              {
+                "turn_id": 0,
+                "query": "What is the NOC code of the region of the competitors weighted 77 kg?",
+                "pred_answer": "The NOC code of the region of the competitors weighted 77 kg is DE, which corresponds to Denmark.",
+                "score": 0.0,
+                "metadata": {
+                  "gt_steps": 3,
+                  "pred_steps": 9,
+                  "extra_steps": 6,
+                  "exactmatch_score": 0.0,
+                  "answer_score": 0.0,
+                  "groundedness_score": null,
+                  "score_explanation": {
+                    "answer": "The prediction does not match the ground truth list of NOC codes; it incorrectly states \"de\" (Germany) instead of the correct code(s) from the provided list.",
+                    "exactmatch": "Missing expected tool_responses.\nMissing: [\"['AHO', 'ALB', 'ALB', 'ALB', 'ALG', 'ALG', 'ALG', 'ANG', 'ANG', 'ANG', 'ANG', 'ANG', 'ANT', 'ANT', 'ARG', 'ARG', 'ARG', 'ARG', 'ARG', 'ARG', 'ARG', 'ARG', 'ARG', 'ARG', 'ARG', 'ARG', 'ARG', 'ARG', 'ARG', 'ARG', 'ARG', 'ARG', 'ARG', 'ARG', 'ARG', 'ARG', 'ARG', 'ARG', 'ARG', 'ARM', 'ARM', 'ARM', 'ARM', 'ARM', 'ARM', 'ASA', 'AUS', 'AUS', 'AUS', 'AUS', 'AUS', 'AUS', 'AUS', 'AUS', 'AUS', 'AUS', 'AUS', 'AUS', 'AUS', 'AUS', 'AUS', 'AUS', 'AUS', 'AUS', 'AUS', 'AUS', 'AUS', 'AUS', 'AUS', 'AUS', 'AUS', 'AUS', 'AUS', 'AUS', 'AUS', 'AUS', 'AUS', 'AUS', 'AUS', 'AUS', 'AUS', 'AUS', 'AUS', 'AUS', 'AUS', 'AUS', 'AUS', 'AUS', 'AUS', 'AUS', 'AUS', 'AUS', 'AUS', 'AUS', 'AUS', 'AUS', 'AUS', 'AUS', 'AUS', 'AUS', 'AUS', 'AUS', 'AUS', 'AUS', 'AUS', 'AUS', 'AUT', 'AUT', 'AUT', 'AUT', 'AUT', 'AUT', 'AUT', 'AUT', 'AUT', 'AUT', 'AUT', 'AUT', 'AUT', 'AUT', 'AUT', 'AUT', 'AUT', 'AUT', 'AUT', 'AUT', 'AUT', 'AUT', 'AUT', 'AUT', 'AUT', 'AUT', 'AUT', 'AUT', 'AUT', 'AUT', 'AZE', 'AZE', 'BAH', 'BAH', 'BAH', 'BAH', 'BAH', 'BAH', 'BAH', 'BAR', 'BAR', 'BAR', 'BAR', 'BAR', 'BAR', 'BAR', 'BDI', 'BEL', 'BEL', 'BEL', 'BEL', 'BEL', 'BEL', 'BEL', 'BEL', 'BEL', 'BEL', 'BEL', 'BEL', 'BEL', 'BEL', 'BEL', 'BEL', 'BEL', 'BEL', 'BEL', 'BEL', 'BEL', 'BEL', 'BEL', 'BEL', 'BER', 'BER', 'BER', 'BER', 'BHU', 'BIH', 'BIZ', 'BIZ', 'BLR', 'BLR', 'BLR', 'BLR', 'BLR', 'BLR', 'BLR', 'BLR', 'BLR', 'BLR', 'BLR', 'BLR', 'BLR', 'BOL', 'BRA', 'BRA', 'BRA', 'BRA', 'BRA', 'BRA', 'BRA', 'BRA', 'BRA', 'BRA', 'BRA', 'BRA', 'BRA', 'BRA', 'BRA', 'BRA', 'BRA', 'BRA', 'BRA', 'BRA', 'BRA', 'BRA', 'BRA', 'BRA', 'BRA', 'BRA', 'BRA', 'BRA', 'BRA', 'BRA', 'BRA', 'BUL', 'BUL', 'BUL', 'BUL', 'BUL', 'BUL', 'BUL', 'BUL', 'BUL', 'BUL', 'BUL', 'BUL', 'BUL', 'BUL', 'BUL', 'BUL', 'BUL', 'BUL', 'BUL', 'CAN', 'CAN', 'CAN', 'CAN', 'CAN', 'CAN', 'CAN', 'CAN', 'CAN', 'CAN', 'CAN', 'CAN', 'CAN', 'CAN', 'CAN', 'CAN', 'CAN', 'CAN', 'CAN', 'CAN', 'CAN', 'CAN', 'CAN', 'CAN', 'CAN', 'CAN', 'CAN', 'CAN', 'CAN', 'CAN', 'CAN', 'CAN', 'CAN', 'CAN', 'CAN', 'CAN', 'CAN', 'CAN', 'CAN', 'CAN', 'CAN', 'CAN', 'CAN', 'CAN', 'CAN', 'CAN', 'CAN', 'CAN', 'CAN', 'CAN', 'CAN', 'CAN', 'CAN', 'CAN', 'CAN', 'CAN', 'CAN', 'CAN', 'CAN', 'CAN', 'CAN', 'CAN', 'CAN', 'CAN', 'CAN', 'CAN', 'CAN', 'CAN', 'CAN', 'CAN', 'CAN', 'CAN', 'CAN', 'CAN', 'CAN', 'CAN', 'CAN', 'CAN', 'CAN', 'CAN', 'CAN', 'CAN', 'CAN', 'CAN', 'CAN', 'CAN', 'CAN', 'CAN', 'CAN', 'CAN', 'CAY', 'CAY', 'CGO', 'CGO', 'CHA', 'CHI', 'CHI', 'CHN', 'CHN', 'CHN', 'CHN', 'CHN', 'CHN', 'CHN', 'CHN', 'CHN', 'CHN', 'CHN', 'CHN', 'CHN', 'CHN', 'CHN', 'CHN', 'CHN', 'CHN', 'CHN', 'CHN', 'CHN', 'CHN', 'CHN', 'CHN', 'CHN', 'CHN', 'CHN', 'CHN', 'CHN', 'CHN', 'CHN', 'CHN', 'CHN', 'CHN', 'CHN', 'CHN', 'CHN', 'CHN', 'CHN', 'CHN', 'CHN', 'CIV', 'CIV', 'CMR', 'COD', 'COL', 'COL', 'COL', 'COL', 'CPV', 'CRC', 'CRO', 'CRO', 'CRO', 'CRO', 'CRO', 'CUB', 'CUB', 'CUB', 'CUB', 'CUB', 'CUB', 'CUB', 'CUB', 'CUB', 'CUB', 'CUB', 'CUB', 'CUB', 'CUB', 'CUB', 'CUB', 'CUB', 'CUB', 'CUB', 'CUB', 'CUB', 'CUB', 'CUB', 'CUB', 'CUB', 'CUB', 'CYP', 'CYP', 'CZE', 'CZE', 'CZE', 'CZE', 'CZE', 'CZE', 'CZE', 'CZE', 'CZE', 'CZE', 'CZE', 'CZE', 'CZE', 'CZE', 'CZE', 'CZE', 'CZE', 'DEN', 'DEN', 'DEN', 'DEN', 'DEN', 'DEN', 'DEN', 'DEN', 'DEN', 'DEN', 'DEN', 'DEN', 'DEN', 'DEN', 'DEN', 'DEN', 'DEN', 'DEN', 'DEN', 'DEN', 'DEN', 'DOM', 'DOM', 'DOM', 'DOM', 'DOM', 'DOM', 'EGY', 'EGY', 'EGY', 'EGY', 'EGY', 'EGY', 'EGY', 'EGY', 'EGY', 'EGY', 'EGY', 'EGY', 'ESA', 'ESP', 'ESP', 'ESP', 'ESP', 'ESP', 'ESP', 'ESP', 'ESP', 'ESP', 'ESP', 'ESP', 'ESP', 'ESP', 'ESP', 'ESP', 'ESP', 'ESP', 'ESP', 'ESP', 'ESP', 'ESP', 'ESP', 'ESP', 'ESP', 'ESP', 'ESP', 'ESP', 'ESP', 'ESP', 'ESP', 'ESP', 'ESP', 'ESP', 'ESP', 'ESP', 'ESP', 'EST', 'EST', 'EST', 'EST', 'EST', 'EST', 'EUN', 'EUN', 'EUN', 'EUN', 'EUN', 'EUN', 'FIJ', 'FIJ', 'FIJ', 'FIN', 'FIN', 'FIN', 'FIN', 'FIN', 'FIN', 'FIN', 'FIN', 'FIN', 'FIN', 'FIN', 'FIN', 'FIN', 'FIN', 'FIN', 'FIN', 'FIN', 'FIN', 'FIN', 'FIN', 'FIN', 'FIN', 'FIN', 'FIN', 'FIN', 'FIN', 'FIN', 'FIN', 'FIN', 'FIN', 'FIN', 'FIN', 'FIN', 'FIN', 'FIN', 'FIN', 'FIN', 'FIN', 'FRA', 'FRA', 'FRA', 'FRA', 'FRA', 'FRA', 'FRA', 'FRA', 'FRA', 'FRA', 'FRA', 'FRA', 'FRA', 'FRA', 'FRA', 'FRA', 'FRA', 'FRA', 'FRA', 'FRA', 'FRA', 'FRA', 'FRA', 'FRA', 'FRA', 'FRA', 'FRA', 'FRA', 'FRA', 'FRA', 'FRA', 'FRA', 'FRA', 'FRA', 'FRA', 'FRA', 'FRA', 'FRA', 'FRA', 'FRA', 'FRA', 'FRA', 'FRA', 'FRA', 'FRA', 'FRA', 'FRA', 'FRA', 'FRA', 'FRA', 'FRA', 'FRA', 'FRA', 'FRA', 'FRA', 'FRA', 'FRA', 'FRA', 'FRA', 'FRA', 'FRA', 'FRA', 'FRA', 'FRA', 'FRA', 'FRA', 'FRA', 'FRA', 'FRG', 'FRG', 'FRG', 'FRG', 'FRG', 'FRG', 'FRG', 'FRG', 'FRG', 'FRG', 'FRG', 'FRG', 'FRG', 'FRG', 'FRG', 'FRG', 'FRG', 'FRG', 'FRG', 'FRG', 'FRG', 'FRG', 'FRG', 'FRG', 'FRG', 'FRG', 'FRG', 'FRG', 'FRG', 'FRG', 'FRG', 'FRG', 'FRG', 'FRG', 'FRG', 'FRG', 'FRG', 'FRG', 'FRG', 'FRG', 'FRG', 'FRG', 'FRG', 'FRG', 'FRG', 'FRG', 'FRG', 'GAB', 'GAB', 'GAB', 'GBR', 'GBR', 'GBR', 'GBR', 'GBR', 'GBR', 'GBR', 'GBR', 'GBR', 'GBR', 'GBR', 'GBR', 'GBR', 'GBR', 'GBR', 'GBR', 'GBR', 'GBR', 'GBR', 'GBR', 'GBR', 'GBR', 'GBR', 'GBR', 'GBR', 'GBR', 'GBR', 'GBR', 'GBR', 'GBR', 'GBR', 'GBR', 'GBR', 'GBR', 'GBR', 'GBR', 'GBR', 'GBR', 'GBR', 'GBR', 'GBR', 'GBR', 'GBR', 'GBR', 'GBR', 'GBR', 'GBR', 'GBR', 'GBR', 'GBR', 'GBR', 'GBR', 'GBR', 'GBR', 'GBR', 'GBR', 'GBR', 'GBR', 'GBR', 'GBR', 'GBR', 'GBR', 'GBR', 'GBR', 'GBR', 'GBR', 'GBR', 'GBR', 'GDR', 'GDR', 'GDR', 'GDR', 'GDR', 'GDR', 'GDR', 'GDR', 'GDR', 'GDR', 'GDR', 'GDR', 'GDR', 'GDR', 'GDR', 'GDR', 'GDR', 'GDR', 'GDR', 'GDR', 'GDR', 'GDR', 'GDR', 'GDR', 'GDR', 'GDR', 'GDR', 'GDR', 'GDR', 'GEO', 'GEO', 'GEO', 'GEQ', 'GER', 'GER', 'GER', 'GER', 'GER', 'GER', 'GER', 'GER', 'GER', 'GER', 'GER', 'GER', 'GER', 'GER', 'GER', 'GER', 'GER', 'GER', 'GER', 'GER', 'GER', 'GER', 'GER', 'GER', 'GER', 'GER', 'GER', 'GER', 'GER', 'GER', 'GER', 'GER', 'GER', 'GER', 'GER', 'GER', 'GER', 'GER', 'GER', 'GER', 'GER', 'GER', 'GER', 'GER', 'GER', 'GER', 'GER', 'GER', 'GER', 'GER', 'GER', 'GER', 'GER', 'GER', 'GER', 'GER', 'GER', 'GER', 'GER', 'GER', 'GER', 'GER', 'GER', 'GHA', 'GHA', 'GHA', 'GRE', 'GRE', 'GRE', 'GRE', 'GRE', 'GRE', 'GRE', 'GRE', 'GRE', 'GRE', 'GRE', 'GRE', 'GRE', 'GUA', 'GUA', 'HAI', 'HKG', 'HKG', 'HKG', 'HKG', 'HKG', 'HON', 'HON', 'HUN', 'HUN', 'HUN', 'HUN', 'HUN', 'HUN', 'HUN', 'HUN', 'HUN', 'HUN', 'HUN', 'HUN', 'HUN', 'HUN', 'HUN', 'HUN', 'HUN', 'HUN', 'HUN', 'HUN', 'HUN', 'HUN', 'HUN', 'HUN', 'HUN', 'HUN', 'HUN', 'HUN', 'HUN', 'HUN', 'INA', 'INA', 'IND', 'IND', 'IND', 'IND', 'IND', 'IND', 'IND', 'IND', 'IND', 'IND', 'IOA', 'IRI', 'IRI', 'IRI', 'IRI', 'IRL', 'IRL', 'IRL', 'IRL', 'IRL', 'IRL', 'IRL', 'IRL', 'ISL', 'ISL', 'ISR', 'ISR', 'ISR', 'ISR', 'ISV', 'ITA', 'ITA', 'ITA', 'ITA', 'ITA', 'ITA', 'ITA', 'ITA', 'ITA', 'ITA', 'ITA', 'ITA', 'ITA', 'ITA', 'ITA', 'ITA', 'ITA', 'ITA', 'ITA', 'ITA', 'ITA', 'ITA', 'ITA', 'ITA', 'ITA', 'ITA', 'ITA', 'ITA', 'ITA', 'ITA', 'ITA', 'ITA', 'ITA', 'ITA', 'ITA', 'ITA', 'ITA', 'ITA', 'ITA', 'ITA', 'ITA', 'ITA', 'ITA', 'ITA', 'ITA', 'ITA', 'ITA', 'ITA', 'ITA', 'ITA', 'ITA', 'ITA', 'ITA', 'ITA', 'ITA', 'ITA', 'ITA', 'ITA', 'ITA', 'ITA', 'ITA', 'ITA', 'ITA', 'ITA', 'ITA', 'ITA', 'ITA', 'ITA', 'ITA', 'ITA', 'ITA', 'IVB', 'JAM', 'JAM', 'JAM', 'JAM', 'JAM', 'JAM', 'JAM', 'JAM', 'JAM', 'JAM', 'JOR', 'JPN', 'JPN', 'JPN', 'JPN', 'JPN', 'JPN', 'JPN', 'JPN', 'JPN', 'JPN', 'JPN', 'JPN', 'JPN', 'JPN', 'JPN', 'JPN', 'JPN', 'JPN', 'JPN', 'JPN', 'JPN', 'JPN', 'JPN', 'JPN', 'JPN', 'JPN', 'JPN', 'JPN', 'JPN', 'JPN', 'JPN', 'JPN', 'JPN', 'JPN', 'JPN', 'JPN', 'JPN', 'JPN', 'JPN', 'JPN', 'JPN', 'JPN', 'JPN', 'JPN', 'JPN', 'JPN', 'JPN', 'JPN', 'JPN', 'JPN', 'JPN', 'KAZ', 'KAZ', 'KAZ', 'KAZ', 'KAZ', 'KAZ', 'KAZ', 'KAZ', 'KAZ', 'KAZ', 'KEN', 'KEN', 'KEN', 'KGZ', 'KOR', 'KOR', 'KOR', 'KOR', 'KOR', 'KOR', 'KOR', 'KOR', 'KOR', 'KOR', 'KOR', 'KOR', 'KOR', 'KOR', 'KOR', 'KOR', 'KOR', 'KOR', 'KOR', 'KOR', 'KOR', 'KOR', 'KOR', 'KOR', 'KOR', 'KSA', 'KUW', 'LAT', 'LAT', 'LAT', 'LAT', 'LAT', 'LBR', 'LBR', 'LCA', 'LIB', 'LIB', 'LTU', 'LTU', 'LTU', 'LTU', 'MAR', 'MAR', 'MAR', 'MAR', 'MAR', 'MAS', 'MAS', 'MDA', 'MEX', 'MEX', 'MEX', 'MEX', 'MEX', 'MEX', 'MEX', 'MEX', 'MEX', 'MEX', 'MEX', 'MKD', 'MLI', 'MON', 'MON', 'MYA', 'NED', 'NED', 'NED', 'NED', 'NED', 'NED', 'NED', 'NED', 'NED', 'NED', 'NED', 'NED', 'NED', 'NED', 'NED', 'NED', 'NED', 'NED', 'NED', 'NED', 'NED', 'NED', 'NED', 'NED', 'NED', 'NED', 'NED', 'NED', 'NED', 'NED', 'NED', 'NED', 'NED', 'NED', 'NED', 'NED', 'NED', 'NGR', 'NGR', 'NGR', 'NGR', 'NGR', 'NGR', 'NGR', 'NGR', 'NGR', 'NGR', 'NOR', 'NOR', 'NOR', 'NOR', 'NOR', 'NOR', 'NOR', 'NOR', 'NOR', 'NOR', 'NOR', 'NOR', 'NOR', 'NOR', 'NOR', 'NOR', 'NOR', 'NOR', 'NOR', 'NOR', 'NOR', 'NOR', 'NOR', 'NOR', 'NOR', 'NZL', 'NZL', 'NZL', 'NZL', 'NZL', 'NZL', 'NZL', 'NZL', 'NZL', 'NZL', 'NZL', 'NZL', 'NZL', 'NZL', 'NZL', 'NZL', 'NZL', 'NZL', 'NZL', 'NZL', 'OMA', 'PAK', 'PAK', 'PAK', 'PAR', 'PAR', 'PAR', 'PER', 'PER', 'PER', 'PHI', 'PHI', 'PHI', 'PHI', 'PHI', 'PHI', 'PHI', 'POL', 'POL', 'POL', 'POL', 'POL', 'POL', 'POL', 'POL', 'POL', 'POL', 'POL', 'POL', 'POL', 'POL', 'POL', 'POL', 'POL', 'POL', 'POL', 'POL', 'POL', 'POL', 'POL', 'POL', 'POL', 'POL', 'POL', 'POL', 'POL', 'POL', 'POL', 'POL', 'POL', 'POL', 'POL', 'POL', 'POL', 'POL', 'POL', 'POL', 'POL', 'POL', 'POL', 'POL', 'POL', 'POL', 'POL', 'POL', 'POL', 'POL', 'POL', 'POL', 'POL', 'POL', 'POL', 'POL', 'POR', 'POR', 'POR', 'POR', 'POR', 'POR', 'POR', 'POR', 'POR', 'POR', 'POR', 'POR', 'PRK', 'PRK', 'PUR', 'PUR', 'PUR', 'PUR', 'PUR', 'PUR', 'PUR', 'PUR', 'PUR', 'PUR', 'PUR', 'PUR', 'PUR', 'QAT', 'QAT', 'QAT', 'QAT', 'QAT', 'QAT', 'QAT', 'QAT', 'ROU', 'ROU', 'ROU', 'ROU', 'ROU', 'ROU', 'ROU', 'ROU', 'ROU', 'ROU', 'ROU', 'ROU', 'ROU', 'ROU', 'ROU', 'ROU', 'ROU', 'ROU', 'ROU', 'ROU', 'ROU', 'ROU', 'ROU', 'ROU', 'ROU', 'ROU', 'ROU', 'ROU', 'ROU', 'RSA', 'RSA', 'RSA', 'RSA', 'RSA', 'RSA', 'RSA', 'RSA', 'RSA', 'RSA', 'RSA', 'RSA', 'RSA', 'RSA', 'RSA', 'RSA', 'RSA', 'RSA', 'RUS', 'RUS', 'RUS', 'RUS', 'RUS', 'RUS', 'RUS', 'RUS', 'RUS', 'RUS', 'RUS', 'RUS', 'RUS', 'RUS', 'RUS', 'RUS', 'RUS', 'RUS', 'RUS', 'RUS', 'RUS', 'RUS', 'RUS', 'RUS', 'RUS', 'RUS', 'RUS', 'RUS', 'RUS', 'RUS', 'RUS', 'RUS', 'RUS', 'RUS', 'SAM', 'SCG', 'SCG', 'SEN', 'SEN', 'SEN', 'SKN', 'SLE', 'SLO', 'SLO', 'SLO', 'SLO', 'SMR', 'SRB', 'SRB', 'SRB', 'SRB', 'SRB', 'SRB', 'SUI', 'SUI', 'SUI', 'SUI', 'SUI', 'SUI', 'SUI', 'SUI', 'SUI', 'SUI', 'SUI', 'SUI', 'SUI', 'SUI', 'SUI', 'SUI', 'SUI', 'SUI', 'SUI', 'SUI', 'SUI', 'SUI', 'SUI', 'SUI', 'SUI', 'SUI', 'SUI', 'SUI', 'SUI', 'SUI', 'SUI', 'SUI', 'SUI', 'SUI', 'SUI', 'SVK', 'SVK', 'SVK', 'SVK', 'SVK', 'SVK', 'SVK', 'SVK', 'SVK', 'SWE', 'SWE', 'SWE', 'SWE', 'SWE', 'SWE', 'SWE', 'SWE', 'SWE', 'SWE', 'SWE', 'SWE', 'SWE', 'SWE', 'SWE', 'SWE', 'SWE', 'SWE', 'SWE', 'SWE', 'SWE', 'SWE', 'SWE', 'SWE', 'SWE', 'SWE', 'SWE', 'SWE', 'SWE', 'SWE', 'SWE', 'SWE', 'SWE', 'SWE', 'SWE', 'SWE', 'SWE', 'SWE', 'SWE', 'SWE', 'SWE', 'SWE', 'SWE', 'SWE', 'SWE', 'SWE', 'SWE', 'SWE', 'SWE', 'SWE', 'TCH', 'TCH', 'TCH', 'TCH', 'TCH', 'TCH', 'TCH', 'TCH', 'TCH', 'TCH', 'TCH', 'TCH', 'TCH', 'TCH', 'TCH', 'TCH', 'TCH', 'TCH', 'TCH', 'TCH', 'TCH', 'TCH', 'TCH', 'TCH', 'TCH', 'TCH', 'TCH', 'TCH', 'THA', 'THA', 'TPE', 'TPE', 'TPE', 'TPE', 'TPE', 'TPE', 'TPE', 'TTO', 'TTO', 'TTO', 'TTO', 'TTO', 'TTO', 'TTO', 'TUN', 'TUN', 'TUN', 'TUN', 'TUN', 'TUN', 'TUN', 'TUN', 'TUN', 'TUR', 'TUR', 'TUR', 'TUR', 'TUR', 'TUR', 'TUR', 'TUR', 'TUR', 'TUR', 'TUR', 'TUR', 'TUR', 'UGA', 'UGA', 'UKR', 'UKR', 'UKR', 'UKR', 'UKR', 'UKR', 'UKR', 'UKR', 'UKR', 'UKR', 'UKR', 'UKR', 'UKR', 'UKR', 'UKR', 'UKR', 'UKR', 'URS', 'URS', 'URS', 'URS', 'URS', 'URS', 'URS', 'URS', 'URS', 'URS', 'URS', 'URS', 'URS', 'URS', 'URS', 'URS', 'URS', 'URS', 'URS', 'URS', 'URS', 'URS', 'URS', 'URS', 'URS', 'URS', 'URS', 'URS', 'URS', 'URS', 'URS', 'URS', 'URS', 'URS', 'URS', 'URS', 'URS', 'URS', 'URS', 'URS', 'URS', 'URS', 'URS', 'URS', 'URS', 'URS', 'URS', 'URS', 'URS', 'URU', 'URU', 'URU', 'URU', 'URU', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'USA', 'UZB', 'UZB', 'UZB', 'UZB', 'VEN', 'VEN', 'VEN', 'VEN', 'YUG', 'YUG', 'YUG', 'YUG', 'YUG', 'YUG', 'YUG', 'YUG', 'YUG', 'YUG', 'YUG', 'YUG', 'YUG', 'YUG', 'YUG', 'YUG', 'YUG', 'YUG', 'YUG', 'YUG', 'YUG', 'YUG', 'ZAM', 'ZAM', 'ZAM', 'ZIM', 'ZIM', 'ZIM', 'SGP']\"]\n",
+                    "groundedness": null
+                  }
+                }
+              }
+            ],
+            "aggregate": "mean"
+          }
+        }
+      ],
+      "summary": {
+        "num_samples": 3,
+        "num_correct": 2.0,
+        "mean_dialogue_score": 0.6666666666666666,
+        "min_dialogue_score": 0.0,
+        "max_dialogue_score": 1.0
+      }
+    },
+    "professional_basketball": {
+      "domain": "professional_basketball",
+      "n_groundtruth": 3,
+      "n_prediction": 3,
+      "n_paired": 3,
+      "missing_prediction_uuids": [],
+      "extra_prediction_uuids": [],
+      "dialogues": [
+        {
+          "uuid": "d14bbb0be92d-05915974f48a",
+          "score": 0.0,
+          "metadata": {
+            "capability": "capability_bi_apis",
+            "domain": "professional_basketball",
+            "policy": {
+              "dialogue_aggregate": "mean",
+              "execute_mcp_tools": true
+            }
+          },
+          "details": {
+            "dialogue_score": 0.0,
+            "num_turns": 1,
+            "per_turn": [
+              {
+                "turn_id": 0,
+                "query": "Among the players from the NBL league, how many of them were born in Spencer?",
+                "pred_answer": "Based on the data provided, there are no players from the NBL league born in Spencer.",
+                "score": 0.0,
+                "metadata": {
+                  "gt_steps": 4,
+                  "pred_steps": 4,
+                  "extra_steps": 0,
+                  "exactmatch_score": 0.0,
+                  "answer_score": 0.0,
+                  "groundedness_score": null,
+                  "score_explanation": {
+                    "answer": "Prediction states 0 players, but ground truth is 1.",
+                    "exactmatch": "Missing expected tool_responses.\nMissing: ['1']\n",
+                    "groundedness": null
+                  }
+                }
+              }
+            ],
+            "aggregate": "mean"
+          }
+        },
+        {
+          "uuid": "d14bbb0be92d-105a4916e551",
+          "score": 0.0,
+          "metadata": {
+            "capability": "capability_bi_apis",
+            "domain": "professional_basketball",
+            "policy": {
+              "dialogue_aggregate": "mean",
+              "execute_mcp_tools": true
+            }
+          },
+          "details": {
+            "dialogue_score": 0.0,
+            "num_turns": 1,
+            "per_turn": [
+              {
+                "turn_id": 0,
+                "query": "What is the name of the team with the highest home lost rate?",
+                "pred_answer": "The team with the highest home lost rate is the Buffalo Bisons, with 2 home losses.",
+                "score": 0.0,
+                "metadata": {
+                  "gt_steps": 9,
+                  "pred_steps": 2,
+                  "extra_steps": 0,
+                  "exactmatch_score": 0.0,
+                  "answer_score": 0.0,
+                  "groundedness_score": null,
+                  "score_explanation": {
+                    "answer": "Prediction does not match the ground truth answer.",
+                    "exactmatch": "Missing expected tool_responses.\nMissing: ['Whiting Ciesar All-Americans']\n",
+                    "groundedness": null
+                  }
+                }
+              }
+            ],
+            "aggregate": "mean"
+          }
+        },
+        {
+          "uuid": "d14bbb0be92d-5cf6026b60bb",
+          "score": 0.0,
+          "metadata": {
+            "capability": "capability_bi_apis",
+            "domain": "professional_basketball",
+            "policy": {
+              "dialogue_aggregate": "mean",
+              "execute_mcp_tools": true
+            }
+          },
+          "details": {
+            "dialogue_score": 0.0,
+            "num_turns": 1,
+            "per_turn": [
+              {
+                "turn_id": 0,
+                "query": "Which coach has the most 'won' than 'lost' in year '1988'?",
+                "pred_answer": "The coach with the most 'won' games than 'lost' games in 1988 is 'adelmri01' with a difference of 6 wins more than losses.",
+                "score": 0.0,
+                "metadata": {
+                  "gt_steps": 8,
+                  "pred_steps": 4,
+                  "extra_steps": 0,
+                  "exactmatch_score": 0.0,
+                  "answer_score": 0.0,
+                  "groundedness_score": null,
+                  "score_explanation": {
+                    "answer": "The prediction names a different coach (adelmri01) than the ground truth (dalych01).",
+                    "exactmatch": "Missing expected tool_responses.\nMissing: ['dalych01']\n",
+                    "groundedness": null
+                  }
+                }
+              }
+            ],
+            "aggregate": "mean"
+          }
+        }
+      ],
+      "summary": {
+        "num_samples": 3,
+        "num_correct": 0.0,
+        "mean_dialogue_score": 0.0,
+        "min_dialogue_score": 0.0,
+        "max_dialogue_score": 0.0
+      }
+    },
+    "restaurant": {
+      "domain": "restaurant",
+      "n_groundtruth": 3,
+      "n_prediction": 3,
+      "n_paired": 3,
+      "missing_prediction_uuids": [],
+      "extra_prediction_uuids": [],
+      "dialogues": [
+        {
+          "uuid": "ee275d64dafc-2507f0fbbcca",
+          "score": 0.0,
+          "metadata": {
+            "capability": "capability_bi_apis",
+            "domain": "restaurant",
+            "policy": {
+              "dialogue_aggregate": "mean",
+              "execute_mcp_tools": true
+            }
+          },
+          "details": {
+            "dialogue_score": 0.0,
+            "num_turns": 1,
+            "per_turn": [
+              {
+                "turn_id": 0,
+                "query": "Calculate the average rating of reviews for restaurants in Santa Cruz County.",
+                "pred_answer": "The average rating of reviews for restaurants in Santa Cruz County is not available in the provided data, as the filtered data only contains information for San Francisco County.",
+                "score": 0.0,
+                "metadata": {
+                  "gt_steps": 3,
+                  "pred_steps": 3,
+                  "extra_steps": 0,
+                  "exactmatch_score": 0.0,
+                  "answer_score": 0.0,
+                  "groundedness_score": null,
+                  "score_explanation": {
+                    "answer": "Prediction does not match the numeric ground truth and incorrectly states data is unavailable.",
+                    "exactmatch": "Missing expected tool_responses.\nMissing: ['2.2960869565217394']\n",
+                    "groundedness": null
+                  }
+                }
+              }
+            ],
+            "aggregate": "mean"
+          }
+        },
+        {
+          "uuid": "ee275d64dafc-0f68ec3502ee",
+          "score": 1.0,
+          "metadata": {
+            "capability": "capability_bi_apis",
+            "domain": "restaurant",
+            "policy": {
+              "dialogue_aggregate": "mean",
+              "execute_mcp_tools": true
+            }
+          },
+          "details": {
+            "dialogue_score": 1.0,
+            "num_turns": 1,
+            "per_turn": [
+              {
+                "turn_id": 0,
+                "query": "What is the review of the restaurant at 8440 Murray Ave?",
+                "pred_answer": "The review of the restaurant at 8440 Murray Ave is 2.8.",
+                "score": 1.0,
+                "metadata": {
+                  "gt_steps": 4,
+                  "pred_steps": 4,
+                  "extra_steps": 0,
+                  "exactmatch_score": 0.0,
+                  "answer_score": 1.0,
+                  "groundedness_score": 1.0,
+                  "score_explanation": {
+                    "answer": "The prediction includes the exact number 2.8, matching the numeric ground truth.",
+                    "exactmatch": "Missing expected tool_responses.\nMissing: ['2.8']\n",
+                    "groundedness": "The response states the review is 2.8, which matches the document’s generalinfo_review value for the restaurant at 8440 Murray Ave."
+                  }
+                }
+              }
+            ],
+            "aggregate": "mean"
+          }
+        },
+        {
+          "uuid": "ee275d64dafc-9b6504c7b6cc",
+          "score": 0.0,
+          "metadata": {
+            "capability": "capability_bi_apis",
+            "domain": "restaurant",
+            "policy": {
+              "dialogue_aggregate": "mean",
+              "execute_mcp_tools": true
+            }
+          },
+          "details": {
+            "dialogue_score": 0.0,
+            "num_turns": 1,
+            "per_turn": [
+              {
+                "turn_id": 0,
+                "query": "Indicate the address of the restaurant with the most popular reviews.",
+                "pred_answer": "The restaurant with the most popular reviews is \"the dining room at the ritz carlton\" located at 600 california, san francisco.",
+                "score": 0.0,
+                "metadata": {
+                  "gt_steps": 4,
+                  "pred_steps": 5,
+                  "extra_steps": 1,
+                  "exactmatch_score": 0.0,
+                  "answer_score": 0.0,
+                  "groundedness_score": null,
+                  "score_explanation": {
+                    "answer": "The prediction does not exactly match the ground‑truth address – it omits the decimal point (600 vs 600.0) and adds extra details. According to the rules, this is not a correct match.",
+                    "exactmatch": "Missing expected tool_responses.\nMissing: [\"[600.0, 'california']\"]\n",
+                    "groundedness": null
+                  }
+                }
+              }
+            ],
+            "aggregate": "mean"
+          }
+        }
+      ],
+      "summary": {
+        "num_samples": 3,
+        "num_correct": 1.0,
+        "mean_dialogue_score": 0.3333333333333333,
+        "min_dialogue_score": 0.0,
+        "max_dialogue_score": 1.0
+      }
+    },
+    "shakespeare": {
+      "domain": "shakespeare",
+      "n_groundtruth": 3,
+      "n_prediction": 3,
+      "n_paired": 3,
+      "missing_prediction_uuids": [],
+      "extra_prediction_uuids": [],
+      "dialogues": [
+        {
+          "uuid": "ac8f8d8803cd-0ac438aab4d7",
+          "score": 0.0,
+          "metadata": {
+            "capability": "capability_bi_apis",
+            "domain": "shakespeare",
+            "policy": {
+              "dialogue_aggregate": "mean",
+              "execute_mcp_tools": true
+            }
+          },
+          "details": {
+            "dialogue_score": 0.0,
+            "num_turns": 1,
+            "per_turn": [
+              {
+                "turn_id": 0,
+                "query": "When did Shakespeare create his work that has 154 scenes?",
+                "pred_answer": "Shakespeare created his work \"Sonnets\" that has 154 scenes in 1609.",
+                "score": 0.0,
+                "metadata": {
+                  "gt_steps": 4,
+                  "pred_steps": 2,
+                  "extra_steps": 0,
+                  "exactmatch_score": 0.0,
+                  "answer_score": 0.0,
+                  "groundedness_score": null,
+                  "score_explanation": {
+                    "answer": "The prediction only matches one of the two numbers in the ground truth (1609) and adds extra information (sonnets, 154 scenes) that is not in the ground truth. Therefore it does not exactly match the ground truth answer.",
+                    "exactmatch": "Missing expected tool_responses.\nMissing: ['[1609, 35]']\n",
+                    "groundedness": null
+                  }
+                }
+              }
+            ],
+            "aggregate": "mean"
+          }
+        },
+        {
+          "uuid": "ac8f8d8803cd-8203c211a7f6",
+          "score": 0.0,
+          "metadata": {
+            "capability": "capability_bi_apis",
+            "domain": "shakespeare",
+            "policy": {
+              "dialogue_aggregate": "mean",
+              "execute_mcp_tools": true
+            }
+          },
+          "details": {
+            "dialogue_score": 0.0,
+            "num_turns": 1,
+            "per_turn": [
+              {
+                "turn_id": 0,
+                "query": "What are the character names in paragraph 3?",
+                "pred_answer": "The character names in paragraph 3 are \"(stage directions)\", \"DUKE ORSINO\", and \"CURIO\".",
+                "score": 0.0,
+                "metadata": {
+                  "gt_steps": 4,
+                  "pred_steps": 2,
+                  "extra_steps": 0,
+                  "exactmatch_score": 0.0,
+                  "answer_score": 0.0,
+                  "groundedness_score": null,
+                  "score_explanation": {
+                    "answer": "The prediction lists characters not in the ground truth and omits two correct ones, so it does not match.",
+                    "exactmatch": "Missing expected tool_responses.\nMissing: [\"['Chorus', 'Poet', '(stage directions)']\"]\n",
+                    "groundedness": null
+                  }
+                }
+              }
+            ],
+            "aggregate": "mean"
+          }
+        },
+        {
+          "uuid": "ac8f8d8803cd-ff24d176e3af",
+          "score": 0.0,
+          "metadata": {
+            "capability": "capability_bi_apis",
+            "domain": "shakespeare",
+            "policy": {
+              "dialogue_aggregate": "mean",
+              "execute_mcp_tools": true
+            }
+          },
+          "details": {
+            "dialogue_score": 0.0,
+            "num_turns": 1,
+            "per_turn": [
+              {
+                "turn_id": 0,
+                "query": "List the scene numbers involving the character named Sir Toby Belch in the Twelfth Night.",
+                "pred_answer": "The character Sir Toby Belch appears in scenes 3 in Act 1 of the play \"Twelfth Night,\" with the scenes numbered from 3 to 3 in the provided data.",
+                "score": 0.0,
+                "metadata": {
+                  "gt_steps": 5,
+                  "pred_steps": 4,
+                  "extra_steps": 0,
+                  "exactmatch_score": 0.0,
+                  "answer_score": 0.0,
+                  "groundedness_score": null,
+                  "score_explanation": {
+                    "answer": "The prediction only lists scene 3, while the ground truth lists scenes 3, 5, 1, 2, and 4. It does not match the required set of scenes.",
+                    "exactmatch": "Missing expected tool_responses.\nMissing: ['3', '5', '1', '2', '4']\n",
+                    "groundedness": null
+                  }
+                }
+              }
+            ],
+            "aggregate": "mean"
+          }
+        }
+      ],
+      "summary": {
+        "num_samples": 3,
+        "num_correct": 0.0,
+        "mean_dialogue_score": 0.0,
+        "min_dialogue_score": 0.0,
+        "max_dialogue_score": 0.0
+      }
+    },
+    "soccer_2016": {
+      "domain": "soccer_2016",
+      "n_groundtruth": 3,
+      "n_prediction": 3,
+      "n_paired": 3,
+      "missing_prediction_uuids": [],
+      "extra_prediction_uuids": [],
+      "dialogues": [
+        {
+          "uuid": "fe971e7f850a-f1a6df2c4bb0",
+          "score": 1.0,
+          "metadata": {
+            "capability": "capability_bi_apis",
+            "domain": "soccer_2016",
+            "policy": {
+              "dialogue_aggregate": "mean",
+              "execute_mcp_tools": true
+            }
+          },
+          "details": {
+            "dialogue_score": 1.0,
+            "num_turns": 1,
+            "per_turn": [
+              {
+                "turn_id": 0,
+                "query": "Give the name of the striker in the match no. 419169, over no.3, ball no.2, inning no.2.",
+                "pred_answer": "The striker in the match no. 419169, over no. 3, ball no. 2, inning no. 2 is JH Kallis.",
+                "score": 1.0,
+                "metadata": {
+                  "gt_steps": 6,
+                  "pred_steps": 6,
+                  "extra_steps": 0,
+                  "exactmatch_score": 0.0,
+                  "answer_score": 1.0,
+                  "groundedness_score": 1.0,
+                  "score_explanation": {
+                    "answer": "Matches the ground truth name exactly.",
+                    "exactmatch": "Missing expected tool_responses.\nMissing: ['JH Kallis']\n",
+                    "groundedness": "The response directly states that the striker is “jh kallis,” which matches the striker name listed in the document for match 419169, over 3, ball 2, inning 2."
+                  }
+                }
+              }
+            ],
+            "aggregate": "mean"
+          }
+        },
+        {
+          "uuid": "fe971e7f850a-1f165769876d",
+          "score": 1.0,
+          "metadata": {
+            "capability": "capability_bi_apis",
+            "domain": "soccer_2016",
+            "policy": {
+              "dialogue_aggregate": "mean",
+              "execute_mcp_tools": true
+            }
+          },
+          "details": {
+            "dialogue_score": 1.0,
+            "num_turns": 1,
+            "per_turn": [
+              {
+                "turn_id": 0,
+                "query": "What is the nationality of the 7th season Purple Cap winner?",
+                "pred_answer": "The nationality of the 7th season Purple Cap winner is Australia.",
+                "score": 1.0,
+                "metadata": {
+                  "gt_steps": 4,
+                  "pred_steps": 7,
+                  "extra_steps": 3,
+                  "exactmatch_score": 0.0,
+                  "answer_score": 1.0,
+                  "groundedness_score": 1.0,
+                  "score_explanation": {
+                    "answer": "Matches the ground truth exactly.",
+                    "exactmatch": "Missing expected tool_responses.\nMissing: ['Australia']\n",
+                    "groundedness": "The response directly states that the 7th season Purple Cap winner’s nationality is Australia, which matches the information in the document (filtered_season_1 shows player_country_name “australia” for season 7)."
+                  }
+                }
+              }
+            ],
+            "aggregate": "mean"
+          }
+        },
+        {
+          "uuid": "fe971e7f850a-d17ca3fab3b6",
+          "score": 0.0,
+          "metadata": {
+            "capability": "capability_bi_apis",
+            "domain": "soccer_2016",
+            "policy": {
+              "dialogue_aggregate": "mean",
+              "execute_mcp_tools": true
+            }
+          },
+          "details": {
+            "dialogue_score": 0.0,
+            "num_turns": 1,
+            "per_turn": [
+              {
+                "turn_id": 0,
+                "query": "Give the country where St. George's Park is located.",
+                "pred_answer": "The information about St. George's Park could not be found in the provided dataset.",
+                "score": 0.0,
+                "metadata": {
+                  "gt_steps": 3,
+                  "pred_steps": 6,
+                  "extra_steps": 3,
+                  "exactmatch_score": 0.0,
+                  "answer_score": 0.0,
+                  "groundedness_score": null,
+                  "score_explanation": {
+                    "answer": "Prediction does not provide the required answer.",
+                    "exactmatch": "Missing expected tool_responses.\nMissing: ['South Africa']\n",
+                    "groundedness": null
+                  }
+                }
+              }
+            ],
+            "aggregate": "mean"
+          }
+        }
+      ],
+      "summary": {
+        "num_samples": 3,
+        "num_correct": 2.0,
+        "mean_dialogue_score": 0.6666666666666666,
+        "min_dialogue_score": 0.0,
+        "max_dialogue_score": 1.0
+      }
+    },
+    "trains": {
+      "domain": "trains",
+      "n_groundtruth": 3,
+      "n_prediction": 3,
+      "n_paired": 3,
+      "missing_prediction_uuids": [],
+      "extra_prediction_uuids": [],
+      "dialogues": [
+        {
+          "uuid": "3e2b8f7655a2-2a2dbf31ec8b",
+          "score": 1.0,
+          "metadata": {
+            "capability": "capability_bi_apis",
+            "domain": "trains",
+            "policy": {
+              "dialogue_aggregate": "mean",
+              "execute_mcp_tools": true
+            }
+          },
+          "details": {
+            "dialogue_score": 1.0,
+            "num_turns": 1,
+            "per_turn": [
+              {
+                "turn_id": 0,
+                "query": "How many trains are there that run in the east direction?",
+                "pred_answer": "There are 10 trains that run in the east direction.",
+                "score": 1.0,
+                "metadata": {
+                  "gt_steps": 3,
+                  "pred_steps": 2,
+                  "extra_steps": 0,
+                  "exactmatch_score": 0.0,
+                  "answer_score": 1.0,
+                  "groundedness_score": 1.0,
+                  "score_explanation": {
+                    "answer": "Matches the numeric answer 10.",
+                    "exactmatch": "Missing expected tool_responses.\nMissing: ['10']\n",
+                    "groundedness": "The response directly states the number of east‑direction trains as 10, which matches the num_records value in the filtered_data_1 JSON from the document."
+                  }
+                }
+              }
+            ],
+            "aggregate": "mean"
+          }
+        },
+        {
+          "uuid": "3e2b8f7655a2-4c991a959c9a",
+          "score": 0.0,
+          "metadata": {
+            "capability": "capability_bi_apis",
+            "domain": "trains",
+            "policy": {
+              "dialogue_aggregate": "mean",
+              "execute_mcp_tools": true
+            }
+          },
+          "details": {
+            "dialogue_score": 0.0,
+            "num_turns": 1,
+            "per_turn": [
+              {
+                "turn_id": 0,
+                "query": "Please list the IDs of all the cars on train no.1 that have 2 wheels.",
+                "pred_answer": "The IDs of all the cars on train no.1 that have 2 wheels are 1, 3.",
+                "score": 0.0,
+                "metadata": {
+                  "gt_steps": 4,
+                  "pred_steps": 3,
+                  "extra_steps": 0,
+                  "exactmatch_score": 0.0,
+                  "answer_score": 0.0,
+                  "groundedness_score": null,
+                  "score_explanation": {
+                    "answer": "The prediction omits id 4, so it does not match the ground truth.",
+                    "exactmatch": "Missing expected tool_responses.\nMissing: ['[1, 3, 4]']\n",
+                    "groundedness": null
+                  }
+                }
+              }
+            ],
+            "aggregate": "mean"
+          }
+        },
+        {
+          "uuid": "3e2b8f7655a2-3d86d3cbf67f",
+          "score": 0.0,
+          "metadata": {
+            "capability": "capability_bi_apis",
+            "domain": "trains",
+            "policy": {
+              "dialogue_aggregate": "mean",
+              "execute_mcp_tools": true
+            }
+          },
+          "details": {
+            "dialogue_score": 0.0,
+            "num_turns": 1,
+            "per_turn": [
+              {
+                "turn_id": 0,
+                "query": "Please list the IDs of all the cars with double sides on trains that run in the west direction.",
+                "pred_answer": "The IDs of all the cars with double sides on trains that run in the west direction are 41 and 54.",
+                "score": 0.0,
+                "metadata": {
+                  "gt_steps": 4,
+                  "pred_steps": 3,
+                  "extra_steps": 0,
+                  "exactmatch_score": 0.0,
+                  "answer_score": 0.0,
+                  "groundedness_score": null,
+                  "score_explanation": {
+                    "answer": "The prediction lists IDs 41 and 54, which do not match the ground truth IDs 13 and 17.",
+                    "exactmatch": "Missing expected tool_responses.\nMissing: ['[13, 17]']\n",
+                    "groundedness": null
+                  }
+                }
+              }
+            ],
+            "aggregate": "mean"
+          }
+        }
+      ],
+      "summary": {
+        "num_samples": 3,
+        "num_correct": 1.0,
+        "mean_dialogue_score": 0.3333333333333333,
+        "min_dialogue_score": 0.0,
+        "max_dialogue_score": 1.0
+      }
+    },
+    "university": {
+      "domain": "university",
+      "n_groundtruth": 3,
+      "n_prediction": 3,
+      "n_paired": 3,
+      "missing_prediction_uuids": [],
+      "extra_prediction_uuids": [],
+      "dialogues": [
+        {
+          "uuid": "adba6c0ec8a8-ffa0a3c03830",
+          "score": 0.0,
+          "metadata": {
+            "capability": "capability_bi_apis",
+            "domain": "university",
+            "policy": {
+              "dialogue_aggregate": "mean",
+              "execute_mcp_tools": true
+            }
+          },
+          "details": {
+            "dialogue_score": 0.0,
+            "num_turns": 1,
+            "per_turn": [
+              {
+                "turn_id": 0,
+                "query": "What is the student population of the university that scored 98 in 2013?",
+                "pred_answer": "The student population of the university that scored 98 in 2013 is 19919, 18334, and 21908.",
+                "score": 0.0,
+                "metadata": {
+                  "gt_steps": 4,
+                  "pred_steps": 7,
+                  "extra_steps": 3,
+                  "exactmatch_score": 0.0,
+                  "answer_score": 0.0,
+                  "groundedness_score": null,
+                  "score_explanation": {
+                    "answer": "The prediction lists three numbers instead of the single ground‑truth value 1180345.0, so it does not match.",
+                    "exactmatch": "Missing expected tool_responses.\nMissing: ['1180345.0']\n",
+                    "groundedness": null
+                  }
+                }
+              }
+            ],
+            "aggregate": "mean"
+          }
+        },
+        {
+          "uuid": "adba6c0ec8a8-29eaf602bbeb",
+          "score": 1.0,
+          "metadata": {
+            "capability": "capability_bi_apis",
+            "domain": "university",
+            "policy": {
+              "dialogue_aggregate": "mean",
+              "execute_mcp_tools": true
+            }
+          },
+          "details": {
+            "dialogue_score": 1.0,
+            "num_turns": 1,
+            "per_turn": [
+              {
+                "turn_id": 0,
+                "query": "How many universities had above 30% of international students in 2013?",
+                "pred_answer": "31 universities had above 30% of international students in 2013.",
+                "score": 1.0,
+                "metadata": {
+                  "gt_steps": 4,
+                  "pred_steps": 4,
+                  "extra_steps": 0,
+                  "exactmatch_score": 1.0,
+                  "answer_score": null,
+                  "groundedness_score": 1.0,
+                  "score_explanation": {
+                    "answer": null,
+                    "exactmatch": "All expected tool_responses are present in actual.",
+                    "groundedness": "The response directly repeats the number “31” that appears in the document, which is the answer to the query."
+                  }
+                }
+              }
+            ],
+            "aggregate": "mean"
+          }
+        },
+        {
+          "uuid": "adba6c0ec8a8-41cf82e9a021",
+          "score": 0.0,
+          "metadata": {
+            "capability": "capability_bi_apis",
+            "domain": "university",
+            "policy": {
+              "dialogue_aggregate": "mean",
+              "execute_mcp_tools": true
+            }
+          },
+          "details": {
+            "dialogue_score": 0.0,
+            "num_turns": 1,
+            "per_turn": [
+              {
+                "turn_id": 0,
+                "query": "List the countries of universities that scored 70 and below in 2016.",
+                "pred_answer": "The countries of universities that scored 70 and below in 2016 are the United States of America and the United Kingdom.",
+                "score": 0.0,
+                "metadata": {
+                  "gt_steps": 4,
+                  "pred_steps": 4,
+                  "extra_steps": 0,
+                  "exactmatch_score": 0.0,
+                  "answer_score": 0.0,
+                  "groundedness_score": null,
+                  "score_explanation": {
+                    "answer": "Prediction lists only two countries, while the ground truth lists 21. The prediction is incomplete and does not match the full set.",
+                    "exactmatch": "Missing expected tool_responses.\nMissing: [\"['United States of America', 'United Kingdom', 'Japan', 'Israel', 'Canada', 'Sweden', 'South Korea', 'Netherlands', 'Germany', 'Norway', 'Singapore', 'Australia', 'China', 'Spain', 'Belgium', 'Austria', 'Hong Kong', 'Italy', 'France', 'Switzerland', 'Ireland']\"]\n",
+                    "groundedness": null
+                  }
+                }
+              }
+            ],
+            "aggregate": "mean"
+          }
+        }
+      ],
+      "summary": {
+        "num_samples": 3,
+        "num_correct": 1.0,
+        "mean_dialogue_score": 0.3333333333333333,
+        "min_dialogue_score": 0.0,
+        "max_dialogue_score": 1.0
+      }
+    },
+    "world": {
+      "domain": "world",
+      "n_groundtruth": 3,
+      "n_prediction": 3,
+      "n_paired": 3,
+      "missing_prediction_uuids": [],
+      "extra_prediction_uuids": [],
+      "dialogues": [
+        {
+          "uuid": "486ea46224d1-4b9e89b76c74",
+          "score": 0.0,
+          "metadata": {
+            "capability": "capability_bi_apis",
+            "domain": "world",
+            "policy": {
+              "dialogue_aggregate": "mean",
+              "execute_mcp_tools": true
+            }
+          },
+          "details": {
+            "dialogue_score": 0.0,
+            "num_turns": 1,
+            "per_turn": [
+              {
+                "turn_id": 0,
+                "query": "What is the language of the smallest population country?",
+                "pred_answer": "The language of the smallest population country, Aruba, is Dutch.",
+                "score": 0.0,
+                "metadata": {
+                  "gt_steps": 4,
+                  "pred_steps": 6,
+                  "extra_steps": 2,
+                  "exactmatch_score": 0.0,
+                  "answer_score": 0.0,
+                  "groundedness_score": null,
+                  "score_explanation": {
+                    "answer": "Prediction does not match the ground truth answer.",
+                    "exactmatch": "Missing expected tool_responses.\nMissing: ['English']\n",
+                    "groundedness": null
+                  }
+                }
+              }
+            ],
+            "aggregate": "mean"
+          }
+        },
+        {
+          "uuid": "486ea46224d1-b74e099538db",
+          "score": 1.0,
+          "metadata": {
+            "capability": "capability_bi_apis",
+            "domain": "world",
+            "policy": {
+              "dialogue_aggregate": "mean",
+              "execute_mcp_tools": true
+            }
+          },
+          "details": {
+            "dialogue_score": 1.0,
+            "num_turns": 1,
+            "per_turn": [
+              {
+                "turn_id": 0,
+                "query": "What is the district of Zaanstad?",
+                "pred_answer": "The district of Zaanstad is Noord-Holland.",
+                "score": 1.0,
+                "metadata": {
+                  "gt_steps": 3,
+                  "pred_steps": 2,
+                  "extra_steps": 0,
+                  "exactmatch_score": 0.0,
+                  "answer_score": 1.0,
+                  "groundedness_score": 1.0,
+                  "score_explanation": {
+                    "answer": "Matches the ground truth exactly.",
+                    "exactmatch": "Missing expected tool_responses.\nMissing: ['Noord-Holland']\n",
+                    "groundedness": "The response directly restates the district value (\"noord-holland\") from the filtered data record for Zaanstad in the document."
+                  }
+                }
+              }
+            ],
+            "aggregate": "mean"
+          }
+        },
+        {
+          "uuid": "486ea46224d1-f123ade22cad",
+          "score": 1.0,
+          "metadata": {
+            "capability": "capability_bi_apis",
+            "domain": "world",
+            "policy": {
+              "dialogue_aggregate": "mean",
+              "execute_mcp_tools": true
+            }
+          },
+          "details": {
+            "dialogue_score": 1.0,
+            "num_turns": 1,
+            "per_turn": [
+              {
+                "turn_id": 0,
+                "query": "What is the average surface area of all countries?",
+                "pred_answer": "The average surface area of all countries in the dataset is 623,248.15 square kilometers.",
+                "score": 1.0,
+                "metadata": {
+                  "gt_steps": 2,
+                  "pred_steps": 2,
+                  "extra_steps": 0,
+                  "exactmatch_score": 1.0,
+                  "answer_score": null,
+                  "groundedness_score": 1.0,
+                  "score_explanation": {
+                    "answer": null,
+                    "exactmatch": "All expected tool_responses are present in actual.",
+                    "groundedness": "The response restates the average surface area value (623,248.15) that is explicitly provided in the document, so it is fully grounded."
+                  }
+                }
+              }
+            ],
+            "aggregate": "mean"
+          }
+        }
+      ],
+      "summary": {
+        "num_samples": 3,
+        "num_correct": 2.0,
+        "mean_dialogue_score": 0.6666666666666666,
+        "min_dialogue_score": 0.0,
+        "max_dialogue_score": 1.0
+      }
+    },
+    "world_development_indicators": {
+      "domain": "world_development_indicators",
+      "n_groundtruth": 3,
+      "n_prediction": 3,
+      "n_paired": 3,
+      "missing_prediction_uuids": [],
+      "extra_prediction_uuids": [],
+      "dialogues": [
+        {
+          "uuid": "2ffd766bcf59-2500f8712c61",
+          "score": 0.0,
+          "metadata": {
+            "capability": "capability_bi_apis",
+            "domain": "world_development_indicators",
+            "policy": {
+              "dialogue_aggregate": "mean",
+              "execute_mcp_tools": true
+            }
+          },
+          "details": {
+            "dialogue_score": 0.0,
+            "num_turns": 1,
+            "per_turn": [
+              {
+                "turn_id": 0,
+                "query": "What are the Indicator names and aggregation methods when the topic is Economic Policy & Debt: Balance of payments: Capital & financial account?",
+                "pred_answer": "The Indicator names and aggregation methods when the topic is Economic Policy & Debt: Balance of payments: Capital & financial account are as follows:\n\nIndicator names: \n1. Foreign direct investment, net (BoP, current US$)\n2. Foreign direct investment, net inflows (% of GDP)\n3. Foreign direct investment, net inflows (BoP, current US$)\n\nAggregation methods:\n1. Weighted average\n2. Sum",
+                "score": 0.0,
+                "metadata": {
+                  "gt_steps": 4,
+                  "pred_steps": 4,
+                  "extra_steps": 0,
+                  "exactmatch_score": 0.0,
+                  "answer_score": 0.0,
+                  "groundedness_score": null,
+                  "score_explanation": {
+                    "answer": "The prediction lists additional indicators and aggregation methods not present in the ground truth, so it does not match exactly.",
+                    "exactmatch": "Missing expected tool_responses.\nMissing: [\"[['Foreign direct investment, net (BoP, current US$)', 'Foreign direct investment, net inflows (% of GDP)', 'Foreign direct investment, net inflows (BoP, current US$)', 'Foreign direct investment, net outflows (% of GDP)', 'Net capital account (BoP, current US$)', 'Net errors and omissions (BoP, current US$)', 'Net financial account (BoP, current US$)', 'Portfolio equity, net inflows (BoP, current US$)', 'Portfolio Investment, net (BoP, current US$)', 'Primary income on FDI, payments (current US$)', 'Reserves and related items (BoP, current US$)'], ['', 'Weighted average', 'Sum', 'Weighted average', '', '', '', 'Sum', '', 'Sum', '']]\"]\n",
+                    "groundedness": null
+                  }
+                }
+              }
+            ],
+            "aggregate": "mean"
+          }
+        },
+        {
+          "uuid": "2ffd766bcf59-77bc766183f5",
+          "score": 0.0,
+          "metadata": {
+            "capability": "capability_bi_apis",
+            "domain": "world_development_indicators",
+            "policy": {
+              "dialogue_aggregate": "mean",
+              "execute_mcp_tools": true
+            }
+          },
+          "details": {
+            "dialogue_score": 0.0,
+            "num_turns": 1,
+            "per_turn": [
+              {
+                "turn_id": 0,
+                "query": "List out the table name of countries using series code as SP.DYN.TO65.MA.ZS",
+                "pred_answer": "The table names for countries using the series code SP.DYN.TO65.MA.ZS are Australia, Azerbaijan, and Channel Islands.",
+                "score": 0.0,
+                "metadata": {
+                  "gt_steps": 3,
+                  "pred_steps": 2,
+                  "extra_steps": 0,
+                  "exactmatch_score": 0.0,
+                  "answer_score": 0.0,
+                  "groundedness_score": null,
+                  "score_explanation": {
+                    "answer": "The prediction lists only three countries, whereas the ground truth lists many more. It does not match the required set.",
+                    "exactmatch": "Missing expected tool_responses.\nMissing: [\"['Australia', 'Azerbaijan', 'Channel Islands', 'China', 'Cyprus', 'Finland', 'Georgia', 'Hong Kong SAR, China', 'Macao SAR, China', 'Macedonia, FYR', 'Malaysia', 'Mauritius', 'Moldova', 'Norway', 'Serbia', 'Spain', 'Tanzania', 'West Bank and Gaza']\"]\n",
+                    "groundedness": null
+                  }
+                }
+              }
+            ],
+            "aggregate": "mean"
+          }
+        },
+        {
+          "uuid": "2ffd766bcf59-ce2f48f5d783",
+          "score": 0.0,
+          "metadata": {
+            "capability": "capability_bi_apis",
+            "domain": "world_development_indicators",
+            "policy": {
+              "dialogue_aggregate": "mean",
+              "execute_mcp_tools": true
+            }
+          },
+          "details": {
+            "dialogue_score": 0.0,
+            "num_turns": 1,
+            "per_turn": [
+              {
+                "turn_id": 0,
+                "query": "How many countries have notes on the indicator Stocks traded, turnover ratio of domestic shares?",
+                "pred_answer": "The indicator \"Stocks traded, turnover ratio of domestic shares\" does not appear in the provided data table.",
+                "score": 0.0,
+                "metadata": {
+                  "gt_steps": 3,
+                  "pred_steps": 2,
+                  "extra_steps": 0,
+                  "exactmatch_score": 0.0,
+                  "answer_score": 0.0,
+                  "groundedness_score": null,
+                  "score_explanation": {
+                    "answer": "Prediction does not match the ground truth answer of 8.",
+                    "exactmatch": "Missing expected tool_responses.\nMissing: ['8']\n",
+                    "groundedness": null
+                  }
+                }
+              }
+            ],
+            "aggregate": "mean"
+          }
+        }
+      ],
+      "summary": {
+        "num_samples": 3,
+        "num_correct": 0.0,
+        "mean_dialogue_score": 0.0,
+        "min_dialogue_score": 0.0,
+        "max_dialogue_score": 0.0
+      }
+    }
+  },
+  "summary": {
+    "n_domains": 31,
+    "n_paired_dialogues": 91,
+    "n_missing_predictions": 0,
+    "n_extra_predictions": 0,
+    "n_samples": 91,
+    "n_correct": 36.0,
+    "mean_dialogue_score": 0.3956043956043956,
+    "min_dialogue_score": 0.0,
+    "max_dialogue_score": 1.0
+  }
+}

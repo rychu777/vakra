@@ -1,0 +1,146 @@
+[
+  {
+    "uuid": "10050cfaf017-7af5b9000fc6",
+    "domain": "bike_share_1",
+    "status": "success",
+    "error": "",
+    "duration_s": 23.12785458399958,
+    "llm_calls": 4,
+    "input_tokens": 7448,
+    "output_tokens": 207,
+    "executed_tool_calls": 2,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "What is the average duration of bike trips in the city of Palo Alto?",
+        "answer": "The average duration of bike trips in the city of Palo Alto is approximately 3964 seconds.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "select_data_equal_to",
+              "arguments": {
+                "data_label": "retrieved_trip_1",
+                "key_name": "station_city",
+                "value": "Palo Alto"
+              }
+            },
+            {
+              "name": "compute_data_mean",
+              "arguments": {
+                "data_label": "filtered_trip_1",
+                "key_name": "trip_duration",
+                "distinct": false
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "10050cfaf017-6817ccfcb24d",
+    "domain": "bike_share_1",
+    "status": "success",
+    "error": "",
+    "duration_s": 32.53258637500039,
+    "llm_calls": 6,
+    "input_tokens": 13285,
+    "output_tokens": 399,
+    "executed_tool_calls": 3,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "How many trips which subscription types were Subscriber and ended in San Jose city?",
+        "answer": "There are 0 trips with subscription type Subscriber that ended in San Jose city.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "select_data_equal_to",
+              "arguments": {
+                "data_label": "retrieved_trip_1",
+                "key_name": "trip_subscription_type",
+                "value": "Subscriber"
+              }
+            },
+            {
+              "name": "select_data_equal_to",
+              "arguments": {
+                "data_label": "filtered_trip_1",
+                "key_name": "trip_end_station_name",
+                "value": "San Jose"
+              }
+            },
+            {
+              "name": "compute_data_count",
+              "arguments": {
+                "data_label": "filtered_trip_2",
+                "key_name": "trip_id",
+                "distinct": false
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "10050cfaf017-c1a3b65506af",
+    "domain": "bike_share_1",
+    "status": "success",
+    "error": "",
+    "duration_s": 29.083208957999886,
+    "llm_calls": 6,
+    "input_tokens": 10644,
+    "output_tokens": 447,
+    "executed_tool_calls": 4,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 1,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "Please calculate the average duration of trips started at South Van Ness at Market in 2015.",
+        "answer": "There are no trip records in the dataset for the year 2015 that started at South Van Ness at Market.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "select_data_equal_to",
+              "arguments": {
+                "data_label": "retrieved_data_1",
+                "key_name": "start_station_name",
+                "value": "South Van Ness at Market"
+              }
+            },
+            {
+              "name": "select_data_like",
+              "arguments": {
+                "data_label": "filtered_data_1",
+                "key_name": "start_date",
+                "value": "10/%/2015%"
+              }
+            },
+            {
+              "name": "select_data_like",
+              "arguments": {
+                "data_label": "filtered_data_1",
+                "key_name": "start_date",
+                "value": "10/%/2015%"
+              }
+            },
+            {
+              "name": "compute_data_mean",
+              "arguments": {
+                "distinct": false,
+                "data_label": "filtered_data_3",
+                "key_name": "duration"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+]

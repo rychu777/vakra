@@ -1,0 +1,114 @@
+[
+  {
+    "uuid": "2ffd766bcf59-2500f8712c61",
+    "domain": "world_development_indicators",
+    "status": "success",
+    "error": "",
+    "duration_s": 23.081077417000415,
+    "llm_calls": 5,
+    "input_tokens": 11242,
+    "output_tokens": 384,
+    "executed_tool_calls": 3,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "What are the Indicator names and aggregation methods when the topic is Economic Policy & Debt: Balance of payments: Capital & financial account?",
+        "answer": "The Indicator names and aggregation methods when the topic is Economic Policy & Debt: Balance of payments: Capital & financial account are as follows:\n\nIndicator names: \n1. Foreign direct investment, net (BoP, current US$)\n2. Foreign direct investment, net inflows (% of GDP)\n3. Foreign direct investment, net inflows (BoP, current US$)\n\nAggregation methods:\n1. Weighted average\n2. Sum",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "select_data_equal_to",
+              "arguments": {
+                "data_label": "retrieved_data_1",
+                "key_name": "Topic",
+                "value": "Economic Policy & Debt: Balance of payments: Capital & financial account"
+              }
+            },
+            {
+              "name": "compute_data_count",
+              "arguments": {
+                "key_name": "IndicatorName",
+                "distinct": false,
+                "data_label": "filtered_data_1"
+              }
+            },
+            {
+              "name": "compute_data_count",
+              "arguments": {
+                "key_name": "AggregationMethod",
+                "distinct": false,
+                "data_label": "filtered_data_1"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "2ffd766bcf59-77bc766183f5",
+    "domain": "world_development_indicators",
+    "status": "success",
+    "error": "",
+    "duration_s": 14.765903540999716,
+    "llm_calls": 3,
+    "input_tokens": 6392,
+    "output_tokens": 151,
+    "executed_tool_calls": 1,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "List out the table name of countries using series code as SP.DYN.TO65.MA.ZS",
+        "answer": "The table names for countries using the series code SP.DYN.TO65.MA.ZS are Australia, Azerbaijan, and Channel Islands.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "select_data_equal_to",
+              "arguments": {
+                "data_label": "retrieved_Country_1",
+                "key_name": "CountryNotes_Seriescode",
+                "value": "SP.DYN.TO65.MA.ZS"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "2ffd766bcf59-ce2f48f5d783",
+    "domain": "world_development_indicators",
+    "status": "success",
+    "error": "",
+    "duration_s": 17.917131624999456,
+    "llm_calls": 4,
+    "input_tokens": 7662,
+    "output_tokens": 328,
+    "executed_tool_calls": 1,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "How many countries have notes on the indicator Stocks traded, turnover ratio of domestic shares?",
+        "answer": "The indicator \"Stocks traded, turnover ratio of domestic shares\" does not appear in the provided data table.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "select_data_equal_to",
+              "arguments": {
+                "data_label": "retrieved_CountryNotes_1",
+                "key_name": "Series_IndicatorName",
+                "value": "Stocks traded, turnover ratio of domestic shares"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+]

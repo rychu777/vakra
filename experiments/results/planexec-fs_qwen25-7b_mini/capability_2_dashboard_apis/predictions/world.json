@@ -1,0 +1,113 @@
+[
+  {
+    "uuid": "486ea46224d1-35198be8873d",
+    "domain": "world",
+    "status": "success",
+    "error": "",
+    "duration_s": 26.674319165998895,
+    "llm_calls": 7,
+    "input_tokens": 17473,
+    "output_tokens": 326,
+    "executed_tool_calls": 4,
+    "failed_tool_calls": 3,
+    "repeated_tool_calls": 1,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "Among the countries that officially use the English language, what country has the highest capital?",
+        "answer": "The tool did not return the information about the country with the highest capital among English-speaking countries. The list of countries that officially use English includes Anguilla, American Samoa, Antigua and Barbuda, Australia, Belize, Bermuda, Barbados, Canada, Cocos (Keeling) Islands, and Christmas Island.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_country_with_highest_life_expectancy_official_language",
+              "arguments": {
+                "is_official": "T"
+              }
+            },
+            {
+              "name": "get_country_with_highest_life_expectancy_official_language",
+              "arguments": {
+                "is_official": "T"
+              }
+            },
+            {
+              "name": "get_countries_with_official_language",
+              "arguments": {
+                "language": "English",
+                "is_official": "T"
+              }
+            },
+            {
+              "name": "get_countries_with_official_language",
+              "arguments": {
+                "language": "English",
+                "is_official": "T",
+                "limit": 10
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "486ea46224d1-3b540a136d46",
+    "domain": "world",
+    "status": "success",
+    "error": "",
+    "duration_s": 19.681018291999862,
+    "llm_calls": 3,
+    "input_tokens": 7663,
+    "output_tokens": 92,
+    "executed_tool_calls": 1,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "What is the GNP of the least crowded city in the world?",
+        "answer": "The GNP of the least crowded city in the world, based on the available data, is 0.0.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_gnp_least_populous_city",
+              "arguments": {
+                "limit": 1
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "486ea46224d1-64b231b3c764",
+    "domain": "world",
+    "status": "success",
+    "error": "",
+    "duration_s": 60.77808754099897,
+    "llm_calls": 2,
+    "input_tokens": 30063,
+    "output_tokens": 53,
+    "executed_tool_calls": 1,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "Provide the district of the city with a population of 201843.",
+        "answer": "The district of the city with a population of 201,843 is Noord-Brabant.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_city_district_by_population",
+              "arguments": {
+                "population": 201843
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+]

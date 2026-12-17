@@ -1,0 +1,60 @@
+[
+  {
+    "uuid": "4ee813c5e32d-5aeb4edd7c2e",
+    "domain": "citeseer",
+    "status": "success",
+    "error": "",
+    "duration_s": 5.403430958000172,
+    "llm_calls": 3,
+    "input_tokens": 1913,
+    "output_tokens": 84,
+    "executed_tool_calls": 1,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "What is the most cited word? How many papers was that word cited in?",
+        "answer": "The most cited word is \"word2569\", which was cited in 704 papers.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_most_frequently_cited_word",
+              "arguments": {
+                "limit": 1
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "4ee813c5e32d-c8fb393c5a27",
+    "domain": "citeseer",
+    "status": "success",
+    "error": "",
+    "duration_s": 3.4898168750005425,
+    "llm_calls": 3,
+    "input_tokens": 2182,
+    "output_tokens": 108,
+    "executed_tool_calls": 1,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "Name the paper which is cited most times and the paper which is cited least times? Also, find the number of times each one is cited.",
+        "answer": "The most cited paper is \"brin98anatomy,\" which is cited 99 times. There is no information available for the least cited paper in the provided results.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_most_cited_paper",
+              "arguments": {}
+            }
+          ]
+        }
+      }
+    ]
+  }
+]
