@@ -1,0 +1,94 @@
+[
+  {
+    "uuid": "39a28b2592a2-46ad0216ac7b",
+    "domain": "computer_student",
+    "status": "success",
+    "error": "",
+    "duration_s": 15.996913790999315,
+    "llm_calls": 3,
+    "input_tokens": 5445,
+    "output_tokens": 166,
+    "executed_tool_calls": 1,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "State the courses and level of courses by professors who are faculty employees, specifically those who taught high-level undergraduate courses with an ID of less than 10, and are taught by professor ID 297.",
+        "answer": "The professor with ID 297 taught high-level undergraduate courses (Level_400) with IDs ranging from 0 to 9.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_instructors_by_course_level_and_course_id_range",
+              "arguments": {
+                "min_course_id": 0,
+                "max_course_id": 9,
+                "course_level": "Level_400"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "39a28b2592a2-2856914a8679",
+    "domain": "computer_student",
+    "status": "success",
+    "error": "",
+    "duration_s": 4.538298333998682,
+    "llm_calls": 3,
+    "input_tokens": 5536,
+    "output_tokens": 81,
+    "executed_tool_calls": 1,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 1,
+        "query": "Which professor teaches the highest number of professional or master/graduate courses?",
+        "answer": "Professor with ID 331 teaches the highest number of professional or master/graduate courses.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_professor_with_most_courses",
+              "arguments": {
+                "type": "object"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "39a28b2592a2-841e3d946727",
+    "domain": "computer_student",
+    "status": "success",
+    "error": "",
+    "duration_s": 4.089786959000776,
+    "llm_calls": 3,
+    "input_tokens": 5253,
+    "output_tokens": 108,
+    "executed_tool_calls": 1,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 1,
+        "query": "How many basic and medium undergraduate courses are there?",
+        "answer": "The results do not provide information about basic and medium undergraduate courses. The query only returned the count of courses at the Level_300, which is 8.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_count_courses_by_level",
+              "arguments": {
+                "course_level": "Level_300"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+]

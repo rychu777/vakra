@@ -1,0 +1,146 @@
+[
+  {
+    "uuid": "3683085b75b9-635c16a62292",
+    "domain": "food_inspection",
+    "status": "success",
+    "error": "",
+    "duration_s": 15.529157541999666,
+    "llm_calls": 5,
+    "input_tokens": 5645,
+    "output_tokens": 294,
+    "executed_tool_calls": 3,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "How many restaurants have met all requirements in the inspection?",
+        "answer": "11590 restaurants have met all requirements in the inspection.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "select_data_equal_to",
+              "arguments": {
+                "data_label": "retrieved_business_1",
+                "key_name": "type",
+                "value": "Routine - Unscheduled"
+              }
+            },
+            {
+              "name": "select_data_greater_than_equal_to",
+              "arguments": {
+                "data_label": "filtered_business_1",
+                "key_name": "score",
+                "value": 80
+              }
+            },
+            {
+              "name": "compute_data_count",
+              "arguments": {
+                "distinct": false,
+                "data_label": "filtered_business_2",
+                "key_name": "business_id"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "3683085b75b9-59ba608a23bb",
+    "domain": "food_inspection",
+    "status": "success",
+    "error": "",
+    "duration_s": 27.35205095799938,
+    "llm_calls": 5,
+    "input_tokens": 11443,
+    "output_tokens": 312,
+    "executed_tool_calls": 3,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "How many high risks violations did the Tiramisu Kitchen violate?",
+        "answer": "The Tiramisu Kitchen violated 3 high risk violations.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "select_data_equal_to",
+              "arguments": {
+                "data_label": "retrieved_violations_1",
+                "key_name": "businesses_name",
+                "value": "Tiramisu Kitchen"
+              }
+            },
+            {
+              "name": "select_data_equal_to",
+              "arguments": {
+                "data_label": "filtered_violations_1",
+                "key_name": "violations_risk_category",
+                "value": "High Risk"
+              }
+            },
+            {
+              "name": "compute_data_count",
+              "arguments": {
+                "data_label": "filtered_violations_2",
+                "key_name": "violations_business_id",
+                "distinct": false
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "3683085b75b9-0ace1c33c8e3",
+    "domain": "food_inspection",
+    "status": "success",
+    "error": "",
+    "duration_s": 37.756249500000195,
+    "llm_calls": 5,
+    "input_tokens": 12801,
+    "output_tokens": 346,
+    "executed_tool_calls": 3,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "Among the establishments with a postal code of 94102, how many establishments have a score of 90 or more in 2015?",
+        "answer": "There are 2799 establishments with a postal code of 94102 that have a score of 90 or more in 2015.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "select_data_equal_to",
+              "arguments": {
+                "key_name": "businesses_postal_code",
+                "value": "94102",
+                "data_label": "retrieved_violations_1"
+              }
+            },
+            {
+              "name": "select_data_greater_than_equal_to",
+              "arguments": {
+                "data_label": "filtered_violations_1",
+                "key_name": "inspections_score",
+                "value": 90
+              }
+            },
+            {
+              "name": "compute_data_count",
+              "arguments": {
+                "data_label": "filtered_violations_2",
+                "key_name": "inspections_business_id",
+                "distinct": false
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+]

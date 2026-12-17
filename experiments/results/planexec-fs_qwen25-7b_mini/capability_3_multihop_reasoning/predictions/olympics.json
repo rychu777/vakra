@@ -1,0 +1,132 @@
+[
+  {
+    "uuid": "5caddc4c49de-414d88fd4fc1",
+    "domain": "olympics",
+    "status": "success",
+    "error": "",
+    "duration_s": 22.366927125000075,
+    "llm_calls": 4,
+    "input_tokens": 8119,
+    "output_tokens": 162,
+    "executed_tool_calls": 2,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "How many times has the city that hosted the most games held the Olympic games?",
+        "answer": "The city that hosted the most games, London, has held the Olympic Games 3 times.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_city_with_most_games",
+              "arguments": {}
+            },
+            {
+              "name": "get_count_games_by_city_and_year_range",
+              "arguments": {
+                "city_name": "London",
+                "start_year": 1908,
+                "end_year": 2012
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "5caddc4c49de-6059a828400d",
+    "domain": "olympics",
+    "status": "success",
+    "error": "",
+    "duration_s": 9.429352958999516,
+    "llm_calls": 6,
+    "input_tokens": 9490,
+    "output_tokens": 280,
+    "executed_tool_calls": 4,
+    "failed_tool_calls": 1,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "Among the Olympic games held in Los Angeles, how many 20 years old athletes were there in the Olympic game that has the most number of competitors?",
+        "answer": "In the 1984 Summer Olympics held in Los Angeles, there were 5360 athletes who were 20 years old.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_city_id_by_name",
+              "arguments": {
+                "city_name": "Los Angeles"
+              }
+            },
+            {
+              "name": "get_games_names_by_city",
+              "arguments": {
+                "city_name": "Los Angeles"
+              }
+            },
+            {
+              "name": "get_competitor_count_games_age_greater",
+              "arguments": {
+                "games_name": [
+                  "1932 Summer",
+                  "1984 Summer"
+                ],
+                "age": 20
+              }
+            },
+            {
+              "name": "get_competitor_count_games_age_greater",
+              "arguments": {
+                "age": 20,
+                "games_name": "1984 Summer"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "5caddc4c49de-0a1eb2b4db44",
+    "domain": "olympics",
+    "status": "success",
+    "error": "",
+    "duration_s": 10.513520000000426,
+    "llm_calls": 6,
+    "input_tokens": 9404,
+    "output_tokens": 331,
+    "executed_tool_calls": 3,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "What is the average age of the athletes from the region with the highest medal number who competed in the 2016 Summer Olympics?",
+        "answer": "The information provided does not contain the necessary data to calculate the average age of the athletes from the region with the highest medal number who competed in the 2016 Summer Olympics.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_region_with_most_persons",
+              "arguments": {}
+            },
+            {
+              "name": "get_competitor_count_by_game_and_region",
+              "arguments": {
+                "games_name": "2016 Summer Olympics",
+                "region_name": "USA"
+              }
+            },
+            {
+              "name": "get_average_age_by_game",
+              "arguments": {
+                "games_name": "2016 Summer Olympics"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+]

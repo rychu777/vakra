@@ -1,0 +1,96 @@
+[
+  {
+    "uuid": "adba6c0ec8a8-88d9cc0b9480",
+    "domain": "university",
+    "status": "success",
+    "error": "",
+    "duration_s": 24.592727958999603,
+    "llm_calls": 3,
+    "input_tokens": 8816,
+    "output_tokens": 120,
+    "executed_tool_calls": 1,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 1,
+        "query": "How many students were there in University of Michigan in 2011?",
+        "answer": "The University of Michigan had 41,786 students in 2011.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_num_students_by_university_year",
+              "arguments": {
+                "university_name": "University of Michigan",
+                "year": 2011
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "adba6c0ec8a8-c8590414a9f9",
+    "domain": "university",
+    "status": "success",
+    "error": "",
+    "duration_s": 35.87144375000025,
+    "llm_calls": 5,
+    "input_tokens": 17730,
+    "output_tokens": 1255,
+    "executed_tool_calls": 1,
+    "failed_tool_calls": 1,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 1,
+        "query": "Calculate the average score of Emory University from 2011 to 2016.",
+        "answer": "The information to calculate the average score of Emory University from 2011 to 2016 is not available due to an error in parsing the university ID.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_average_score_by_year_range",
+              "arguments": {
+                "university_id": "(get_university_id_by_name('Emory University'))",
+                "start_year": 2011,
+                "end_year": 2016
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "adba6c0ec8a8-51a6c3920fcb",
+    "domain": "university",
+    "status": "success",
+    "error": "",
+    "duration_s": 7.136642875000689,
+    "llm_calls": 3,
+    "input_tokens": 8902,
+    "output_tokens": 128,
+    "executed_tool_calls": 1,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 1,
+        "query": "Calculate number of male students in Emory University in 2011.",
+        "answer": "The tool returned an invalid value for the number of male students at Emory University in 2011, likely due to an error.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_male_student_count",
+              "arguments": {
+                "university_name": "Emory University",
+                "year": 2011
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+]

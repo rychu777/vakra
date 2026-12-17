@@ -1,0 +1,177 @@
+[
+  {
+    "uuid": "d80c9bf910f1-8859742e10cd",
+    "domain": "address",
+    "status": "success",
+    "error": "",
+    "duration_s": 24.795635749999747,
+    "llm_calls": 5,
+    "input_tokens": 8895,
+    "output_tokens": 350,
+    "executed_tool_calls": 3,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "For the county represented by Thompson Bennie G, how many bad aliases does it have?",
+        "answer": "The county represented by Thompson Bennie G has 282 bad aliases.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "filter_data",
+              "arguments": {
+                "value": "Thompson",
+                "condition": "equal_to",
+                "data_label": "retrieved_zip_1",
+                "key_name": "congress_first_name"
+              }
+            },
+            {
+              "name": "filter_data",
+              "arguments": {
+                "data_label": "filtered_zip_1",
+                "key_name": "congress_last_name",
+                "value": "Bennie G",
+                "condition": "equal_to"
+              }
+            },
+            {
+              "name": "aggregate_data",
+              "arguments": {
+                "aggregation_operation": "count",
+                "distinct": false,
+                "limit": -1,
+                "data_label": "filtered_zip_2",
+                "key_name": "avoid_bad_alias"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "d80c9bf910f1-29068be5de47",
+    "domain": "address",
+    "status": "success",
+    "error": "",
+    "duration_s": 28.135622540999975,
+    "llm_calls": 4,
+    "input_tokens": 11913,
+    "output_tokens": 221,
+    "executed_tool_calls": 2,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "Which state is area code 878 in? Give the name of the state.",
+        "answer": "The state for area code 878 is Pennsylvania.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "filter_data",
+              "arguments": {
+                "data_label": "retrieved_area_1",
+                "key_name": "area_code_area_code",
+                "value": 878,
+                "condition": "equal_to"
+              }
+            },
+            {
+              "name": "retrieve_data",
+              "arguments": {
+                "data_label": "filtered_area_1",
+                "key_name": "zip_data_state",
+                "distinct": true,
+                "limit": -1
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "d80c9bf910f1-3d03baa7ba4c",
+    "domain": "address",
+    "status": "success",
+    "error": "",
+    "duration_s": 22.41241637499934,
+    "llm_calls": 8,
+    "input_tokens": 8678,
+    "output_tokens": 538,
+    "executed_tool_calls": 6,
+    "failed_tool_calls": 1,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "Name both the alias and the bad alias of zip code 38015.",
+        "answer": "The alias for zip code 38015 is Burlison, and the bad alias is Randolph.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "filter_data",
+              "arguments": {
+                "condition": "equal_to",
+                "data_label": "retrieved_alias_1",
+                "key_name": "alias_zip_code",
+                "value": 38015
+              }
+            },
+            {
+              "name": "retrieve_data",
+              "arguments": {
+                "data_label": "filtered_alias_1",
+                "key_name": "alias_alias",
+                "distinct": false,
+                "limit": -1
+              }
+            },
+            {
+              "name": "retrieve_data",
+              "arguments": {
+                "key_name": "avoid_bad_alias",
+                "distinct": false,
+                "limit": -1,
+                "data_label": "filtered_alias_1"
+              }
+            },
+            {
+              "name": "concatenate_data",
+              "arguments": {
+                "data_label_2": "retrieved_avoid_3",
+                "data_label_1": "retrieved_alias_2"
+              }
+            },
+            {
+              "name": "select_unique_values",
+              "arguments": {
+                "unique_array": {
+                  "data_label": "retrieved_avoid_3",
+                  "toolbench_rapidapi_key": null
+                }
+              }
+            },
+            {
+              "name": "select_unique_values",
+              "arguments": {
+                "unique_array": [
+                  {
+                    "dtype": "str",
+                    "first_3_values": [
+                      "Randolph"
+                    ],
+                    "name": "avoid_bad_alias"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+]

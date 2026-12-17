@@ -1,0 +1,162 @@
+[
+  {
+    "uuid": "5caddc4c49de-a6e86152e1a1",
+    "domain": "olympics",
+    "status": "success",
+    "error": "",
+    "duration_s": 7.388390957999945,
+    "llm_calls": 3,
+    "input_tokens": 3429,
+    "output_tokens": 130,
+    "executed_tool_calls": 1,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "Show the name of the competitor id 90991.",
+        "answer": "The name of the competitor with id 90991 is Fernando Lon Boissier.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "select_data_equal_to",
+              "arguments": {
+                "value": 90991,
+                "data_label": "retrieved_person_1",
+                "key_name": "games_competitor_id"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "5caddc4c49de-dc5b236888f1",
+    "domain": "olympics",
+    "status": "success",
+    "error": "",
+    "duration_s": 8.008564416999434,
+    "llm_calls": 4,
+    "input_tokens": 3784,
+    "output_tokens": 189,
+    "executed_tool_calls": 2,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "State the name of the city that held game id 3.",
+        "answer": "The city that held game id 3 is Antwerpen.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "select_data_equal_to",
+              "arguments": {
+                "data_label": "retrieved_games_1",
+                "key_name": "games_city_games_id",
+                "value": 3
+              }
+            },
+            {
+              "name": "compute_data_argmax",
+              "arguments": {
+                "data_label": "filtered_games_1",
+                "key_name": "city_city_name"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "5caddc4c49de-203482eb12cc",
+    "domain": "olympics",
+    "status": "success",
+    "error": "",
+    "duration_s": 48.66451416700147,
+    "llm_calls": 10,
+    "input_tokens": 18728,
+    "output_tokens": 732,
+    "executed_tool_calls": 8,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "What is the NOC code of the region of the competitors weighted 77 kg?",
+        "answer": "The NOC code of the region of the competitors weighted 77 kg is DE, which corresponds to Denmark.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "select_data_equal_to",
+              "arguments": {
+                "data_label": "retrieved_noc_1",
+                "key_name": "person_weight",
+                "value": 77
+              }
+            },
+            {
+              "name": "compute_data_min",
+              "arguments": {
+                "data_label": "filtered_noc_1",
+                "key_name": "noc_region_id",
+                "distinct": false
+              }
+            },
+            {
+              "name": "select_data_equal_to",
+              "arguments": {
+                "data_label": "filtered_noc_1",
+                "key_name": "noc_region_id",
+                "value": 56
+              }
+            },
+            {
+              "name": "transform_data_to_substring",
+              "arguments": {
+                "data_label": "filtered_noc_2",
+                "key_name": "noc_region_noc",
+                "start_index": 0,
+                "end_index": 2
+              }
+            },
+            {
+              "name": "truncate",
+              "arguments": {
+                "truncate_array": [
+                  "CHN"
+                ],
+                "n": 1
+              }
+            },
+            {
+              "name": "compute_data_argmax",
+              "arguments": {
+                "data_label": "transformed_noc_1",
+                "key_name": "person_weight",
+                "distinct": false
+              }
+            },
+            {
+              "name": "concatenate_data",
+              "arguments": {
+                "data_label_1": "transformed_noc_1",
+                "data_label_2": "0"
+              }
+            },
+            {
+              "name": "compute_data_max",
+              "arguments": {
+                "key_name": "noc_region_noc",
+                "distinct": false,
+                "data_label": "transformed_noc_1"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+]

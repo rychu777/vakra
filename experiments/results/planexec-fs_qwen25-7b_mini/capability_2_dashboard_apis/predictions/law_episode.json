@@ -1,0 +1,109 @@
+[
+  {
+    "uuid": "e71440999ce8-606f35d1142a",
+    "domain": "law_episode",
+    "status": "success",
+    "error": "",
+    "duration_s": 18.698401583000305,
+    "llm_calls": 3,
+    "input_tokens": 6857,
+    "output_tokens": 138,
+    "executed_tool_calls": 1,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "For season 9, episode 17 of the show Law and Order, how many roles have been included in the credit?",
+        "answer": "For season 9, episode 17 of the show Law and Order, 104 roles have been included in the credit.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_count_roles_by_series_season_episode_credited",
+              "arguments": {
+                "episode": 17,
+                "season": 9,
+                "series": "Law and Order",
+                "credited": "true"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "e71440999ce8-2aefc0d7ca48",
+    "domain": "law_episode",
+    "status": "success",
+    "error": "",
+    "duration_s": 4.268110541999704,
+    "llm_calls": 3,
+    "input_tokens": 6840,
+    "output_tokens": 105,
+    "executed_tool_calls": 1,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "How many episodes have not won any Law & Order series awards?",
+        "answer": "0 episodes have not won any Law & Order series awards.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_count_episodes_by_year_organization_result",
+              "arguments": {
+                "year": "",
+                "organization": "Law & Order",
+                "result": "Winner"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "e71440999ce8-4d89be694194",
+    "domain": "law_episode",
+    "status": "success",
+    "error": "",
+    "duration_s": 12.003537666998454,
+    "llm_calls": 7,
+    "input_tokens": 15254,
+    "output_tokens": 388,
+    "executed_tool_calls": 3,
+    "failed_tool_calls": 3,
+    "repeated_tool_calls": 2,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "What is the date of birth of the actor who played the role of a \"writer\"?",
+        "answer": "The tool calls did not return any information about the actor who played the role of a \"writer\" or their date of birth.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_person_names_by_title_role",
+              "arguments": {
+                "role": "writer"
+              }
+            },
+            {
+              "name": "get_person_names_by_title_role",
+              "arguments": {
+                "role": "writer"
+              }
+            },
+            {
+              "name": "get_person_names_by_title_role",
+              "arguments": {
+                "role": "writer"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+]

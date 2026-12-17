@@ -1,0 +1,190 @@
+[
+  {
+    "uuid": "34a533dfd727-8e9434bbcc3f",
+    "domain": "disney",
+    "status": "success",
+    "error": "",
+    "duration_s": 24.003764917000808,
+    "llm_calls": 6,
+    "input_tokens": 10077,
+    "output_tokens": 378,
+    "executed_tool_calls": 4,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "Who is the hero character of the movie whose total gross was $222,527,828?",
+        "answer": "The hero character of the movie with a total gross of $222,527,828 is Hiro Hamada from Big Hero 6.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "select_data_equal_to",
+              "arguments": {
+                "value": "$222,527,828",
+                "data_label": "retrieved_characters_1",
+                "key_name": "movies_total_gross_total_gross"
+              }
+            },
+            {
+              "name": "select_data_equal_to",
+              "arguments": {
+                "data_label": "filtered_characters_1",
+                "key_name": "characters_hero",
+                "value": "True"
+              }
+            },
+            {
+              "name": "select_data_equal_to",
+              "arguments": {
+                "data_label": "filtered_characters_1",
+                "key_name": "characters_hero",
+                "value": "Hiro Hamada"
+              }
+            },
+            {
+              "name": "compute_data_count",
+              "arguments": {
+                "data_label": "filtered_characters_1",
+                "key_name": "characters_hero",
+                "distinct": false
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "34a533dfd727-cf8ec29eb8bc",
+    "domain": "disney",
+    "status": "success",
+    "error": "",
+    "duration_s": 26.04828208300023,
+    "llm_calls": 8,
+    "input_tokens": 13132,
+    "output_tokens": 507,
+    "executed_tool_calls": 6,
+    "failed_tool_calls": 1,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "Who is the hero character of the adventure movie which was released on 2016/3/4?",
+        "answer": "The information provided does not contain any adventure movie released on 2016/3/4.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "select_data_equal_to",
+              "arguments": {
+                "data_label": "retrieved_characters_1",
+                "key_name": "movies_total_gross_release_date",
+                "value": "2016-03-04"
+              }
+            },
+            {
+              "name": "select_data_equal_to",
+              "arguments": {
+                "data_label": "retrieved_characters_1",
+                "key_name": "characters_release_date",
+                "value": "2016-03-04"
+              }
+            },
+            {
+              "name": "select_data_equal_to",
+              "arguments": {
+                "value": "Adventure",
+                "data_label": "filtered_characters_2",
+                "key_name": "movies_total_gross_genre"
+              }
+            },
+            {
+              "name": "select_data_equal_to",
+              "arguments": {
+                "data_label": "filtered_characters_2",
+                "key_name": "characters_hero",
+                "value": "True"
+              }
+            },
+            {
+              "name": "compute_data_count",
+              "arguments": {
+                "data_label": "filtered_characters_2",
+                "key_name": "characters_CharName",
+                "distinct": false
+              }
+            },
+            {
+              "name": "compute_data_count",
+              "arguments": {
+                "data_label": "filtered_characters_2",
+                "key_name": "characters_hero",
+                "distinct": false
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "34a533dfd727-1bd5ad982571",
+    "domain": "disney",
+    "status": "success",
+    "error": "",
+    "duration_s": 18.629320791998907,
+    "llm_calls": 8,
+    "input_tokens": 11537,
+    "output_tokens": 319,
+    "executed_tool_calls": 5,
+    "failed_tool_calls": 4,
+    "repeated_tool_calls": 3,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "How many horror movies are there?",
+        "answer": "There are 6 horror movies in the provided dataset.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "select_data_equal_to",
+              "arguments": {
+                "data_label": "retrieved_movie_1",
+                "key_name": "genre",
+                "value": "Horror"
+              }
+            },
+            {
+              "name": "compute_data_count",
+              "arguments": {
+                "data_label": "filtered_movie_1",
+                "distinct": false
+              }
+            },
+            {
+              "name": "compute_data_count",
+              "arguments": {
+                "data_label": "filtered_movie_1",
+                "distinct": false
+              }
+            },
+            {
+              "name": "compute_data_count",
+              "arguments": {
+                "data_label": "filtered_movie_1",
+                "distinct": false
+              }
+            },
+            {
+              "name": "compute_data_count",
+              "arguments": {
+                "data_label": "filtered_movie_1",
+                "distinct": false
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+]

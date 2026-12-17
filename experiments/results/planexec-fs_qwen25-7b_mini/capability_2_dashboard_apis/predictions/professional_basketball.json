@@ -1,0 +1,97 @@
+[
+  {
+    "uuid": "d14bbb0be92d-d1962f3065bb",
+    "domain": "professional_basketball",
+    "status": "success",
+    "error": "",
+    "duration_s": 61.5876207909987,
+    "llm_calls": 2,
+    "input_tokens": 28307,
+    "output_tokens": 96,
+    "executed_tool_calls": 1,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "What division did the team coached by the winner of the 1977 NBA Coach of the Year award play in in 1976?",
+        "answer": "The team coached by the winner of the 1977 NBA Coach of the Year award played in either the Central Division (CD) or the Atlantic Division (AT) in 1976.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_division_ids_by_award_year_team_year",
+              "arguments": {
+                "award": "NBA Coach of the Year",
+                "team_year": 1976,
+                "award_year": 1977
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "d14bbb0be92d-807572013dd9",
+    "domain": "professional_basketball",
+    "status": "success",
+    "error": "",
+    "duration_s": 22.595406874999753,
+    "llm_calls": 3,
+    "input_tokens": 8584,
+    "output_tokens": 156,
+    "executed_tool_calls": 1,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "How many players received Rookie of the Year award from 1969 to 2010?",
+        "answer": "From 1969 to 2010, 53 players received the Rookie of the Year award.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_count_players_award_between_years",
+              "arguments": {
+                "start_year": 1969,
+                "end_year": 2010,
+                "award": "Rookie of the Year"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "d14bbb0be92d-5b6dc7eb0713",
+    "domain": "professional_basketball",
+    "status": "success",
+    "error": "",
+    "duration_s": 22.934816000000865,
+    "llm_calls": 3,
+    "input_tokens": 8775,
+    "output_tokens": 99,
+    "executed_tool_calls": 1,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "How many players whose teams were ranked 6 in 1937?",
+        "answer": "There were 24 players whose teams were ranked 6 in 1937.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_count_players_team_rank_year",
+              "arguments": {
+                "year": 1937,
+                "rank": 6
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+]

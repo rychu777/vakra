@@ -1,0 +1,97 @@
+[
+  {
+    "uuid": "1b288c5c6dc9-bdd9818ead0d",
+    "domain": "airline",
+    "status": "success",
+    "error": "",
+    "duration_s": 20.493661833999795,
+    "llm_calls": 3,
+    "input_tokens": 7336,
+    "output_tokens": 126,
+    "executed_tool_calls": 1,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 1,
+        "query": "How many flights departed on time on 8/1/2018?",
+        "answer": "On 8/1/2018, 13,015 flights departed on time.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_flight_count_dep_delay",
+              "arguments": {
+                "fl_date": "2018/8/1",
+                "dep_delay": 0
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "1b288c5c6dc9-2579cb6c46a7",
+    "domain": "airline",
+    "status": "success",
+    "error": "",
+    "duration_s": 9.746317625000302,
+    "llm_calls": 3,
+    "input_tokens": 7617,
+    "output_tokens": 197,
+    "executed_tool_calls": 1,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 1,
+        "query": "What is the scheduled local departure time and the actual departure time of the flight from Philadelphia to Harrisburg with the plane's tail number N627AE on the 13th of August 2018?",
+        "answer": "The scheduled local departure time for the flight from Philadelphia to Harrisburg with tail number N627AE on August 13, 2018, was 17:19, and the actual departure time was 17:22.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_departure_times",
+              "arguments": {
+                "origin": "PHL",
+                "dest": "MDT",
+                "tail_num": "N627AE",
+                "fl_date": "2018/8/13"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "1b288c5c6dc9-479682788995",
+    "domain": "airline",
+    "status": "success",
+    "error": "",
+    "duration_s": 9.96973758400054,
+    "llm_calls": 3,
+    "input_tokens": 8789,
+    "output_tokens": 140,
+    "executed_tool_calls": 1,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 2,
+        "query": "Among the flights on 2018/8/1, how many of them were scheduled to depart from John F. Kennedy International in New York?",
+        "answer": "On 2018/8/1, 394 flights were scheduled to depart from John F. Kennedy International Airport in New York.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_flight_count_by_date_and_origin",
+              "arguments": {
+                "fl_date": "2018/8/1",
+                "origin": "JFK"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+]

@@ -1,0 +1,158 @@
+[
+  {
+    "uuid": "d0d7be63ebc2-c76e13b067ab",
+    "domain": "ice_hockey_draft",
+    "status": "success",
+    "error": "",
+    "duration_s": 35.011258292001,
+    "llm_calls": 8,
+    "input_tokens": 9340,
+    "output_tokens": 653,
+    "executed_tool_calls": 5,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 2,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "What are the names of the players who played for Acadie-Bathurst Titan during the type of game that Matthias Trattnig played in 1998-1999?",
+        "answer": "The tools did not return any player names for the Acadie-Bathurst Titan during the type of game that Matthias Trattnig played in the 1998-1999 season.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_player_team_in_season",
+              "arguments": {
+                "season": "1998-1999",
+                "player_name": "Matthias Trattnig"
+              }
+            },
+            {
+              "name": "get_player_team_in_season",
+              "arguments": {
+                "player_name": "Matthias Trattnig",
+                "season": "1998-1999"
+              }
+            },
+            {
+              "name": "get_players_taller_than",
+              "arguments": {
+                "height_in_inch": "70''10\""
+              }
+            },
+            {
+              "name": "get_player_names_by_season_game_type_team",
+              "arguments": {
+                "season": "1998-1999",
+                "game_type": "",
+                "team": "Acadie-Bathurst Titan"
+              }
+            },
+            {
+              "name": "get_player_names_by_season_game_type_team",
+              "arguments": {
+                "team": "Acadie-Bathurst Titan",
+                "game_type": "",
+                "season": "1998-1999"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "d0d7be63ebc2-b788aa14247a",
+    "domain": "ice_hockey_draft",
+    "status": "success",
+    "error": "",
+    "duration_s": 6.423142833000384,
+    "llm_calls": 4,
+    "input_tokens": 6302,
+    "output_tokens": 220,
+    "executed_tool_calls": 2,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 1,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "Among the players who played in the OHL league during the type of game that Matthias Trattnig played in the 2007-2008 season, who is the player that attained the most number of assists?",
+        "answer": "The tools did not return any player names who played in the OHL league during the 2007-2008 season. Therefore, it's not possible to determine who attained the most number of assists among those players.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_player_names_season_league_team_goals",
+              "arguments": {
+                "team": "",
+                "goals": 0,
+                "season": "2007-2008",
+                "league": "OHL"
+              }
+            },
+            {
+              "name": "get_player_names_season_league_team_goals",
+              "arguments": {
+                "season": "2007-2008",
+                "team": "",
+                "goals": 0,
+                "league": "OHL"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "d0d7be63ebc2-8ec8ff179b6b",
+    "domain": "ice_hockey_draft",
+    "status": "success",
+    "error": "",
+    "duration_s": 12.395765125000253,
+    "llm_calls": 7,
+    "input_tokens": 7887,
+    "output_tokens": 442,
+    "executed_tool_calls": 5,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 2,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "Among the players of team Plymouth Whalers, who has the lightest weight from the country where most players come from?",
+        "answer": "The tools did not return any players from the team Plymouth Whalers or their weights, so I cannot determine who has the lightest weight from the country where most players come from.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_team_with_most_players_from_nation",
+              "arguments": {
+                "nation": "Plymouth Whalers"
+              }
+            },
+            {
+              "name": "get_team_with_most_players_from_nation",
+              "arguments": {
+                "nation": "Plymouth Whalers"
+              }
+            },
+            {
+              "name": "get_nation_with_most_players_in_team",
+              "arguments": {
+                "team": "Plymouth Whalers"
+              }
+            },
+            {
+              "name": "get_players_by_weight_lbs",
+              "arguments": {
+                "weight_lbs": 150
+              }
+            },
+            {
+              "name": "get_players_by_weight_lbs",
+              "arguments": {
+                "weight_lbs": 150
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+]

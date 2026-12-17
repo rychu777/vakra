@@ -1,0 +1,114 @@
+[
+  {
+    "uuid": "ac8f8d8803cd-0ac438aab4d7",
+    "domain": "shakespeare",
+    "status": "success",
+    "error": "",
+    "duration_s": 7.216728957999294,
+    "llm_calls": 3,
+    "input_tokens": 3663,
+    "output_tokens": 131,
+    "executed_tool_calls": 1,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "When did Shakespeare create his work that has 154 scenes?",
+        "answer": "Shakespeare created his work \"Sonnets\" that has 154 scenes in 1609.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "select_data_equal_to",
+              "arguments": {
+                "data_label": "retrieved_works_1",
+                "key_name": "chapters_Scene",
+                "value": 154
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "ac8f8d8803cd-8203c211a7f6",
+    "domain": "shakespeare",
+    "status": "success",
+    "error": "",
+    "duration_s": 8.567778999999064,
+    "llm_calls": 3,
+    "input_tokens": 4218,
+    "output_tokens": 128,
+    "executed_tool_calls": 1,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "What are the character names in paragraph 3?",
+        "answer": "The character names in paragraph 3 are \"(stage directions)\", \"DUKE ORSINO\", and \"CURIO\".",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "select_data_equal_to",
+              "arguments": {
+                "key_name": "paragraphs_ParagraphNum",
+                "value": 3,
+                "data_label": "retrieved_characters_1"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "ac8f8d8803cd-ff24d176e3af",
+    "domain": "shakespeare",
+    "status": "success",
+    "error": "",
+    "duration_s": 26.50322508299905,
+    "llm_calls": 5,
+    "input_tokens": 11644,
+    "output_tokens": 331,
+    "executed_tool_calls": 3,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "List the scene numbers involving the character named Sir Toby Belch in the Twelfth Night.",
+        "answer": "The character Sir Toby Belch appears in scenes 3 in Act 1 of the play \"Twelfth Night,\" with the scenes numbered from 3 to 3 in the provided data.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "select_data_equal_to",
+              "arguments": {
+                "data_label": "retrieved_works_1",
+                "key_name": "characters_CharName",
+                "value": "Sir Toby Belch"
+              }
+            },
+            {
+              "name": "select_data_equal_to",
+              "arguments": {
+                "key_name": "paragraphs_character_id",
+                "value": 159,
+                "data_label": "filtered_works_1"
+              }
+            },
+            {
+              "name": "compute_data_count",
+              "arguments": {
+                "data_label": "filtered_works_2",
+                "key_name": "chapters_Scene",
+                "distinct": false
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+]

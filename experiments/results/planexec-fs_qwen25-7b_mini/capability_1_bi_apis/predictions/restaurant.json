@@ -1,0 +1,155 @@
+[
+  {
+    "uuid": "ee275d64dafc-2507f0fbbcca",
+    "domain": "restaurant",
+    "status": "success",
+    "error": "",
+    "duration_s": 12.52653195899984,
+    "llm_calls": 4,
+    "input_tokens": 4677,
+    "output_tokens": 264,
+    "executed_tool_calls": 2,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "Calculate the average rating of reviews for restaurants in Santa Cruz County.",
+        "answer": "The average rating of reviews for restaurants in Santa Cruz County is not available in the provided data, as the filtered data only contains information for San Francisco County.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "filter_data",
+              "arguments": {
+                "data_label": "retrieved_geographic_1",
+                "key_name": "geographic_county",
+                "value": "san francisco county",
+                "condition": "equal_to"
+              }
+            },
+            {
+              "name": "aggregate_data",
+              "arguments": {
+                "data_label": "filtered_geographic_1",
+                "key_name": "generalinfo_review",
+                "aggregation_operation": "mean",
+                "distinct": false,
+                "limit": -1
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "ee275d64dafc-0f68ec3502ee",
+    "domain": "restaurant",
+    "status": "success",
+    "error": "",
+    "duration_s": 16.749472916999366,
+    "llm_calls": 5,
+    "input_tokens": 6531,
+    "output_tokens": 338,
+    "executed_tool_calls": 3,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "What is the review of the restaurant at 8440 Murray Ave?",
+        "answer": "The review of the restaurant at 8440 Murray Ave is 2.8.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "filter_data",
+              "arguments": {
+                "data_label": "retrieved_location_1",
+                "key_name": "location_street_num",
+                "value": 8440,
+                "condition": "equal_to"
+              }
+            },
+            {
+              "name": "filter_data",
+              "arguments": {
+                "data_label": "filtered_location_1",
+                "key_name": "location_street_name",
+                "value": "murray ave",
+                "condition": "equal_to"
+              }
+            },
+            {
+              "name": "retrieve_data",
+              "arguments": {
+                "data_label": "filtered_location_2",
+                "key_name": "generalinfo_review",
+                "distinct": false,
+                "limit": -1
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "ee275d64dafc-9b6504c7b6cc",
+    "domain": "restaurant",
+    "status": "success",
+    "error": "",
+    "duration_s": 18.323130791999574,
+    "llm_calls": 6,
+    "input_tokens": 7781,
+    "output_tokens": 418,
+    "executed_tool_calls": 4,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "Indicate the address of the restaurant with the most popular reviews.",
+        "answer": "The restaurant with the most popular reviews is \"the dining room at the ritz carlton\" located at 600 california, san francisco.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "sort_data",
+              "arguments": {
+                "key_name": "generalinfo_review",
+                "ascending": false,
+                "data_label": "retrieved_generalinfo_1"
+              }
+            },
+            {
+              "name": "retrieve_data",
+              "arguments": {
+                "distinct": false,
+                "limit": 1,
+                "data_label": "sorted_generalinfo_1",
+                "key_name": "location_street_num"
+              }
+            },
+            {
+              "name": "retrieve_data",
+              "arguments": {
+                "distinct": false,
+                "limit": 1,
+                "data_label": "sorted_generalinfo_1",
+                "key_name": "location_street_name"
+              }
+            },
+            {
+              "name": "retrieve_data",
+              "arguments": {
+                "key_name": "location_city",
+                "distinct": false,
+                "limit": 1,
+                "data_label": "sorted_generalinfo_1"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+]

@@ -10,8 +10,8 @@ python scripts/run_experiment.py --name planexec-fs_qwen25-7b_mini --split dev_m
     --agent plan_execute_fewshot --model qwen2.5:7b
 ```
 
-`summary.json` and `config.json` are copies from `output/experiments/planexec-fs_qwen25-7b_mini/`.
-The predictions and the per-item judge results (18 MB) are not committed.
+This directory is the full copy of `output/experiments/planexec-fs_qwen25-7b_mini/`: predictions,
+per-item judge results (`eval/gpt-oss-20b/results.json`) and logs.
 
 ## Scores (judge gpt-oss:20b)
 

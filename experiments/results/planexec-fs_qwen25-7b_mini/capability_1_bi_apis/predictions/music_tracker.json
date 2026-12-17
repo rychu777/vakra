@@ -1,0 +1,173 @@
+[
+  {
+    "uuid": "afabd538bbfe-be97c3ba89fc",
+    "domain": "music_tracker",
+    "status": "success",
+    "error": "",
+    "duration_s": 12.615476124999986,
+    "llm_calls": 4,
+    "input_tokens": 4652,
+    "output_tokens": 232,
+    "executed_tool_calls": 2,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "What are the tags of the release \"sugarhill gang\"?",
+        "answer": "The tags for the release \"sugarhill gang\" are [\"new.york\"].",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "filter_data",
+              "arguments": {
+                "data_label": "retrieved_torrents_1",
+                "key_name": "torrents_groupName",
+                "value": "sugarhill gang",
+                "condition": "equal_to"
+              }
+            },
+            {
+              "name": "retrieve_data",
+              "arguments": {
+                "data_label": "filtered_torrents_1",
+                "key_name": "tags_tag",
+                "distinct": false,
+                "limit": -1
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "afabd538bbfe-434035933044",
+    "domain": "music_tracker",
+    "status": "success",
+    "error": "",
+    "duration_s": 19.281954375001078,
+    "llm_calls": 5,
+    "input_tokens": 7348,
+    "output_tokens": 347,
+    "executed_tool_calls": 3,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "How many releases by the artist michael jackson are tagged \"pop\"?",
+        "answer": "The artist Michael Jackson has 18 releases tagged \"pop\".",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "filter_data",
+              "arguments": {
+                "data_label": "retrieved_torrents_1",
+                "key_name": "torrents_artist",
+                "value": "michael jackson",
+                "condition": "equal_to"
+              }
+            },
+            {
+              "name": "filter_data",
+              "arguments": {
+                "data_label": "filtered_torrents_1",
+                "key_name": "tags_tag",
+                "value": "pop",
+                "condition": "equal_to"
+              }
+            },
+            {
+              "name": "aggregate_data",
+              "arguments": {
+                "aggregation_operation": "count",
+                "distinct": false,
+                "limit": -1,
+                "data_label": "filtered_torrents_2",
+                "key_name": "tags_id"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "afabd538bbfe-5de7380a680b",
+    "domain": "music_tracker",
+    "status": "success",
+    "error": "",
+    "duration_s": 33.678418249999595,
+    "llm_calls": 8,
+    "input_tokens": 12857,
+    "output_tokens": 703,
+    "executed_tool_calls": 6,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "Among id from 10 to 50. Which artist tagged as \"new.york\" has the most downloads?",
+        "answer": "The artist tagged as \"new.york\" with the most downloads among id from 10 to 50 is nas, with the torrent \"illmatic\" having 22,163 downloads.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "filter_data",
+              "arguments": {
+                "data_label": "retrieved_torrents_1",
+                "key_name": "torrents_groupId",
+                "value": 30,
+                "condition": "between"
+              }
+            },
+            {
+              "name": "filter_data",
+              "arguments": {
+                "key_name": "tags_tag",
+                "value": "new.york",
+                "condition": "equal_to",
+                "data_label": "retrieved_torrents_1"
+              }
+            },
+            {
+              "name": "aggregate_data",
+              "arguments": {
+                "data_label": "filtered_torrents_1",
+                "key_name": "torrents_totalSnatched",
+                "aggregation_operation": "max",
+                "distinct": false,
+                "limit": -1
+              }
+            },
+            {
+              "name": "filter_data",
+              "arguments": {
+                "data_label": "filtered_torrents_1",
+                "key_name": "torrents_totalSnatched",
+                "value": 22163,
+                "condition": "equal_to"
+              }
+            },
+            {
+              "name": "retrieve_data",
+              "arguments": {
+                "distinct": false,
+                "limit": -1,
+                "data_label": "filtered_torrents_2",
+                "key_name": "torrents_artist"
+              }
+            },
+            {
+              "name": "concatenate_data",
+              "arguments": {
+                "data_label_1": "retrieved_torrents_2",
+                "data_label_2": "retrieved_torrents_2"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+]

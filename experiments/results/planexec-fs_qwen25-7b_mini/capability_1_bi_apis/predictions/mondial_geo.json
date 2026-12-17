@@ -1,0 +1,177 @@
+[
+  {
+    "uuid": "55b7e50368aa-19df6d02d40c",
+    "domain": "mondial_geo",
+    "status": "success",
+    "error": "",
+    "duration_s": 17.900783999999476,
+    "llm_calls": 5,
+    "input_tokens": 6953,
+    "output_tokens": 324,
+    "executed_tool_calls": 3,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "Which country has the biggest percentage of the albanian ethnic group?",
+        "answer": "The country with the biggest percentage of the Albanian ethnic group is Albania, with 95.0% of the population being Albanian.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "filter_data",
+              "arguments": {
+                "key_name": "ethnicGroup_Name",
+                "value": "Albanian",
+                "condition": "equal_to",
+                "data_label": "retrieved_country_1"
+              }
+            },
+            {
+              "name": "sort_data",
+              "arguments": {
+                "data_label": "filtered_country_1",
+                "key_name": "ethnicGroup_Percentage",
+                "ascending": false
+              }
+            },
+            {
+              "name": "retrieve_data",
+              "arguments": {
+                "data_label": "sorted_country_1",
+                "key_name": "country_Name",
+                "distinct": false,
+                "limit": 1
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "55b7e50368aa-85ae05263e23",
+    "domain": "mondial_geo",
+    "status": "success",
+    "error": "",
+    "duration_s": 10.722903249999945,
+    "llm_calls": 3,
+    "input_tokens": 4793,
+    "output_tokens": 130,
+    "executed_tool_calls": 1,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "Which two countries does the Detroit River flow through? Give the full name of the country.",
+        "answer": "The Detroit River flows through Canada and the United States.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "filter_data",
+              "arguments": {
+                "data_label": "retrieved_located_1",
+                "key_name": "located_River",
+                "value": "Detroit River",
+                "condition": "equal_to"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "55b7e50368aa-6be9792d183f",
+    "domain": "mondial_geo",
+    "status": "success",
+    "error": "",
+    "duration_s": 38.91286158299954,
+    "llm_calls": 10,
+    "input_tokens": 17386,
+    "output_tokens": 740,
+    "executed_tool_calls": 8,
+    "failed_tool_calls": 1,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "What's the percentage of people in Cayman Islands speak English?",
+        "answer": "95.0% of people in the Cayman Islands speak English.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "filter_data",
+              "arguments": {
+                "condition": "equal_to",
+                "data_label": "retrieved_language_1",
+                "key_name": "country_Name",
+                "value": "Cayman Islands"
+              }
+            },
+            {
+              "name": "retrieve_data",
+              "arguments": {
+                "distinct": false,
+                "limit": -1,
+                "data_label": "filtered_language_1",
+                "key_name": "language_Name"
+              }
+            },
+            {
+              "name": "filter_data",
+              "arguments": {
+                "value": "English",
+                "condition": "equal_to",
+                "data_label": "filtered_language_1",
+                "key_name": "language_Name"
+              }
+            },
+            {
+              "name": "retrieve_data",
+              "arguments": {
+                "data_label": "filtered_language_2",
+                "key_name": "language_Percentage",
+                "distinct": false,
+                "limit": -1
+              }
+            },
+            {
+              "name": "sort_data",
+              "arguments": {
+                "ascending": true,
+                "data_label": "retrieved_language_3"
+              }
+            },
+            {
+              "name": "sort_data",
+              "arguments": {
+                "ascending": true,
+                "data_label": "retrieved_language_3",
+                "key_name": "language_Percentage"
+              }
+            },
+            {
+              "name": "aggregate_data",
+              "arguments": {
+                "aggregation_operation": "first",
+                "data_label": "sorted_language_1",
+                "distinct": false,
+                "limit": -1
+              }
+            },
+            {
+              "name": "Calculator",
+              "arguments": {
+                "input_1": "sorted_language_1",
+                "input_2": 100,
+                "operation": "divide"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+]

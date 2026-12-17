@@ -1,0 +1,92 @@
+[
+  {
+    "uuid": "fe971e7f850a-2cee9b43425b",
+    "domain": "soccer_2016",
+    "status": "success",
+    "error": "",
+    "duration_s": 23.590062332999878,
+    "llm_calls": 3,
+    "input_tokens": 8458,
+    "output_tokens": 140,
+    "executed_tool_calls": 1,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 1,
+        "query": "List the IDs and names of the umpires from New Zealand.",
+        "answer": "The IDs and names of the umpires from New Zealand are:\n- BF Bowden (ID: 5)\n- GAV Baxter (ID: 15)\n- CB Gaffaney (ID: 36)\n- AL Hill (ID: 48)",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_umpire_names_ids_by_country",
+              "arguments": {
+                "country_name": "New Zealand"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "fe971e7f850a-13fbf7621e44",
+    "domain": "soccer_2016",
+    "status": "success",
+    "error": "",
+    "duration_s": 21.102322458000344,
+    "llm_calls": 3,
+    "input_tokens": 8478,
+    "output_tokens": 103,
+    "executed_tool_calls": 1,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 1,
+        "query": "List the name of all New Zealand umpires.",
+        "answer": "The names of the New Zealand umpires are BF Bowden, GAV Baxter, CB Gaffaney, and AL Hill.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_umpire_names_ids_by_country",
+              "arguments": {
+                "country_name": "New Zealand"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "fe971e7f850a-e27f30daf81d",
+    "domain": "soccer_2016",
+    "status": "success",
+    "error": "",
+    "duration_s": 22.169578332999663,
+    "llm_calls": 3,
+    "input_tokens": 8645,
+    "output_tokens": 99,
+    "executed_tool_calls": 1,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 1,
+        "query": "How many times has SR Watson been named 'Man of the Match'?",
+        "answer": "SR Watson has been named 'Man of the Match' 940 times.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_man_of_the_match_count_by_player",
+              "arguments": {
+                "player_name": "SR Watson"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+]

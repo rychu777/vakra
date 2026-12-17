@@ -1,0 +1,107 @@
+[
+  {
+    "uuid": "55b7e50368aa-643ff375de45",
+    "domain": "mondial_geo",
+    "status": "success",
+    "error": "",
+    "duration_s": 21.21711020800103,
+    "llm_calls": 4,
+    "input_tokens": 8737,
+    "output_tokens": 112,
+    "executed_tool_calls": 2,
+    "failed_tool_calls": 1,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 1,
+        "query": "Which religion has the majority of the people in Japan?",
+        "answer": "The most prevalent religion in Japan is Buddhism.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_most_prevalent_religion",
+              "arguments": {
+                "country_name": "Japan"
+              }
+            },
+            {
+              "name": "get_most_prevalent_religion",
+              "arguments": {
+                "country_name": "Japan",
+                "limit": 1
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "55b7e50368aa-233a19051a5a",
+    "domain": "mondial_geo",
+    "status": "success",
+    "error": "",
+    "duration_s": 22.95764816600058,
+    "llm_calls": 3,
+    "input_tokens": 9333,
+    "output_tokens": 93,
+    "executed_tool_calls": 1,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 2,
+        "query": "Please list the depth of the lakes that are located in the Province of Albania.",
+        "answer": "The lake located in the Province of Albania has a depth of 44.0 meters.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_lakes_in_country",
+              "arguments": {
+                "country_name": "Albania"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "55b7e50368aa-722ea84a8076",
+    "domain": "mondial_geo",
+    "status": "success",
+    "error": "",
+    "duration_s": 28.17306283399921,
+    "llm_calls": 6,
+    "input_tokens": 16782,
+    "output_tokens": 261,
+    "executed_tool_calls": 3,
+    "failed_tool_calls": 2,
+    "repeated_tool_calls": 1,
+    "output": [
+      {
+        "turn_id": 1,
+        "query": "Which desert in this country is the largest?",
+        "answer": "The tools did not return the information about the largest desert in Kazakhstan.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_deserts_area_population",
+              "arguments": {}
+            },
+            {
+              "name": "get_deserts_area_population",
+              "arguments": {}
+            },
+            {
+              "name": "get_deserts_with_distinct_countries",
+              "arguments": {
+                "min_countries": 1
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+]

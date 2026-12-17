@@ -1,0 +1,101 @@
+[
+  {
+    "uuid": "a823e527d383-58927c293913",
+    "domain": "beer_factory",
+    "status": "success",
+    "error": "",
+    "duration_s": 20.508813540998744,
+    "llm_calls": 3,
+    "input_tokens": 8209,
+    "output_tokens": 106,
+    "executed_tool_calls": 1,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "In the female customers, how many bought root beer that contains artificial sweetener?",
+        "answer": "140 female customers bought root beer that contains artificial sweetener.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_count_customers_by_gender_and_sweetener",
+              "arguments": {
+                "gender": "F",
+                "artificial_sweetener": "TRUE"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "a823e527d383-607805570957",
+    "domain": "beer_factory",
+    "status": "success",
+    "error": "",
+    "duration_s": 4.878512792000038,
+    "llm_calls": 3,
+    "input_tokens": 8256,
+    "output_tokens": 152,
+    "executed_tool_calls": 1,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "What is the precise location of zip code 95819?",
+        "answer": "The precise location of zip code 95819 is approximately between the coordinates 38.566129, -121.426432 and 38.559615, -121.42243.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_geolocation_by_zip_code",
+              "arguments": {
+                "zip_code": 95819
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "a823e527d383-5eeb6abd2ad7",
+    "domain": "beer_factory",
+    "status": "success",
+    "error": "",
+    "duration_s": 6.625217625000005,
+    "llm_calls": 4,
+    "input_tokens": 9028,
+    "output_tokens": 203,
+    "executed_tool_calls": 2,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 1,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "What is the full name of the customer who gave a 5-star rating and commented \"The quintessential dessert root beer. No ice cream required\" on his review?",
+        "answer": "The tools did not find any customer who gave a 5-star rating and left the specified comment.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_customer_names_by_star_rating_review",
+              "arguments": {
+                "star_rating": 5,
+                "review": "The quintessential dessert root beer. No ice cream required"
+              }
+            },
+            {
+              "name": "get_customer_names_by_star_rating_review",
+              "arguments": {
+                "review": "The quintessential dessert root beer. No ice cream required",
+                "star_rating": 5
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+]

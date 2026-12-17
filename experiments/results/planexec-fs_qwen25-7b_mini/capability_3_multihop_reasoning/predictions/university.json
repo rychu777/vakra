@@ -1,0 +1,119 @@
+[
+  {
+    "uuid": "adba6c0ec8a8-e923a152a07e",
+    "domain": "university",
+    "status": "success",
+    "error": "",
+    "duration_s": 26.58406987499984,
+    "llm_calls": 4,
+    "input_tokens": 8728,
+    "output_tokens": 275,
+    "executed_tool_calls": 2,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "How many universities have no less than 20,000 female students in 2016? Identify how many of the said universities are located in the country that had the highest number of international students in 2015.",
+        "answer": "17 universities have no less than 20,000 female students in 2016, and out of these, 9 are located in the country that had the highest number of international students in 2015 (Switzerland, represented by \u00c9cole Polytechnique F\u00e9d\u00e9rale de Lausanne).",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_university_with_highest_international_students",
+              "arguments": {
+                "year": "2015"
+              }
+            },
+            {
+              "name": "get_count_universities_female_students_year",
+              "arguments": {
+                "min_female_students": 20000,
+                "country_name": "United States of America",
+                "year": 2016
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "adba6c0ec8a8-437ac73de76c",
+    "domain": "university",
+    "status": "success",
+    "error": "",
+    "duration_s": 8.397759333000067,
+    "llm_calls": 5,
+    "input_tokens": 8805,
+    "output_tokens": 213,
+    "executed_tool_calls": 3,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "How many universities are there in the country that had the highest number of international students in 2015?",
+        "answer": "There are 273 universities in the United States of America, which had the highest number of international students in 2015.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_highest_students_university",
+              "arguments": {
+                "year": 2015
+              }
+            },
+            {
+              "name": "get_country_of_university",
+              "arguments": {
+                "university_name": "Arizona State University"
+              }
+            },
+            {
+              "name": "get_count_universities_by_country",
+              "arguments": {
+                "country_name": "United States of America"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "adba6c0ec8a8-fcfd4fbf840c",
+    "domain": "university",
+    "status": "success",
+    "error": "",
+    "duration_s": 8.652349875001164,
+    "llm_calls": 4,
+    "input_tokens": 8606,
+    "output_tokens": 221,
+    "executed_tool_calls": 2,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "Among the universities with a score in teaching of over 90 in 2011, what is the percentage of those in the country that has the most universities?",
+        "answer": "Among the universities with a score in teaching of over 90 in 2011, 100.0% of those are in the United States of America.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_country_with_most_universities",
+              "arguments": {}
+            },
+            {
+              "name": "get_percentage_universities",
+              "arguments": {
+                "country_name": "United States of America",
+                "criteria_name": "Teaching",
+                "year": 2011,
+                "min_score": 90
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+]

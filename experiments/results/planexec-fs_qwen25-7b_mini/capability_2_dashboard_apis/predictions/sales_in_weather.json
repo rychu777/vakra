@@ -1,0 +1,93 @@
+[
+  {
+    "uuid": "4bbb5c2b3439-b72abd86c61b",
+    "domain": "sales_in_weather",
+    "status": "success",
+    "error": "",
+    "duration_s": 16.183253250001144,
+    "llm_calls": 3,
+    "input_tokens": 5955,
+    "output_tokens": 174,
+    "executed_tool_calls": 1,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "Between 1/1/2012 to 12/31/2014, which date recorded the hottest temperature in weather station 1?",
+        "answer": "The date that recorded the hottest temperature in weather station 1 between 1/1/2012 to 12/31/2014 was 2013-07-19.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_date_with_highest_tmax",
+              "arguments": {
+                "start_year": 2012,
+                "end_year": 2014,
+                "station_nbr": 1
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "4bbb5c2b3439-17a449cdf224",
+    "domain": "sales_in_weather",
+    "status": "success",
+    "error": "",
+    "duration_s": 3.838847500001066,
+    "llm_calls": 3,
+    "input_tokens": 5829,
+    "output_tokens": 68,
+    "executed_tool_calls": 1,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "How many stores belong to the most windy station?",
+        "answer": "The most windy station belongs to 3 stores.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_count_stores_with_highest_avgspeed",
+              "arguments": {}
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "4bbb5c2b3439-8a6cda4f5171",
+    "domain": "sales_in_weather",
+    "status": "success",
+    "error": "",
+    "duration_s": 6.221230374998413,
+    "llm_calls": 3,
+    "input_tokens": 6067,
+    "output_tokens": 120,
+    "executed_tool_calls": 1,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "How many stations were able to sell item 5 on January 2014?",
+        "answer": "20 stations were able to sell item 5 on January 2014.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_count_stations_by_month_item",
+              "arguments": {
+                "item_nbr": 5,
+                "month": "2014-01"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+]

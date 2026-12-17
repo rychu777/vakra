@@ -159,6 +159,9 @@ Each prediction record has, besides the answer and the tool call sequence:
 The counts include the calls made before a timeout or an error. The three tool call counts are
 recorded since 2026-11-30; summaries show `-` for older predictions (e.g. `baseline_qwen25-7b`).
 
+Finished runs worth keeping are copied to `experiments/results/<name>/`, which is committed
+(see `experiments/results/README.md`).
+
 Error analysis: `scripts/error_analysis_script.py` (inputs: `data/dev/<capability>/input`, `.../output`,
 `predictions/`, `eval/<judge>/results.json`).
 
@@ -176,3 +179,4 @@ python scripts/compare_experiments.py baseline_qwen25-7b topk5_qwen25-7b --items
 `--items dev_mini` compares on the `dev_mini` items, so an experiment that ran on `dev` can be
 compared with quick runs on `dev_mini` without running it again. `--judge` picks the judge
 (default `gpt-oss-20b`). Items without a prediction or a score count as 0 and are reported.
+An experiment missing from `output/experiments/` is read from `experiments/results/`.

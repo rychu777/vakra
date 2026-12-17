@@ -1,0 +1,88 @@
+[
+  {
+    "uuid": "5661cd917583-1010f751f563",
+    "domain": "book_publishing_company",
+    "status": "success",
+    "error": "",
+    "duration_s": 12.270716749999337,
+    "llm_calls": 3,
+    "input_tokens": 5070,
+    "output_tokens": 85,
+    "executed_tool_calls": 1,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "Which date has the most ordered quantity? What is the total order quantity on that day?",
+        "answer": "The date with the most ordered quantity is 1994-09-14, with a total order quantity of 85.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_highest_sales_date",
+              "arguments": {}
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "5661cd917583-3180e622c0e8",
+    "domain": "book_publishing_company",
+    "status": "success",
+    "error": "",
+    "duration_s": 45.765554957999484,
+    "llm_calls": 3,
+    "input_tokens": 22893,
+    "output_tokens": 1072,
+    "executed_tool_calls": 1,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "Which employee has the lowest job level. State the first name, last name and when he /she was hired.",
+        "answer": "The employee with the lowest job level is Yoshi Latimer, who was hired on June 11, 1989.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_lowest_job_level_employee",
+              "arguments": {}
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "5661cd917583-7ccf7f4c5301",
+    "domain": "book_publishing_company",
+    "status": "success",
+    "error": "",
+    "duration_s": 5.582728541001416,
+    "llm_calls": 3,
+    "input_tokens": 5007,
+    "output_tokens": 166,
+    "executed_tool_calls": 1,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "Name the top five titles that sold more than average and list them in descending order of the number of sales in California stores?",
+        "answer": "The top five titles that sold more than average in California stores, listed in descending order of the number of sales, are:\n1. Secrets of Silicon Valley\n2. But Is It User Friendly?\n3. Cooking with Computers: Surreptitious Balance Sheets",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_top_titles_above_avg_sales_by_state",
+              "arguments": {
+                "state": "CA"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+]

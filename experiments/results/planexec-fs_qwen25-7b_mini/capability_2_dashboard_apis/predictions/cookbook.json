@@ -1,0 +1,86 @@
+[
+  {
+    "uuid": "ec134bf7bda5-7b96d79bf163",
+    "domain": "cookbook",
+    "status": "success",
+    "error": "",
+    "duration_s": 10.460095958998863,
+    "llm_calls": 3,
+    "input_tokens": 4171,
+    "output_tokens": 83,
+    "executed_tool_calls": 1,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "Which ingredient appeared the least in recipes?",
+        "answer": "The ingredient that appeared the least in recipes is alfalfa, radish or clover sprouts.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_least_used_ingredient",
+              "arguments": {
+                "limit": 1
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "ec134bf7bda5-37692adc980c",
+    "domain": "cookbook",
+    "status": "success",
+    "error": "",
+    "duration_s": 24.765597707999405,
+    "llm_calls": 1,
+    "input_tokens": 6807,
+    "output_tokens": 157,
+    "executed_tool_calls": 0,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "Describe the ingredients in the recipe with the highest vitamin that helps vision in dim light.",
+        "answer": "To describe the ingredients in the recipe with the highest vitamin that helps vision in dim light, we need to find the recipe with the highest vitamin A content. Vitamin A is crucial for vision in low light conditions as it helps the eyes to adapt to dim light.\n\nLet's start by finding the recipe with the highest vitamin A content using the `get_recipe_highest_vitamin_c` function. However, since vitamin A is typically referred to as Vitamin A and not Vitamin C, we will use the `get_recipe_highest_vitamin_a` function instead.\n\nLet's call the `get_recipe_highest_vitamin_a` function to find the recipe with the highest vitamin A content.\n",
+        "sequence": {
+          "tool_call": []
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "ec134bf7bda5-0c489175f06e",
+    "domain": "cookbook",
+    "status": "success",
+    "error": "",
+    "duration_s": 3.5902064590009104,
+    "llm_calls": 3,
+    "input_tokens": 4179,
+    "output_tokens": 96,
+    "executed_tool_calls": 1,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "How many recipes can be made with canned dairy?",
+        "answer": "9 recipes can be made with canned dairy.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_recipe_count_by_category_and_servings",
+              "arguments": {
+                "category": "canned dairy",
+                "min_servings": 1
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+]

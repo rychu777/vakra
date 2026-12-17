@@ -1,0 +1,162 @@
+[
+  {
+    "uuid": "ee275d64dafc-33f72e8fc9c6",
+    "domain": "restaurant",
+    "status": "success",
+    "error": "",
+    "duration_s": 24.232717041999422,
+    "llm_calls": 6,
+    "input_tokens": 7911,
+    "output_tokens": 401,
+    "executed_tool_calls": 4,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 2,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "What is the name of the 24 hour diner at the most popular restaurant among the diners in San Francisco?",
+        "answer": "The tools did not return any information about the top reviewed restaurant in San Francisco or the location of a 24 hour diner.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_top_reviewed_restaurant_by_city",
+              "arguments": {
+                "city": "San Francisco"
+              }
+            },
+            {
+              "name": "get_top_reviewed_restaurant_by_city",
+              "arguments": {
+                "city": "San Francisco"
+              }
+            },
+            {
+              "name": "get_location_by_label",
+              "arguments": {
+                "label": "24 hour diner"
+              }
+            },
+            {
+              "name": "get_location_by_label",
+              "arguments": {
+                "label": "24 hour diner"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "ee275d64dafc-20d38e0c0e4c",
+    "domain": "restaurant",
+    "status": "success",
+    "error": "",
+    "duration_s": 20.23772983300114,
+    "llm_calls": 11,
+    "input_tokens": 16578,
+    "output_tokens": 779,
+    "executed_tool_calls": 6,
+    "failed_tool_calls": 2,
+    "repeated_tool_calls": 4,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "What is the name of the most popular restaurant serving Asian foods at the full address of the most popular restaurant among the diners?",
+        "answer": "The tools did not return any valid information to answer the question about the most popular restaurant serving Asian foods and its full address.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_top_rated_restaurant_by_food_type",
+              "arguments": {
+                "food_type": "Asian"
+              }
+            },
+            {
+              "name": "get_top_rated_restaurant_by_food_type",
+              "arguments": {
+                "food_type": "Asian"
+              }
+            },
+            {
+              "name": "get_location_by_label",
+              "arguments": {
+                "label": []
+              }
+            },
+            {
+              "name": "get_top_rated_restaurant_by_food_type",
+              "arguments": {
+                "food_type": "Asian"
+              }
+            },
+            {
+              "name": "get_top_rated_restaurant_by_food_type",
+              "arguments": {
+                "food_type": "Asian"
+              }
+            },
+            {
+              "name": "get_location_by_label",
+              "arguments": {
+                "label": []
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "ee275d64dafc-7891e942c72d",
+    "domain": "restaurant",
+    "status": "success",
+    "error": "",
+    "duration_s": 8.81395241700011,
+    "llm_calls": 6,
+    "input_tokens": 8095,
+    "output_tokens": 303,
+    "executed_tool_calls": 4,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 2,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "List all the streets where pizza-serving restaurants are found in the same city as the restaurant named \"Sanuki Restaurant\".",
+        "answer": "The tools did not return any streets where pizza-serving restaurants are found in the same city as the restaurant named \"Sanuki Restaurant\".",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_labels_by_street_city",
+              "arguments": {
+                "street_name": "Main Street",
+                "city": "Anytown",
+                "street_num": 123
+              }
+            },
+            {
+              "name": "get_labels_by_street_city",
+              "arguments": {
+                "city": "Anytown",
+                "street_name": "Main Street",
+                "street_num": 123
+              }
+            },
+            {
+              "name": "get_street_names_by_label",
+              "arguments": {
+                "label": "pizza-serving"
+              }
+            },
+            {
+              "name": "get_street_names_by_label",
+              "arguments": {
+                "label": "pizza-serving"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+]

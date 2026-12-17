@@ -1,0 +1,71 @@
+[
+  {
+    "uuid": "06e387dae8db-7705c9e06823",
+    "domain": "coinmarketcap",
+    "status": "error",
+    "error": "Agent timed out after 300.0 seconds",
+    "duration_s": 556.7688980839994,
+    "llm_calls": 4,
+    "input_tokens": 11978,
+    "output_tokens": 444,
+    "executed_tool_calls": 3,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "State the transaction date and the price when Bitcoin was bottomed?",
+        "answer": "",
+        "sequence": {
+          "tool_call": []
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "06e387dae8db-3cb54308a712",
+    "domain": "coinmarketcap",
+    "status": "error",
+    "error": "McpError Connection closed",
+    "duration_s": 142.65784495800108,
+    "llm_calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "executed_tool_calls": 1,
+    "failed_tool_calls": 1,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "Name the coin under the token category that gives the highest max profit.",
+        "answer": "",
+        "sequence": {
+          "tool_call": []
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "06e387dae8db-47681520e99f",
+    "domain": "coinmarketcap",
+    "status": "error",
+    "error": "ClosedResourceError ",
+    "duration_s": 0.016658374999678927,
+    "llm_calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "executed_tool_calls": 1,
+    "failed_tool_calls": 1,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "When did Bitcoin reach its highest price on 2013/4/29?",
+        "answer": "",
+        "sequence": {
+          "tool_call": []
+        }
+      }
+    ]
+  }
+]

@@ -1,0 +1,162 @@
+[
+  {
+    "uuid": "1960f609e439-e921d540a229",
+    "domain": "codebase_comments",
+    "status": "success",
+    "error": "",
+    "duration_s": 22.356405334000556,
+    "llm_calls": 5,
+    "input_tokens": 8922,
+    "output_tokens": 341,
+    "executed_tool_calls": 3,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "How many solution paths that needs to be compiled if user wants to implement it in \"https://github.com/jeffdik/tachy.git\"?",
+        "answer": "The number of solution paths that need to be compiled if the user wants to implement it in \"https://github.com/jeffdik/tachy.git\" is 12.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "select_data_equal_to",
+              "arguments": {
+                "data_label": "retrieved_Repo_1",
+                "key_name": "Repo_Url",
+                "value": "https://github.com/jeffdik/tachy.git"
+              }
+            },
+            {
+              "name": "select_data_equal_to",
+              "arguments": {
+                "data_label": "filtered_Repo_1",
+                "key_name": "Solution_WasCompiled",
+                "value": 0
+              }
+            },
+            {
+              "name": "compute_data_count",
+              "arguments": {
+                "data_label": "filtered_Repo_2",
+                "key_name": "Solution_Id",
+                "distinct": false
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "1960f609e439-383cd82ef82f",
+    "domain": "codebase_comments",
+    "status": "success",
+    "error": "",
+    "duration_s": 90.73772699999972,
+    "llm_calls": 7,
+    "input_tokens": 14905,
+    "output_tokens": 433,
+    "executed_tool_calls": 5,
+    "failed_tool_calls": 2,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "Please provide the path of solution of method whose tokenized name is html parser feed.",
+        "answer": "The path of the solution for the method whose tokenized name is \"html parser feed\" is wallerdev_htmlsharp\\HtmlSharp.sln.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "select_data_equal_to",
+              "arguments": {
+                "data_label": "retrieved_Solution_1",
+                "key_name": "Method_NameTokenized",
+                "value": "html parser feed"
+              }
+            },
+            {
+              "name": "select_data_equal_to",
+              "arguments": {
+                "data_label": "filtered_Solution_1",
+                "key_name": "Solution_SolutionId",
+                "value": 1
+              }
+            },
+            {
+              "name": "select_data_equal_to",
+              "arguments": {
+                "data_label": "filtered_Solution_1",
+                "key_name": "Method_SolutionId",
+                "value": 1
+              }
+            },
+            {
+              "name": "select_data_equal_to",
+              "arguments": {
+                "data_label": "filtered_Solution_2",
+                "key_name": "Solution_SolutionPath",
+                "value": "wallerdev_htmlsharp\\HtmlSharp.sln"
+              }
+            },
+            {
+              "name": "select_data_equal_to",
+              "arguments": {
+                "key_name": "Solution_Path",
+                "value": "wallerdev_htmlsharp\\HtmlSharp.sln",
+                "data_label": "filtered_Solution_2"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "1960f609e439-8816bd995ad2",
+    "domain": "codebase_comments",
+    "status": "success",
+    "error": "",
+    "duration_s": 146.84019950000038,
+    "llm_calls": 5,
+    "input_tokens": 9928,
+    "output_tokens": 343,
+    "executed_tool_calls": 3,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "Please provide the path of solution of method whose full comment is Feeds data into the parser.",
+        "answer": "The path of the solution for the method whose full comment is \"Feeds data into the parser\" is wallerdev_htmlsharp\\HtmlSharp.sln.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "select_data_equal_to",
+              "arguments": {
+                "data_label": "retrieved_Solution_1",
+                "key_name": "Method_FullComment",
+                "value": "Feeds data into the parser"
+              }
+            },
+            {
+              "name": "select_data_equal_to",
+              "arguments": {
+                "data_label": "filtered_Solution_1",
+                "key_name": "Solution_Id",
+                "value": 1
+              }
+            },
+            {
+              "name": "select_data_like",
+              "arguments": {
+                "key_name": "Solution_Path",
+                "value": "wallerdev_htmlsharp\\HtmlSharp.sln",
+                "data_label": "filtered_Solution_2"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+]

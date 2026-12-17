@@ -1,0 +1,91 @@
+[
+  {
+    "uuid": "5caddc4c49de-758137d3c22d",
+    "domain": "olympics",
+    "status": "success",
+    "error": "",
+    "duration_s": 20.379015667000203,
+    "llm_calls": 3,
+    "input_tokens": 7635,
+    "output_tokens": 81,
+    "executed_tool_calls": 1,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "How many persons participated in the Sapporo Olympics?",
+        "answer": "0 persons participated in the Sapporo Olympics.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_competitor_count_by_game",
+              "arguments": {
+                "games_name": "Sapporo"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "5caddc4c49de-c78300aebc05",
+    "domain": "olympics",
+    "status": "success",
+    "error": "",
+    "duration_s": 4.269728625000425,
+    "llm_calls": 3,
+    "input_tokens": 7732,
+    "output_tokens": 116,
+    "executed_tool_calls": 1,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "How many people have won the gold medal of the event \"Rowing Women's Coxed Eights\"?",
+        "answer": "0 people have won the gold medal in the event \"Rowing Women's Coxed Eights\".",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_medal_count_by_person_and_medal",
+              "arguments": {
+                "full_name": "",
+                "medal_name": "Gold"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "5caddc4c49de-b444be751ada",
+    "domain": "olympics",
+    "status": "success",
+    "error": "",
+    "duration_s": 6.365957457999684,
+    "llm_calls": 3,
+    "input_tokens": 7995,
+    "output_tokens": 184,
+    "executed_tool_calls": 1,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "Give the NOC code and region name of the heaviest competitor.",
+        "answer": "The NOC code and region name of the heaviest competitor are GUM for Guam.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_heaviest_person_noc_region",
+              "arguments": {}
+            }
+          ]
+        }
+      }
+    ]
+  }
+]

@@ -1,0 +1,92 @@
+[
+  {
+    "uuid": "6e317bcd6839-3f94df464aff",
+    "domain": "books",
+    "status": "success",
+    "error": "",
+    "duration_s": 23.58446604100027,
+    "llm_calls": 3,
+    "input_tokens": 8872,
+    "output_tokens": 115,
+    "executed_tool_calls": 1,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 1,
+        "query": "Provide the International Standard Book Number of the book The Mystery in the Rocky Mountains.",
+        "answer": "The International Standard Book Number (ISBN) of the book \"The Mystery in the Rocky Mountains\" is 710430023622.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_isbn13_by_title",
+              "arguments": {
+                "title": "The Mystery in the Rocky Mountains"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "6e317bcd6839-1d2c842fce22",
+    "domain": "books",
+    "status": "success",
+    "error": "",
+    "duration_s": 20.737929625000106,
+    "llm_calls": 3,
+    "input_tokens": 8565,
+    "output_tokens": 73,
+    "executed_tool_calls": 1,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 1,
+        "query": "How many books are in English?",
+        "answer": "There are 8911 books in English.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_count_by_language",
+              "arguments": {
+                "language_name": "English"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "6e317bcd6839-9c335d1ae7af",
+    "domain": "books",
+    "status": "success",
+    "error": "",
+    "duration_s": 19.68370383399997,
+    "llm_calls": 3,
+    "input_tokens": 7946,
+    "output_tokens": 80,
+    "executed_tool_calls": 1,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 1,
+        "query": "Name the streets in Dallas.",
+        "answer": "The streets in Dallas are Merrick Trail, Dryden Way, and Scott Court.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_street_names_by_city",
+              "arguments": {
+                "city": "Dallas"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+]

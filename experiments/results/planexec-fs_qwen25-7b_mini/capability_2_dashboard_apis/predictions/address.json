@@ -1,0 +1,89 @@
+[
+  {
+    "uuid": "d80c9bf910f1-ca95a39aae92",
+    "domain": "address",
+    "status": "success",
+    "error": "",
+    "duration_s": 24.546439333000308,
+    "llm_calls": 4,
+    "input_tokens": 9136,
+    "output_tokens": 192,
+    "executed_tool_calls": 2,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "Give at least five alias of cities with a postal point of post office.",
+        "answer": "The tools did not return any aliases for cities with a postal point of post office.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_distinct_aliases_city",
+              "arguments": {
+                "city": "post office"
+              }
+            },
+            {
+              "name": "get_distinct_aliases_city",
+              "arguments": {
+                "city": "Post Office, USA"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "d80c9bf910f1-5f3af5f2723f",
+    "domain": "address",
+    "status": "success",
+    "error": "",
+    "duration_s": 84.78002066600129,
+    "llm_calls": 2,
+    "input_tokens": 24041,
+    "output_tokens": 1086,
+    "executed_tool_calls": 0,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "What are the zip code for the Senate house?",
+        "answer": "It seems there might be some confusion. The term \"Senate house\" is not standard terminology. Could you please clarify if you are referring to a specific Senate district or a particular Senate representative? If you provide me with more details, I can help you find the relevant zip codes associated with that Senate representative.",
+        "sequence": {
+          "tool_call": []
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "d80c9bf910f1-192b4435980b",
+    "domain": "address",
+    "status": "success",
+    "error": "",
+    "duration_s": 20.932729167001526,
+    "llm_calls": 3,
+    "input_tokens": 8629,
+    "output_tokens": 61,
+    "executed_tool_calls": 1,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "Which city has the most bad aliases?",
+        "answer": "The city with the most bad aliases is New York.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_city_with_most_bad_aliases",
+              "arguments": {}
+            }
+          ]
+        }
+      }
+    ]
+  }
+]

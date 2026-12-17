@@ -1,0 +1,129 @@
+[
+  {
+    "uuid": "1f58b1e965af-49f2b72eddcb",
+    "domain": "cars",
+    "status": "success",
+    "error": "",
+    "duration_s": 11.387001332999716,
+    "llm_calls": 4,
+    "input_tokens": 4852,
+    "output_tokens": 229,
+    "executed_tool_calls": 2,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "What is the acceleration of the most expensive car?",
+        "answer": "The acceleration of the most expensive car is 11.0, as the most expensive car in the dataset has an acceleration of 11.0 seconds.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "compute_data_argmax",
+              "arguments": {
+                "data_label": "retrieved_data_1",
+                "key_name": "price_price",
+                "distinct": false
+              }
+            },
+            {
+              "name": "select_data_equal_to",
+              "arguments": {
+                "key_name": "data_acceleration",
+                "value": 11,
+                "data_label": "retrieved_data_1"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "1f58b1e965af-29698d7878a1",
+    "domain": "cars",
+    "status": "success",
+    "error": "",
+    "duration_s": 18.88762287499958,
+    "llm_calls": 6,
+    "input_tokens": 10035,
+    "output_tokens": 299,
+    "executed_tool_calls": 4,
+    "failed_tool_calls": 1,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "Show the origin country of Chevrolet Malibu.",
+        "answer": "The origin country of Chevrolet Malibu is USA.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "select_data_equal_to",
+              "arguments": {
+                "value": "chevrolet chevelle malibu",
+                "data_label": "retrieved_data_1",
+                "key_name": "data_car_name"
+              }
+            },
+            {
+              "name": "select_data_equal_to",
+              "arguments": {
+                "data_label": "filtered_data_1",
+                "key_name": "production_ID",
+                "value": 1
+              }
+            },
+            {
+              "name": "select_unique_values",
+              "arguments": {
+                "unique_array": "filtered_data_2.country_country"
+              }
+            },
+            {
+              "name": "select_unique_values",
+              "arguments": {
+                "unique_array": [
+                  "USA",
+                  "USA"
+                ]
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "1f58b1e965af-52e2e4ca86f7",
+    "domain": "cars",
+    "status": "success",
+    "error": "",
+    "duration_s": 8.243739625000671,
+    "llm_calls": 3,
+    "input_tokens": 3632,
+    "output_tokens": 146,
+    "executed_tool_calls": 1,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "Which country produced the car with the lowest mileage per gallon?",
+        "answer": "The car with the lowest mileage per gallon was produced in the USA. All cars in the dataset were produced in the USA, and the lowest mpg value found is 15.0, which corresponds to a car from 1970.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "compute_data_argmin",
+              "arguments": {
+                "data_label": "retrieved_data_1",
+                "key_name": "data_mpg",
+                "distinct": false
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+]

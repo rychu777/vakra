@@ -1,0 +1,130 @@
+[
+  {
+    "uuid": "a823e527d383-23fd05fe5b32",
+    "domain": "beer_factory",
+    "status": "success",
+    "error": "",
+    "duration_s": 24.999482667000848,
+    "llm_calls": 4,
+    "input_tokens": 9035,
+    "output_tokens": 230,
+    "executed_tool_calls": 2,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "How many Folsom customers prefer to pay with the credit card that is the most used in the purchase of non-alcoholic beer?",
+        "answer": "The tool results do not provide the specific preference of Folsom customers for paying with the most used credit card in purchasing non-alcoholic beer. We know that Visa is the most used credit card for non-alcoholic purchases, and there are 56 Visa cardholders in Folsom, but we don't have the preference data needed to answer the question.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_most_used_credit_card_type_for_non_alcoholic",
+              "arguments": {
+                "alcoholic": "FALSE"
+              }
+            },
+            {
+              "name": "get_customer_count_by_city_and_credit_card",
+              "arguments": {
+                "credit_card_type": "Visa",
+                "city": "Folsom"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "a823e527d383-7c2ee5389fba",
+    "domain": "beer_factory",
+    "status": "success",
+    "error": "",
+    "duration_s": 14.408178042000145,
+    "llm_calls": 6,
+    "input_tokens": 11126,
+    "output_tokens": 438,
+    "executed_tool_calls": 4,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "What is the percentage of 5 star ratings the worst rated beer brand's root beer get?",
+        "answer": "The percentage of 5 star ratings for the worst rated beer brand's root beer is not available, as \"WorstRatedBrand\" is not a valid brand name. However, for A&W, the percentage of 5 star ratings is 25.0%.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_brand_names_by_star_rating",
+              "arguments": {
+                "star_rating": 1,
+                "min_reviews": 50
+              }
+            },
+            {
+              "name": "get_brand_names_by_star_rating",
+              "arguments": {
+                "min_reviews": 0,
+                "star_rating": 1
+              }
+            },
+            {
+              "name": "get_percentage_five_star_ratings",
+              "arguments": {
+                "brand_name": "WorstRatedBrand"
+              }
+            },
+            {
+              "name": "get_percentage_five_star_ratings",
+              "arguments": {
+                "brand_name": "A&W"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "a823e527d383-b72eada8b597",
+    "domain": "beer_factory",
+    "status": "success",
+    "error": "",
+    "duration_s": 9.017878333001136,
+    "llm_calls": 5,
+    "input_tokens": 10150,
+    "output_tokens": 195,
+    "executed_tool_calls": 3,
+    "failed_tool_calls": 1,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "Which brand of root beer did the customer with the most reviews give the lowest rating?",
+        "answer": "The tools did not return any brand names for the customer Jayne Collins, who gave the lowest rating.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_top_reviewer",
+              "arguments": {}
+            },
+            {
+              "name": "get_brand_name_by_star_rating_review",
+              "arguments": {
+                "review": "Jayne Collins gave the lowest rating"
+              }
+            },
+            {
+              "name": "get_brand_name_by_star_rating_review",
+              "arguments": {
+                "review": "Jayne Collins gave the lowest rating",
+                "star_rating": 1
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+]

@@ -1,0 +1,32 @@
+[
+  {
+    "uuid": "bc9218680ed5-ab9bda7739da",
+    "domain": "student_loan",
+    "status": "success",
+    "error": "",
+    "duration_s": 15.85842091700033,
+    "llm_calls": 3,
+    "input_tokens": 6618,
+    "output_tokens": 75,
+    "executed_tool_calls": 1,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "How many male stuents do not have payment due?",
+        "answer": "There are 0 male students who do not have payment due.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_count_no_payment_due_males",
+              "arguments": {
+                "bool_value": "True"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+]

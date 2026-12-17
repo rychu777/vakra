@@ -1,0 +1,161 @@
+[
+  {
+    "uuid": "a823e527d383-f4a2dc08d857",
+    "domain": "beer_factory",
+    "status": "success",
+    "error": "",
+    "duration_s": 17.59899870800018,
+    "llm_calls": 4,
+    "input_tokens": 6236,
+    "output_tokens": 225,
+    "executed_tool_calls": 2,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "For the customer who leaves the review content of \"Tastes like Australia.\", when was his/her first purchase date?",
+        "answer": "The customer who left the review content of \"Tastes like Australia.\" has a first purchase date of 2012-08-22.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "select_data_equal_to",
+              "arguments": {
+                "value": "Tastes like Australia.",
+                "data_label": "retrieved_customers_1",
+                "key_name": "rootbeerreview_Review"
+              }
+            },
+            {
+              "name": "compute_data_min",
+              "arguments": {
+                "data_label": "filtered_customers_1",
+                "key_name": "customers_FirstPurchaseDate"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "a823e527d383-5e423eff390e",
+    "domain": "beer_factory",
+    "status": "success",
+    "error": "",
+    "duration_s": 53.92877262500042,
+    "llm_calls": 8,
+    "input_tokens": 31740,
+    "output_tokens": 594,
+    "executed_tool_calls": 6,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 1,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "How many sweet bottled root beers that do not contain cane sugar were purchased in 2015 through the selling company located in Sac State American River Courtyard?",
+        "answer": "Based on the provided data, there were no sweet bottled root beers that do not contain cane sugar and were purchased in 2015 through the selling company located in Sac State American River Courtyard.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "select_data_equal_to",
+              "arguments": {
+                "data_label": "retrieved_rootbeer_1",
+                "key_name": "rootbeerbrand_CaneSugar",
+                "value": "FALSE"
+              }
+            },
+            {
+              "name": "select_data_equal_to",
+              "arguments": {
+                "data_label": "filtered_rootbeer_1",
+                "key_name": "rootbeer_ContainerType",
+                "value": "Bottle"
+              }
+            },
+            {
+              "name": "select_data_equal_to",
+              "arguments": {
+                "data_label": "filtered_rootbeer_2",
+                "key_name": "rootbeerbrand_BreweryName",
+                "value": "A&W"
+              }
+            },
+            {
+              "name": "select_data_equal_to",
+              "arguments": {
+                "data_label": "filtered_rootbeer_2",
+                "key_name": "rootbeerbrand_BreweryName",
+                "value": "A&W"
+              }
+            },
+            {
+              "name": "select_data_equal_to",
+              "arguments": {
+                "data_label": "filtered_rootbeer_4",
+                "key_name": "rootbeer_PurchaseDate",
+                "value": "2015"
+              }
+            },
+            {
+              "name": "compute_data_count",
+              "arguments": {
+                "data_label": "filtered_rootbeer_4",
+                "key_name": "rootbeer_RootBeerID",
+                "distinct": false
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "a823e527d383-35ef403b9e7e",
+    "domain": "beer_factory",
+    "status": "success",
+    "error": "",
+    "duration_s": 34.23288279100052,
+    "llm_calls": 5,
+    "input_tokens": 15186,
+    "output_tokens": 334,
+    "executed_tool_calls": 3,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "How many stars did Urijah Faber rate for Frostie?",
+        "answer": "Urijah Faber rated Frostie (BrandID 10014) with 1 star.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "select_data_equal_to",
+              "arguments": {
+                "data_label": "retrieved_customers_1",
+                "key_name": "rootbeerreview_CustomerID",
+                "value": 101811
+              }
+            },
+            {
+              "name": "select_data_equal_to",
+              "arguments": {
+                "data_label": "filtered_customers_1",
+                "key_name": "rootbeerreview_BrandID",
+                "value": 10014
+              }
+            },
+            {
+              "name": "compute_data_count",
+              "arguments": {
+                "distinct": false,
+                "data_label": "filtered_customers_2",
+                "key_name": "rootbeerreview_StarRating"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+]

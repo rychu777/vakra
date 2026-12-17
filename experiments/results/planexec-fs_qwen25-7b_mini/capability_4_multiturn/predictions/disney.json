@@ -1,0 +1,106 @@
+[
+  {
+    "uuid": "34a533dfd727-7418bb03cda8",
+    "domain": "disney",
+    "status": "success",
+    "error": "",
+    "duration_s": 19.081732333999753,
+    "llm_calls": 4,
+    "input_tokens": 7473,
+    "output_tokens": 131,
+    "executed_tool_calls": 2,
+    "failed_tool_calls": 1,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 1,
+        "query": "What is the name of the song from the movie he directed?",
+        "answer": "The tools did not return the information about the name of the song from the movie directed by Ben Sharpsteen.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_movie_count_by_director_genre",
+              "arguments": {
+                "director": "Ben Sharpsteen"
+              }
+            },
+            {
+              "name": "get_movie_count_by_director_genre",
+              "arguments": {
+                "director": "Ben Sharpsteen",
+                "genre": "science fiction"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "34a533dfd727-261300466694",
+    "domain": "disney",
+    "status": "success",
+    "error": "",
+    "duration_s": 9.20171633300015,
+    "llm_calls": 5,
+    "input_tokens": 7837,
+    "output_tokens": 357,
+    "executed_tool_calls": 2,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 1,
+        "query": "What is the name of the song from the movie he directed?",
+        "answer": "The tools did not return any information about a song from a movie directed by Ben Sharpsteen.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_movie_count_by_director_genre",
+              "arguments": {
+                "director": "Ben Sharpsteen",
+                "genre": "High Fantasy"
+              }
+            },
+            {
+              "name": "get_movies_by_song",
+              "arguments": {
+                "song": "For All We Know"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "34a533dfd727-311f5aa94c3b",
+    "domain": "disney",
+    "status": "success",
+    "error": "",
+    "duration_s": 3.347640500000125,
+    "llm_calls": 3,
+    "input_tokens": 6902,
+    "output_tokens": 77,
+    "executed_tool_calls": 1,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 1,
+        "query": "Who voiced the villain in \"The Rescuers\"?",
+        "answer": "The villain in \"The Rescuers\" is Madame Medusa.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_villain_by_movie",
+              "arguments": {
+                "movie_title": "The Rescuers"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+]

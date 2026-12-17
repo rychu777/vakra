@@ -1,0 +1,169 @@
+[
+  {
+    "uuid": "3e2b8f7655a2-0b36c536007b",
+    "domain": "trains",
+    "status": "success",
+    "error": "",
+    "duration_s": 13.664914458000567,
+    "llm_calls": 4,
+    "input_tokens": 4198,
+    "output_tokens": 235,
+    "executed_tool_calls": 2,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "Among the trains that have 2 or less cars, how many of them have more than 2 long cars?",
+        "answer": "Based on the given information, there is 1 train that has 2 or less cars and more than 2 long cars in the west direction.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_count_trains_by_direction_and_min_cars",
+              "arguments": {
+                "min_cars": 2,
+                "direction": "west"
+              }
+            },
+            {
+              "name": "get_count_trains_with_long_cars_in_direction",
+              "arguments": {
+                "long_cars_num": 2,
+                "car_length": "long",
+                "direction": "west"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "3e2b8f7655a2-7f9b18355145",
+    "domain": "trains",
+    "status": "success",
+    "error": "",
+    "duration_s": 18.095761292001043,
+    "llm_calls": 9,
+    "input_tokens": 10681,
+    "output_tokens": 544,
+    "executed_tool_calls": 5,
+    "failed_tool_calls": 2,
+    "repeated_tool_calls": 1,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "Among the trains that run in the same direction as the train with an ellipse-shaped car, how many of them have at least one car in a non-regular shape?",
+        "answer": "The tools did not return the information needed to determine how many trains running in the same direction as the train with an ellipse-shaped car have at least one car in a non-regular shape.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_direction_by_shape",
+              "arguments": {
+                "shape": "ellipse"
+              }
+            },
+            {
+              "name": "get_count_trains_direction_wheels_roof",
+              "arguments": {
+                "direction": "east",
+                "wheels": "any",
+                "roof": "non-regular"
+              }
+            },
+            {
+              "name": "get_count_trains_direction_wheels_roof",
+              "arguments": {
+                "direction": "east",
+                "roof": "non-regular"
+              }
+            },
+            {
+              "name": "get_direction_by_shape",
+              "arguments": {
+                "shape": "ellipse"
+              }
+            },
+            {
+              "name": "get_percentage_trains_by_direction_and_shapes",
+              "arguments": {
+                "direction": "east",
+                "shape1": "non-regular",
+                "shape2": "any"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "3e2b8f7655a2-fd3fc1e5be0f",
+    "domain": "trains",
+    "status": "success",
+    "error": "",
+    "duration_s": 19.280713791999005,
+    "llm_calls": 9,
+    "input_tokens": 11615,
+    "output_tokens": 570,
+    "executed_tool_calls": 6,
+    "failed_tool_calls": 5,
+    "repeated_tool_calls": 2,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "Among the trains that have 2 or less cars, how many trains have no more than one car with an open roof?",
+        "answer": "The information required to answer the question about the number of trains with 2 or less cars and no more than one car with an open roof could not be retrieved due to validation errors in the tool calls.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_count_trains_direction_roof_car_count",
+              "arguments": {
+                "direction": "any",
+                "car_count": 2
+              }
+            },
+            {
+              "name": "get_count_trains_direction_roof_car_count",
+              "arguments": {
+                "car_count": 2,
+                "direction": "any",
+                "roof": "open"
+              }
+            },
+            {
+              "name": "get_count_trains_direction_wheels_roof",
+              "arguments": {
+                "direction": "any",
+                "wheels": "any",
+                "roof": "open"
+              }
+            },
+            {
+              "name": "get_count_trains_direction_wheels_roof",
+              "arguments": {
+                "direction": "any",
+                "roof": "open"
+              }
+            },
+            {
+              "name": "get_count_trains_direction_wheels_roof",
+              "arguments": {
+                "direction": "any",
+                "wheels": "any",
+                "roof": "open"
+              }
+            },
+            {
+              "name": "get_count_trains_direction_wheels_roof",
+              "arguments": {
+                "direction": "any",
+                "roof": "open"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+]

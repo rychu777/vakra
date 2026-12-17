@@ -1,0 +1,95 @@
+[
+  {
+    "uuid": "6d05804bb8d7-f2dd3dd1eb8c",
+    "domain": "european_football_1",
+    "status": "success",
+    "error": "",
+    "duration_s": 12.510654915999112,
+    "llm_calls": 3,
+    "input_tokens": 4659,
+    "output_tokens": 139,
+    "executed_tool_calls": 1,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "How many matches were played in the Scottish Premiership division from 2006 to 2008?",
+        "answer": "684 matches were played in the Scottish Premiership division from 2006 to 2008.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_match_count_by_division_and_season_range",
+              "arguments": {
+                "start_season": 2006,
+                "end_season": 2008,
+                "division_name": "Scottish Premiership"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "6d05804bb8d7-b8cb16b7a958",
+    "domain": "european_football_1",
+    "status": "success",
+    "error": "",
+    "duration_s": 3.4679233330007264,
+    "llm_calls": 3,
+    "input_tokens": 4590,
+    "output_tokens": 91,
+    "executed_tool_calls": 1,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "Please provide the names of any three away teams that competed in the Italian divisions.",
+        "answer": "The names of three away teams that competed in the Italian divisions are Torino, Roma, and Napoli.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_away_teams_country",
+              "arguments": {
+                "country": "Italy"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "6d05804bb8d7-32e00daf7f64",
+    "domain": "european_football_1",
+    "status": "success",
+    "error": "",
+    "duration_s": 3.745162832999995,
+    "llm_calls": 3,
+    "input_tokens": 4614,
+    "output_tokens": 117,
+    "executed_tool_calls": 1,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "In how many matches in the Seria A division did both teams have equal goals?",
+        "answer": "In the Seria A division, there were 1593 matches in which both teams had equal goals.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_count_matches_result_division",
+              "arguments": {
+                "division_name": "Seria A",
+                "ftr": "D"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+]

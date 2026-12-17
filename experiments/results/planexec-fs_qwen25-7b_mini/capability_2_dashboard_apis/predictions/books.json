@@ -1,0 +1,90 @@
+[
+  {
+    "uuid": "6e317bcd6839-c5cbdde7e420",
+    "domain": "books",
+    "status": "success",
+    "error": "",
+    "duration_s": 18.021737667000707,
+    "llm_calls": 3,
+    "input_tokens": 7540,
+    "output_tokens": 77,
+    "executed_tool_calls": 1,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "Which customer has made the most orders? Show his/her full name.",
+        "answer": "The customer who has made the most orders is Ruttger Royce.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_most_frequent_customer",
+              "arguments": {}
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "6e317bcd6839-b2279805b2a9",
+    "domain": "books",
+    "status": "success",
+    "error": "",
+    "duration_s": 17.96899541699895,
+    "llm_calls": 3,
+    "input_tokens": 7427,
+    "output_tokens": 87,
+    "executed_tool_calls": 1,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "Other than zero, what is the lowest price paid by a customer for an order?",
+        "answer": "The lowest price paid by a customer for an order, other than zero, is $0.01.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_min_price_excluding",
+              "arguments": {
+                "excluded_price": 0
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "6e317bcd6839-e2198b9941eb",
+    "domain": "books",
+    "status": "success",
+    "error": "",
+    "duration_s": 17.795222708999063,
+    "llm_calls": 3,
+    "input_tokens": 7347,
+    "output_tokens": 76,
+    "executed_tool_calls": 1,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "How many customers use a Yahoo! Mail e-mail address?",
+        "answer": "5 customers use a Yahoo! Mail e-mail address.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_count_by_email_suffix",
+              "arguments": {
+                "email_suffix": "yahoo.com"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+]

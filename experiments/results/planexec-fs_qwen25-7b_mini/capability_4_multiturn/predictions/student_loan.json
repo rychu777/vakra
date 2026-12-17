@@ -1,0 +1,94 @@
+[
+  {
+    "uuid": "bc9218680ed5-3524d4ca091f",
+    "domain": "student_loan",
+    "status": "success",
+    "error": "",
+    "duration_s": 18.30890141599957,
+    "llm_calls": 3,
+    "input_tokens": 7153,
+    "output_tokens": 80,
+    "executed_tool_calls": 1,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 1,
+        "query": "Count the number of male students who belong to foreign legion.",
+        "answer": "The number of male students who belong to the foreign legion is 16.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_male_enlist_count",
+              "arguments": {
+                "organ": "foreign_legion"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "bc9218680ed5-e37bdefcb7fc",
+    "domain": "student_loan",
+    "status": "success",
+    "error": "",
+    "duration_s": 20.53105720900021,
+    "llm_calls": 3,
+    "input_tokens": 7589,
+    "output_tokens": 149,
+    "executed_tool_calls": 1,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 1,
+        "query": "List any ten male students who enlisted for foreign legion.",
+        "answer": "The ten male students who enlisted for the foreign legion are: student977, student875, student708, student684, student681, student678, student633, student618, student548, and student531.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_male_students_in_organization",
+              "arguments": {
+                "organ": "foreign_legion",
+                "limit": 10
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "bc9218680ed5-ef00777db2a1",
+    "domain": "student_loan",
+    "status": "success",
+    "error": "",
+    "duration_s": 23.339046207998763,
+    "llm_calls": 3,
+    "input_tokens": 9065,
+    "output_tokens": 108,
+    "executed_tool_calls": 1,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 2,
+        "query": "Count the number of students from UCSD enlisted in the peace corps.",
+        "answer": "The number of students from UCSD enlisted in the peace corps is 5.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_count_names_by_organ_and_school",
+              "arguments": {
+                "organ": "peace_corps",
+                "school": "ucsd"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+]

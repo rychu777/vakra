@@ -1,0 +1,95 @@
+[
+  {
+    "uuid": "4bbb5c2b3439-e9947e08c636",
+    "domain": "sales_in_weather",
+    "status": "success",
+    "error": "",
+    "duration_s": 24.556528375000198,
+    "llm_calls": 3,
+    "input_tokens": 9776,
+    "output_tokens": 119,
+    "executed_tool_calls": 1,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 1,
+        "query": "Give the average temperature of station no.20 on 2014/10/17.",
+        "answer": "The average temperature of station no.20 on 2014/10/17 was 75\u00b0F.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_average_temperature",
+              "arguments": {
+                "date": "2014-10-17",
+                "station_nbr": 20
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "4bbb5c2b3439-2496475337e7",
+    "domain": "sales_in_weather",
+    "status": "success",
+    "error": "",
+    "duration_s": 11.5957302909992,
+    "llm_calls": 3,
+    "input_tokens": 9835,
+    "output_tokens": 138,
+    "executed_tool_calls": 1,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 1,
+        "query": "Give the station pressure status recorded by the weather station which contained no.12 store on 2012/5/15.",
+        "answer": "The station pressure recorded by the weather station containing no.12 store on 2012/5/15 was 29.93 inches of mercury.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_stnpressure_by_store_date",
+              "arguments": {
+                "date": "2012-05-15",
+                "store_nbr": 12
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "4bbb5c2b3439-41a744f7beef",
+    "domain": "sales_in_weather",
+    "status": "success",
+    "error": "",
+    "duration_s": 11.824195625000357,
+    "llm_calls": 3,
+    "input_tokens": 9947,
+    "output_tokens": 150,
+    "executed_tool_calls": 1,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 1,
+        "query": "Provide the sunrise time recorded by the home weather station of store no.30 on 2014/2/21.",
+        "answer": "The sunrise time recorded by the home weather station of store no.30 on 2014/02/21 was 06:40:00.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_sunrise_by_store_date",
+              "arguments": {
+                "date": "2014-02-21",
+                "store_nbr": 30
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+]

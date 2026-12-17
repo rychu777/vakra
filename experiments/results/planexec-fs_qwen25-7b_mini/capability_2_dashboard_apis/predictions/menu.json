@@ -1,0 +1,106 @@
+[
+  {
+    "uuid": "398991009da1-22c9e4e734a2",
+    "domain": "menu",
+    "status": "success",
+    "error": "",
+    "duration_s": 66.91064370800086,
+    "llm_calls": 3,
+    "input_tokens": 26622,
+    "output_tokens": 1143,
+    "executed_tool_calls": 1,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "Provide the numbers of the menu item which includes Fresh lobsters in every style and location where that dish was used on a menu.",
+        "answer": "The menu items that include \"Fresh lobsters in every style\" are found on the following menus:\n\n- Menu ID: 12882\n- Menu ID: 13000\n- Menu ID: 23241\n- Menu ID: 23218\n\nIf you need more specific information about the location or any other details related to these menus, please let me know!",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_menu_ids_by_dish_name",
+              "arguments": {
+                "dish_name": "Fresh lobsters in every style"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "398991009da1-8e2603e25d00",
+    "domain": "menu",
+    "status": "success",
+    "error": "",
+    "duration_s": 9.49481145900063,
+    "llm_calls": 4,
+    "input_tokens": 7055,
+    "output_tokens": 260,
+    "executed_tool_calls": 2,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 1,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "State the full height and width for menu called \"El Fuerte Del Palmar\".",
+        "answer": "The full height for the menu \"El Fuerte Del Palmar\" is 5027 units, and the full width is 3709 units.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_dimensions_by_menu_name",
+              "arguments": {
+                "name": "El Fuerte Del Palmar"
+              }
+            },
+            {
+              "name": "get_dimensions_by_menu_name",
+              "arguments": {
+                "name": "El Fuerte Del Palmar"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "398991009da1-fe5d1d3752d8",
+    "domain": "menu",
+    "status": "success",
+    "error": "",
+    "duration_s": 8.701226958999541,
+    "llm_calls": 4,
+    "input_tokens": 7333,
+    "output_tokens": 275,
+    "executed_tool_calls": 2,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 1,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "What dishes made their first and last appearances in 1855 and 1900, respectively?",
+        "answer": "The dishes that made their first appearance in 1855 and their last appearance in 1900 are: Irroy, Pumpkin Pie, Manzanilla Sherry, and Roast Chicken.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_dish_names_by_appearance_years",
+              "arguments": {
+                "first_appeared": 1855,
+                "last_appeared": 1900
+              }
+            },
+            {
+              "name": "get_dish_names_by_appearance_years",
+              "arguments": {
+                "last_appeared": 1900,
+                "first_appeared": 1855
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+]

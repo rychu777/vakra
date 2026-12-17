@@ -1,0 +1,105 @@
+[
+  {
+    "uuid": "55b7e50368aa-1abaccb8bed3",
+    "domain": "mondial_geo",
+    "status": "success",
+    "error": "",
+    "duration_s": 61.89576641699932,
+    "llm_calls": 2,
+    "input_tokens": 31147,
+    "output_tokens": 56,
+    "executed_tool_calls": 1,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "Which country has the city of 114339 in population? Give the full name of the country.",
+        "answer": "It seems there was an issue with the city name provided. Could you please provide the correct name of the city you are interested in?",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_country_of_city",
+              "arguments": {
+                "city_name": "114339"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "55b7e50368aa-e27e0eb36227",
+    "domain": "mondial_geo",
+    "status": "success",
+    "error": "",
+    "duration_s": 21.43118137499914,
+    "llm_calls": 3,
+    "input_tokens": 7900,
+    "output_tokens": 123,
+    "executed_tool_calls": 1,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "Among the countries whose agriculture takes up more than 40% of its GDP, how many of them have less than 2 mountains?",
+        "answer": "The tool did not return the number of countries that have less than 2 mountains among those whose agriculture takes up more than 40% of its GDP, so I cannot provide that specific information.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_count_countries_by_agriculture_area",
+              "arguments": {
+                "area": 2,
+                "agriculture": 40
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "55b7e50368aa-5c4e15cce986",
+    "domain": "mondial_geo",
+    "status": "success",
+    "error": "",
+    "duration_s": 24.229592084000615,
+    "llm_calls": 6,
+    "input_tokens": 8944,
+    "output_tokens": 317,
+    "executed_tool_calls": 3,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "Name the river of which Lorraine is on. Please name the mountains where to source flow from?",
+        "answer": "The tools did not return any rivers or mountain information for Lorraine.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_river_details_by_city",
+              "arguments": {
+                "city_name": "Lorraine"
+              }
+            },
+            {
+              "name": "get_river_details_by_city",
+              "arguments": {
+                "city_name": "Lorraine, France"
+              }
+            },
+            {
+              "name": "get_mountain_info_by_river_source",
+              "arguments": {
+                "river_name": "None"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+]

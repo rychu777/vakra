@@ -1,0 +1,145 @@
+[
+  {
+    "uuid": "2ffd766bcf59-e4e5a51eef89",
+    "domain": "world_development_indicators",
+    "status": "success",
+    "error": "",
+    "duration_s": 52.54745679199914,
+    "llm_calls": 7,
+    "input_tokens": 13317,
+    "output_tokens": 606,
+    "executed_tool_calls": 5,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 2,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "In the country that has the highest population in its largest city for 19 consecutive years starting from 1960, how many female out-of-school children of primary school age are there in the country with the highest number of female out-of-school children of primary school age in Sub-Saharan Africa? Indicate the year when it was recorded.",
+        "answer": "The tools did not return any information about the country with the highest number of female out-of-school children of primary school age in Sub-Saharan Africa for the year 1978 or any other year.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_country_region_by_indicator_year_range",
+              "arguments": {
+                "min_year": 1960,
+                "max_year": 1978,
+                "indicator_name": "Population in largest city"
+              }
+            },
+            {
+              "name": "get_distinct_country_codes_by_year_region_value_indicator",
+              "arguments": {
+                "year": 1978,
+                "region": "Sub-Saharan Africa",
+                "min_value": 0,
+                "indicator_name": "Out-of-school children of primary school age, female"
+              }
+            },
+            {
+              "name": "get_distinct_country_codes_by_year_region_value_indicator",
+              "arguments": {
+                "indicator_name": "Out-of-school children of primary school age, female",
+                "min_value": 0,
+                "region": "Sub-Saharan Africa",
+                "year": 1978
+              }
+            },
+            {
+              "name": "get_max_indicator_value_by_region",
+              "arguments": {
+                "indicator_name": "Out-of-school children of primary school age, female",
+                "region": "Sub-Saharan Africa"
+              }
+            },
+            {
+              "name": "get_max_indicator_value_by_region",
+              "arguments": {
+                "region": "Sub-Saharan Africa",
+                "indicator_name": "Out-of-school children of primary school age, female"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "2ffd766bcf59-051d58ce3292",
+    "domain": "world_development_indicators",
+    "status": "success",
+    "error": "",
+    "duration_s": 31.559870375000173,
+    "llm_calls": 5,
+    "input_tokens": 10695,
+    "output_tokens": 341,
+    "executed_tool_calls": 3,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 1,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "Which indicator name uses the agregation method for the indicator whose value is 133 in 1960 for the Arab World and has the lowest value?",
+        "answer": "The aggregation method for the indicator whose value is 133 in 1960 for the Arab World is Weighted average. However, the minimum value for this indicator in the Arab World could not be determined from the available data.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_aggregation_method_by_country_value_year",
+              "arguments": {
+                "short_name": "Arab World",
+                "value": 133,
+                "year": 1960
+              }
+            },
+            {
+              "name": "get_min_indicator_value_by_group",
+              "arguments": {
+                "other_groups": "Arab World",
+                "indicator_name": "Weighted average"
+              }
+            },
+            {
+              "name": "get_min_indicator_value_by_group",
+              "arguments": {
+                "indicator_name": "Weighted average",
+                "other_groups": "Arab World"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "2ffd766bcf59-61656618891c",
+    "domain": "world_development_indicators",
+    "status": "success",
+    "error": "",
+    "duration_s": 25.822860333999415,
+    "llm_calls": 3,
+    "input_tokens": 9300,
+    "output_tokens": 180,
+    "executed_tool_calls": 1,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "What is the average value of Adjusted net enrolment rate, primary, both sexes (%) indicator in Algeria from 1975 to 1980?",
+        "answer": "The average value of the Adjusted net enrolment rate, primary, both sexes (%) indicator in Algeria from 1975 to 1980 is 77.0%.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_avg_indicator_value",
+              "arguments": {
+                "min_year": 1975,
+                "max_year": 1980,
+                "indicator_name": "Adjusted net enrolment rate, primary, both sexes (%)",
+                "country_name": "Algeria"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+]

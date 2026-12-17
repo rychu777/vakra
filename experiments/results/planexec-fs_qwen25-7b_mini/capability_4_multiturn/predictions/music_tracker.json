@@ -1,0 +1,94 @@
+[
+  {
+    "uuid": "afabd538bbfe-d703d998e015",
+    "domain": "music_tracker",
+    "status": "success",
+    "error": "",
+    "duration_s": 11.947153625000283,
+    "llm_calls": 3,
+    "input_tokens": 4678,
+    "output_tokens": 93,
+    "executed_tool_calls": 1,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 1,
+        "query": "In 1980, how many singles were released by sugar daddy?",
+        "answer": "In 1980, Sugar Daddy released 127 singles.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_total_snatched_by_artist_year",
+              "arguments": {
+                "artist": "sugar daddy",
+                "group_year": 1980
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "afabd538bbfe-3857caaf91fe",
+    "domain": "music_tracker",
+    "status": "success",
+    "error": "",
+    "duration_s": 6.870042625001588,
+    "llm_calls": 3,
+    "input_tokens": 5632,
+    "output_tokens": 85,
+    "executed_tool_calls": 1,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 1,
+        "query": "How many tags does the release \"city funk\" have\uff1f",
+        "answer": "The release \"city funk\" has 3 tags: \"1980s\", \"funk\", and \"disco\".",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_tags_by_group_name",
+              "arguments": {
+                "group_name": "city funk"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "afabd538bbfe-f5406f8b20a1",
+    "domain": "music_tracker",
+    "status": "success",
+    "error": "",
+    "duration_s": 6.987986959000409,
+    "llm_calls": 3,
+    "input_tokens": 5020,
+    "output_tokens": 123,
+    "executed_tool_calls": 1,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "Please list the titles of all the releases with the tag \"1980s\".",
+        "answer": "The provided results do not contain any information about music releases with the tag \"1980s\". The documents are related to the 1980s recession, home computers, and American popular music, but do not list any specific music titles from that decade.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "query_music_tracker",
+              "arguments": {
+                "question": "1980s",
+                "n_results": 10
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+]

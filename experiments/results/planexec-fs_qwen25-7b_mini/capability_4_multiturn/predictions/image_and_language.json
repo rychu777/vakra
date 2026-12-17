@@ -1,0 +1,94 @@
+[
+  {
+    "uuid": "3608e5ae1d0e-a19033ba664f",
+    "domain": "image_and_language",
+    "status": "success",
+    "error": "",
+    "duration_s": 23.31553120799981,
+    "llm_calls": 3,
+    "input_tokens": 8188,
+    "output_tokens": 96,
+    "executed_tool_calls": 1,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 1,
+        "query": "How many images have at least one object sample in the class of \"man\"?",
+        "answer": "29084 images have at least one object sample in the class of \"man\".",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_count_images_with_object_class",
+              "arguments": {
+                "obj_class": "man"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "3608e5ae1d0e-19a0c077149b",
+    "domain": "image_and_language",
+    "status": "success",
+    "error": "",
+    "duration_s": 4.527442915999927,
+    "llm_calls": 3,
+    "input_tokens": 8588,
+    "output_tokens": 93,
+    "executed_tool_calls": 1,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 2,
+        "query": "Which image has the highest number of \"white\" class attributes?",
+        "answer": "Image no. 151 has the highest number of \"white\" class attributes.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_image_with_most_attribute_classes",
+              "arguments": {
+                "attributes": [
+                  "white"
+                ]
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "3608e5ae1d0e-aaca96fdd6cb",
+    "domain": "image_and_language",
+    "status": "success",
+    "error": "",
+    "duration_s": 4.969161000000895,
+    "llm_calls": 3,
+    "input_tokens": 8560,
+    "output_tokens": 88,
+    "executed_tool_calls": 1,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 2,
+        "query": "How many images have at least 5 \"black\" classes?",
+        "answer": "1603 images have at least 5 \"black\" classes.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_count_images_with_object_class",
+              "arguments": {
+                "obj_class": "black"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+]

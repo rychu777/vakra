@@ -1,0 +1,164 @@
+[
+  {
+    "uuid": "afabd538bbfe-68205e5467ea",
+    "domain": "music_tracker",
+    "status": "success",
+    "error": "",
+    "duration_s": 16.29350650000015,
+    "llm_calls": 5,
+    "input_tokens": 5121,
+    "output_tokens": 278,
+    "executed_tool_calls": 3,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "Among the releases that were released in 2000, how many of them were released as an album and tagged with the same tag as the live album that has the highest number of downloads?",
+        "answer": "Based on the provided information, there were 0 releases in 2000 that were albums, tagged with the \"pop\" tag, and released by the artist \"pitbull\".",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_top_tag_by_release_type",
+              "arguments": {
+                "release_type": "live album"
+              }
+            },
+            {
+              "name": "get_top_artist_by_tag_release",
+              "arguments": {
+                "tag": "pop",
+                "release_type": "album"
+              }
+            },
+            {
+              "name": "get_torrent_count",
+              "arguments": {
+                "release_type": "album",
+                "start_year": 2000,
+                "artist": "pitbull",
+                "end_year": 2000
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "afabd538bbfe-f3fe933d379d",
+    "domain": "music_tracker",
+    "status": "success",
+    "error": "",
+    "duration_s": 7.224986541001272,
+    "llm_calls": 5,
+    "input_tokens": 5146,
+    "output_tokens": 233,
+    "executed_tool_calls": 3,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "Among id from 10 to 50, which artist tagged with the same tags as the release \"sugarhill gang\" has the most downloads?",
+        "answer": "No artist with tags \"rapcore, nu.metal\" was found among the ids from 10 to 50.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_tags_by_torrent_id",
+              "arguments": {
+                "torrent_id": 12345
+              }
+            },
+            {
+              "name": "get_artist_by_tag_id_range",
+              "arguments": {
+                "id_min": 10,
+                "id_max": 50,
+                "tag": "rapcore,nu.metal"
+              }
+            },
+            {
+              "name": "get_artist_by_tag_id_range",
+              "arguments": {
+                "id_min": 10,
+                "tag": "rapcore, nu.metal",
+                "id_max": 50
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "afabd538bbfe-0a630688ceb2",
+    "domain": "music_tracker",
+    "status": "success",
+    "error": "",
+    "duration_s": 18.956519750001462,
+    "llm_calls": 10,
+    "input_tokens": 9059,
+    "output_tokens": 615,
+    "executed_tool_calls": 7,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 2,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "How many releases by the artist Michael Jackson are tagged with the same tag as the live album that has the highest number of downloads?",
+        "answer": "The tools did not return any relevant information to answer the question.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_top_tag_artist_by_release_type",
+              "arguments": {
+                "release_type": "live"
+              }
+            },
+            {
+              "name": "get_top_tag_artist_by_release_type",
+              "arguments": {
+                "release_type": "live"
+              }
+            },
+            {
+              "name": "get_top_group_name_by_tag",
+              "arguments": {
+                "tag": ""
+              }
+            },
+            {
+              "name": "get_group_names_by_tag_release_type",
+              "arguments": {
+                "release_type": "live",
+                "tag": ""
+              }
+            },
+            {
+              "name": "get_group_names_by_tag_release_type",
+              "arguments": {
+                "release_type": "live",
+                "tag": ""
+              }
+            },
+            {
+              "name": "get_top_artist_by_tag_release",
+              "arguments": {
+                "tag": "",
+                "release_type": "live"
+              }
+            },
+            {
+              "name": "get_count_group_names_by_tag_and_artist",
+              "arguments": {
+                "tag": "",
+                "artist": ""
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+]

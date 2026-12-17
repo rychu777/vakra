@@ -1,0 +1,119 @@
+[
+  {
+    "uuid": "6d05804bb8d7-f545a8ca1cdb",
+    "domain": "european_football_1",
+    "status": "success",
+    "error": "",
+    "duration_s": 15.263227958999778,
+    "llm_calls": 4,
+    "input_tokens": 5364,
+    "output_tokens": 220,
+    "executed_tool_calls": 2,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "For a game that had a score of 1-8 in the year 2011, how many final-time home-team goals were there in total in all the matches of the division that game was in during the 2021 season?",
+        "answer": "The total number of final-time home-team goals in all the matches of the Bundesliga division during the 2021 season is 513.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_division_name_specific_goals_season",
+              "arguments": {
+                "home_goals": 1,
+                "away_goals": 8,
+                "season": 2011
+              }
+            },
+            {
+              "name": "get_total_home_goals_division_season",
+              "arguments": {
+                "division_name": "Bundesliga",
+                "season": 2021
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "6d05804bb8d7-714421ef6dc5",
+    "domain": "european_football_1",
+    "status": "success",
+    "error": "",
+    "duration_s": 5.980151457999455,
+    "llm_calls": 4,
+    "input_tokens": 5304,
+    "output_tokens": 201,
+    "executed_tool_calls": 2,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "For a game that had a score of 1-8 in the year 2011, how many matches in all seasons of the division that game was in ended with a tie?",
+        "answer": "1229 matches in all seasons of the Bundesliga ended with a tie.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_division_name_specific_goals_season",
+              "arguments": {
+                "season": 2011,
+                "home_goals": 1,
+                "away_goals": 8
+              }
+            },
+            {
+              "name": "get_count_matches_result_division",
+              "arguments": {
+                "division_name": "Bundesliga",
+                "ftr": "D"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "6d05804bb8d7-d88f05339149",
+    "domain": "european_football_1",
+    "status": "success",
+    "error": "",
+    "duration_s": 6.657110791999003,
+    "llm_calls": 4,
+    "input_tokens": 5329,
+    "output_tokens": 236,
+    "executed_tool_calls": 2,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "For a game that had a score of 1-8 in the year 2011, how many times did the team Werder Bremen win as the away team in matches of the division that game was in?",
+        "answer": "The team Werder Bremen won 83 times as the away team in matches of the Bundesliga division in the year 2011 where a game had a score of 1-8.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_division_name_specific_goals_season",
+              "arguments": {
+                "season": 2011,
+                "home_goals": 1,
+                "away_goals": 8
+              }
+            },
+            {
+              "name": "get_count_away_wins_team_division",
+              "arguments": {
+                "division_name": "Bundesliga",
+                "away_team": "Werder Bremen"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+]

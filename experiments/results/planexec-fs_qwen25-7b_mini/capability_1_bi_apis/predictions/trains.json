@@ -1,0 +1,119 @@
+[
+  {
+    "uuid": "3e2b8f7655a2-2a2dbf31ec8b",
+    "domain": "trains",
+    "status": "success",
+    "error": "",
+    "duration_s": 5.77492220899876,
+    "llm_calls": 3,
+    "input_tokens": 2838,
+    "output_tokens": 118,
+    "executed_tool_calls": 1,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "How many trains are there that run in the east direction?",
+        "answer": "There are 10 trains that run in the east direction.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "filter_data",
+              "arguments": {
+                "key_name": "direction",
+                "value": "east",
+                "condition": "equal_to",
+                "data_label": "retrieved_data_1"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "3e2b8f7655a2-4c991a959c9a",
+    "domain": "trains",
+    "status": "success",
+    "error": "",
+    "duration_s": 9.9719883329999,
+    "llm_calls": 4,
+    "input_tokens": 4346,
+    "output_tokens": 220,
+    "executed_tool_calls": 2,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "Please list the IDs of all the cars on train no.1 that have 2 wheels.",
+        "answer": "The IDs of all the cars on train no.1 that have 2 wheels are 1, 3.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "filter_data",
+              "arguments": {
+                "data_label": "retrieved_data_1",
+                "key_name": "train_id",
+                "value": 1,
+                "condition": "equal_to"
+              }
+            },
+            {
+              "name": "retrieve_data",
+              "arguments": {
+                "limit": -1,
+                "data_label": "filtered_data_1",
+                "key_name": "id",
+                "distinct": false
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "3e2b8f7655a2-3d86d3cbf67f",
+    "domain": "trains",
+    "status": "success",
+    "error": "",
+    "duration_s": 12.14870187499946,
+    "llm_calls": 4,
+    "input_tokens": 5286,
+    "output_tokens": 254,
+    "executed_tool_calls": 2,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "Please list the IDs of all the cars with double sides on trains that run in the west direction.",
+        "answer": "The IDs of all the cars with double sides on trains that run in the west direction are 41 and 54.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "filter_data",
+              "arguments": {
+                "condition": "equal_to",
+                "data_label": "retrieved_cars_1",
+                "key_name": "trains_direction",
+                "value": "west"
+              }
+            },
+            {
+              "name": "filter_data",
+              "arguments": {
+                "data_label": "filtered_cars_1",
+                "key_name": "cars_sides",
+                "value": "double",
+                "condition": "equal_to"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+]

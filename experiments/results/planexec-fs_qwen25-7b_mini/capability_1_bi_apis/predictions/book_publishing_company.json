@@ -1,0 +1,138 @@
+[
+  {
+    "uuid": "5661cd917583-e54b4404190f",
+    "domain": "book_publishing_company",
+    "status": "success",
+    "error": "",
+    "duration_s": 25.927344333999827,
+    "llm_calls": 6,
+    "input_tokens": 10726,
+    "output_tokens": 421,
+    "executed_tool_calls": 4,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "What is the price of the book that sells the best?",
+        "answer": "The price of the book that sells the best is $20.00, which is the book titled \"Secrets of Silicon Valley\".",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "compute_data_argmax",
+              "arguments": {
+                "data_label": "retrieved_sales_1",
+                "key_name": "titles_ytd_sales",
+                "distinct": false
+              }
+            },
+            {
+              "name": "select_data_equal_to",
+              "arguments": {
+                "data_label": "retrieved_sales_1",
+                "key_name": "titles_title_id",
+                "value": "PC8888"
+              }
+            },
+            {
+              "name": "select_data_equal_to",
+              "arguments": {
+                "data_label": "filtered_sales_1",
+                "key_name": "titles_title",
+                "value": "Secrets of Silicon Valley"
+              }
+            },
+            {
+              "name": "compute_data_max",
+              "arguments": {
+                "data_label": "filtered_sales_2",
+                "key_name": "titles_price",
+                "distinct": false
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "5661cd917583-7d126a36167d",
+    "domain": "book_publishing_company",
+    "status": "success",
+    "error": "",
+    "duration_s": 18.225646165999933,
+    "llm_calls": 5,
+    "input_tokens": 9059,
+    "output_tokens": 308,
+    "executed_tool_calls": 3,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "In which country is the publisher of the book \"Life Without Fear\" located?",
+        "answer": "The publisher of the book \"Life Without Fear\" is located in the USA.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "select_data_equal_to",
+              "arguments": {
+                "data_label": "retrieved_titles_1",
+                "key_name": "titles_title",
+                "value": "Life Without Fear"
+              }
+            },
+            {
+              "name": "select_data_equal_to",
+              "arguments": {
+                "data_label": "filtered_titles_1",
+                "key_name": "publishers_pub_id",
+                "value": "0736"
+              }
+            },
+            {
+              "name": "select_data_equal_to",
+              "arguments": {
+                "value": "USA",
+                "data_label": "filtered_titles_2",
+                "key_name": "publishers_country"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "5661cd917583-df184354abd3",
+    "domain": "book_publishing_company",
+    "status": "success",
+    "error": "",
+    "duration_s": 7.058244458000445,
+    "llm_calls": 3,
+    "input_tokens": 3440,
+    "output_tokens": 109,
+    "executed_tool_calls": 1,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "Which job level is O'Rourke at?",
+        "answer": "O'Rourke's job level is 100.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "select_data_like",
+              "arguments": {
+                "data_label": "retrieved_emp_1",
+                "key_name": "lname",
+                "value": "O'Rourke"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+]

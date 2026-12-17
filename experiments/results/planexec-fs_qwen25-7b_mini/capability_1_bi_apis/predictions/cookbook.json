@@ -1,0 +1,165 @@
+[
+  {
+    "uuid": "ec134bf7bda5-b10f8154ccac",
+    "domain": "cookbook",
+    "status": "success",
+    "error": "",
+    "duration_s": 24.197967416999745,
+    "llm_calls": 4,
+    "input_tokens": 9881,
+    "output_tokens": 254,
+    "executed_tool_calls": 2,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "How many calories on average does a recipe that comes from \"Produce for Better Health Foundation and 5 a Day\" contain?",
+        "answer": "The average number of calories in a recipe from \"Produce for Better Health Foundation and 5 a Day\" is approximately 167 calories.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "filter_data",
+              "arguments": {
+                "data_label": "retrieved_Recipe_1",
+                "key_name": "Recipe_source",
+                "value": "Produce for Better Health Foundation and 5 a Day",
+                "condition": "equal_to"
+              }
+            },
+            {
+              "name": "aggregate_data",
+              "arguments": {
+                "data_label": "filtered_Recipe_1",
+                "key_name": "Nutrition_calories",
+                "aggregation_operation": "mean"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "ec134bf7bda5-28c5c13281af",
+    "domain": "cookbook",
+    "status": "success",
+    "error": "",
+    "duration_s": 30.391561374999583,
+    "llm_calls": 7,
+    "input_tokens": 12650,
+    "output_tokens": 574,
+    "executed_tool_calls": 5,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "How many cups of 1% lowfat milk should be added to no.1436 recipe?",
+        "answer": "The recipe no.1436 calls for 1 cup of 1% lowfat milk.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "filter_data",
+              "arguments": {
+                "key_name": "Quantity_recipe_id",
+                "value": 1436,
+                "condition": "equal_to",
+                "data_label": "retrieved_Ingredient_1"
+              }
+            },
+            {
+              "name": "filter_data",
+              "arguments": {
+                "data_label": "filtered_Ingredient_1",
+                "key_name": "Ingredient_category",
+                "value": "dairy",
+                "condition": "equal_to"
+              }
+            },
+            {
+              "name": "filter_data",
+              "arguments": {
+                "data_label": "filtered_Ingredient_2",
+                "key_name": "Ingredient_name",
+                "value": "1% lowfat milk",
+                "condition": "equal_to"
+              }
+            },
+            {
+              "name": "aggregate_data",
+              "arguments": {
+                "key_name": "Quantity_max_qty",
+                "aggregation_operation": "sum",
+                "distinct": false,
+                "limit": -1,
+                "data_label": "filtered_Ingredient_3"
+              }
+            },
+            {
+              "name": "transform_data",
+              "arguments": {
+                "data_label": "filtered_Ingredient_3",
+                "key_name": "Quantity_max_qty",
+                "operation_type": "round",
+                "operation_args": {
+                  "to": "int"
+                }
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "ec134bf7bda5-bade8cc81968",
+    "domain": "cookbook",
+    "status": "success",
+    "error": "",
+    "duration_s": 35.140778332999616,
+    "llm_calls": 5,
+    "input_tokens": 14286,
+    "output_tokens": 336,
+    "executed_tool_calls": 3,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "Among the recipes whose source is the National Potato Board, which recipe has the highest calories?",
+        "answer": "The recipe with the highest calories among those sourced from the National Potato Board is \"Potato Sticks with Glazed Pork and Cabbage,\" which has 290.79 calories.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "filter_data",
+              "arguments": {
+                "data_label": "retrieved_Recipe_1",
+                "key_name": "Recipe_source",
+                "value": "National Potato Board",
+                "condition": "equal_to"
+              }
+            },
+            {
+              "name": "sort_data",
+              "arguments": {
+                "data_label": "filtered_Recipe_1",
+                "key_name": "Nutrition_calories",
+                "ascending": false
+              }
+            },
+            {
+              "name": "retrieve_data",
+              "arguments": {
+                "data_label": "sorted_Recipe_1",
+                "key_name": "Recipe_title",
+                "distinct": false,
+                "limit": 1
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+]

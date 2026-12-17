@@ -1,0 +1,105 @@
+[
+  {
+    "uuid": "39a28b2592a2-295315657566",
+    "domain": "computer_student",
+    "status": "success",
+    "error": "",
+    "duration_s": 18.489416292000897,
+    "llm_calls": 5,
+    "input_tokens": 6398,
+    "output_tokens": 322,
+    "executed_tool_calls": 3,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "Is the teacher who teaches course no.9 a faculty member?",
+        "answer": "The teacher who teaches course no.9 is not a faculty member, as there are no advisor positions listed for person ID 235.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_professors_taught_course",
+              "arguments": {
+                "course_id": 9
+              }
+            },
+            {
+              "name": "get_advisor_positions_for_person",
+              "arguments": {
+                "p_id": "235"
+              }
+            },
+            {
+              "name": "get_advisor_positions_for_person",
+              "arguments": {
+                "p_id": 235
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "39a28b2592a2-7b9513507b55",
+    "domain": "computer_student",
+    "status": "success",
+    "error": "",
+    "duration_s": 4.324892582999382,
+    "llm_calls": 3,
+    "input_tokens": 4994,
+    "output_tokens": 120,
+    "executed_tool_calls": 1,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "List down all the person IDs who taught course ID of 18.",
+        "answer": "The person IDs who taught course ID 18 are 107, 213, 290, 326, 373, and 375.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_professors_taught_course",
+              "arguments": {
+                "course_id": 18
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "39a28b2592a2-456305a8578a",
+    "domain": "computer_student",
+    "status": "success",
+    "error": "",
+    "duration_s": 9.024894291000237,
+    "llm_calls": 3,
+    "input_tokens": 6245,
+    "output_tokens": 219,
+    "executed_tool_calls": 1,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "Which courses were taught by a professor who is not a faculty member?",
+        "answer": "The courses taught by a professor who is not a faculty member include course IDs 0, 1, 2, 3, 4, 7, 8, 9, 11, 12, 13, 14, 15, 16, 18, 19, 20, 21, 23, 24, 27, 28, 29, 30, 32, 34, 38, 39, 40, 41, 44, 46, and 48.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_professor_course_ids",
+              "arguments": {
+                "has_position": 0,
+                "professor": 1
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+]

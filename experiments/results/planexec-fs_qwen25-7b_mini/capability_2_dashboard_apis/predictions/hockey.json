@@ -1,0 +1,93 @@
+[
+  {
+    "uuid": "308738b8195d-c90add66f52b",
+    "domain": "hockey",
+    "status": "success",
+    "error": "",
+    "duration_s": 20.183967875000235,
+    "llm_calls": 3,
+    "input_tokens": 8235,
+    "output_tokens": 92,
+    "executed_tool_calls": 1,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "What is the average weight of players who have height greater than 72 inches.",
+        "answer": "The average weight of players who have a height greater than 72 inches is approximately 202.79 pounds.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_average_weight_by_height",
+              "arguments": {
+                "min_height": 72
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "308738b8195d-bdc136677f8e",
+    "domain": "hockey",
+    "status": "success",
+    "error": "",
+    "duration_s": 21.872805875000267,
+    "llm_calls": 3,
+    "input_tokens": 8535,
+    "output_tokens": 131,
+    "executed_tool_calls": 1,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "What were the penalty minutes in 1923's Stanley Cup finals of the team that ranked second in that year?",
+        "answer": "The penalty minutes for the team that ranked second in the 1923 Stanley Cup finals were 18. The second team did not accumulate any additional penalty minutes in that year.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_penalty_minutes_by_rank",
+              "arguments": {
+                "rank": 2,
+                "year": 1923
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "308738b8195d-af42eda6037a",
+    "domain": "hockey",
+    "status": "success",
+    "error": "",
+    "duration_s": 32.60877962499944,
+    "llm_calls": 3,
+    "input_tokens": 9408,
+    "output_tokens": 577,
+    "executed_tool_calls": 1,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "State the player ID of player with average height of 75.",
+        "answer": "The player IDs of players with an average height of 75 include: adamsgr02, aholape01, allisja01, anderda01, anderer01, anderru01, anisiar01, arkhide01, ashtoca01, backeda01, bagnadr01, bakerst01, ballbl01, baraniv01, barinmi01, barkeca01, baronmu01, barrato01, bautise01, beaglja01, beckba01, beechkr01, bekarde01, belanfr01, belivje01, bendaja01, bennecu01, bergak01, bergeto01, berglti01, bertiad01, bertuto01, bettsbl01, bilodyv01, bironma01, blomsar01, bloommi01, blumjo01, blundmi01, bollibr01, boltohu01, bonkra01, borturo01, bothwti01, bouchph01, bourdlu01, bournbo01, bradlma01, brennda01, brimaar01, brouwtr01, brownse01, brunema01, bryzgil01, bucharo01, buetobr01, buhrdo01, bulmebr01, burnega01, busnimi01, byersda01, byfugdu01, callajo02, campbsc01, carknte01, carlewa01, carlsja01, carlsje01, carlsjo01, carlske01, carlsst01, carteje01, cechmro01, charrer01, chishco01, chouier01, chrisry01, cireljo01, clarkji01, clarkma01, clemmsc01, climima01, colmami01, conacbr01, corrich02",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_player_ids_avg_height",
+              "arguments": {
+                "avg_height": 75
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+]

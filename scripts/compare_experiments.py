@@ -30,13 +30,15 @@ from run_experiment import (
 )
 
 EXPERIMENTS_DIR = REPO_ROOT / "output" / "experiments"
+# Finished runs committed to git (experiments/results/README.md); used when output/experiments/ lacks the experiment.
+COMMITTED_RESULTS_DIR = REPO_ROOT / "experiments" / "results"
 CAPABILITY_LABELS = {capability.directory: f"C{capability_id}" for capability_id, capability in CAPABILITIES.items()}
 SETUP_KEYS = ("agent", "model", "top_k_tools", "max_iterations", "split")
 
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("experiments", nargs="+", help="Experiment names (directories under output/experiments/)")
+    parser.add_argument("experiments", nargs="+", help="Experiment names (directories under output/experiments/ or experiments/results/)")
     parser.add_argument("--items", help="Compare on the items of this split (default: the experiments' common split)")
     parser.add_argument(
         "--judge",
@@ -52,8 +54,15 @@ def warn(message: str) -> None:
     print(f"WARNING: {message}", file=sys.stderr)
 
 
+def experiment_dir(experiment: str) -> Path:
+    """The experiment's directory: the local run in output/experiments/, else the committed copy."""
+    local = EXPERIMENTS_DIR / experiment
+    committed = COMMITTED_RESULTS_DIR / experiment
+    return committed if not local.exists() and committed.exists() else local
+
+
 def load_config(experiment: str) -> dict:
-    config_path = EXPERIMENTS_DIR / experiment / "config.json"
+    config_path = experiment_dir(experiment) / "config.json"
     if not config_path.exists():
         sys.exit(f"No experiment '{experiment}': {config_path.relative_to(REPO_ROOT)} does not exist")
     config = read_json(config_path)["config"]
@@ -110,7 +119,7 @@ def load_scores(capability_output_dir: Path, judge: str) -> dict[str, float] | N
 
 
 def capability_result(experiment: str, capability_dir: str, items: set[str], judge: str) -> dict:
-    capability_output_dir = EXPERIMENTS_DIR / experiment / capability_dir
+    capability_output_dir = experiment_dir(experiment) / capability_dir
     records = load_records(capability_output_dir)
     found_records = [records[uuid] for uuid in items if uuid in records]
     missing_predictions = len(items) - len(found_records)

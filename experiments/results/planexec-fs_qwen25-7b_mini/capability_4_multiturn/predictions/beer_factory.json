@@ -1,0 +1,95 @@
+[
+  {
+    "uuid": "a823e527d383-36fb615ed0ff",
+    "domain": "beer_factory",
+    "status": "success",
+    "error": "",
+    "duration_s": 24.438993832998676,
+    "llm_calls": 3,
+    "input_tokens": 8938,
+    "output_tokens": 112,
+    "executed_tool_calls": 1,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 1,
+        "query": "What is the percentage difference of River City sale compare to Frostie?",
+        "answer": "The percentage difference in sales between River City and Frostie is 100.0%.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_purchase_price_percentage_difference",
+              "arguments": {
+                "brand_name_1": "River City",
+                "brand_name_2": "Frostie"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "a823e527d383-689f0878626b",
+    "domain": "beer_factory",
+    "status": "success",
+    "error": "",
+    "duration_s": 69.76029395799924,
+    "llm_calls": 2,
+    "input_tokens": 32050,
+    "output_tokens": 84,
+    "executed_tool_calls": 1,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 1,
+        "query": "When did Natalie Dorris buy her first root beer?",
+        "answer": "It seems there is no record of Natalie Dorris purchasing a root beer. The system couldn't find any first purchase date for her based on the review provided. Could you provide more details or another review that Natalie Dorris might have left?",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_first_purchase_date_by_review",
+              "arguments": {
+                "review": "Natalie Dorris first purchased root beer from us."
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "a823e527d383-1c92331b6783",
+    "domain": "beer_factory",
+    "status": "success",
+    "error": "",
+    "duration_s": 27.177334207999593,
+    "llm_calls": 3,
+    "input_tokens": 10259,
+    "output_tokens": 119,
+    "executed_tool_calls": 1,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 1,
+        "query": "Of the 4 root beers that Frank-Paul Santangelo purchased on 2014/7/7, how many of them were in cans?",
+        "answer": "Frank-Paul Santangelo did not purchase any root beers in cans on 2014/7/7.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_container_type_count",
+              "arguments": {
+                "container_type": "can",
+                "first_name": "Frank-Paul",
+                "last_name": "Santangelo"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+]

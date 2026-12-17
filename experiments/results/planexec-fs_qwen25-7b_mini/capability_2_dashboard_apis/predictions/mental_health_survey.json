@@ -1,0 +1,94 @@
+[
+  {
+    "uuid": "bda6fb7cb839-7d9932512489",
+    "domain": "mental_health_survey",
+    "status": "success",
+    "error": "",
+    "duration_s": 11.026522750000368,
+    "llm_calls": 4,
+    "input_tokens": 7847,
+    "output_tokens": 106,
+    "executed_tool_calls": 1,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "What is the average age of the survey respondents in the United States?",
+        "answer": "The tools did not return the information about the average age of the survey respondents in the United States.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_answer_text_stats_and_youngest_user",
+              "arguments": {
+                "question_id": 1
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "bda6fb7cb839-63cad964b762",
+    "domain": "mental_health_survey",
+    "status": "success",
+    "error": "",
+    "duration_s": 3.8782889580015762,
+    "llm_calls": 3,
+    "input_tokens": 4027,
+    "output_tokens": 105,
+    "executed_tool_calls": 1,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "State the number of questions that were asked in the \"mental health survey for 2018\".",
+        "answer": "The number of questions asked in the \"mental health survey for 2018\" is 31,692.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_count_questions_by_survey_description",
+              "arguments": {
+                "description": "mental health survey for 2018"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "bda6fb7cb839-83f9c6f2dbcc",
+    "domain": "mental_health_survey",
+    "status": "success",
+    "error": "",
+    "duration_s": 4.548418790998767,
+    "llm_calls": 3,
+    "input_tokens": 4114,
+    "output_tokens": 133,
+    "executed_tool_calls": 1,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "How many respondents of the mental health survey were diagnosed with 'Substance Use Disorder'?",
+        "answer": "According to the mental health survey, 0 respondents were diagnosed with 'Substance Use Disorder'.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_count_users_specific_answer",
+              "arguments": {
+                "answer_text": "Substance Use Disorder",
+                "question_text": "Have you been diagnosed with a mental health condition?",
+                "survey_id": 1
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+]

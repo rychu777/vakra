@@ -1,0 +1,139 @@
+[
+  {
+    "uuid": "2b28654158b1-f57db9b16e42",
+    "domain": "college_completion",
+    "status": "success",
+    "error": "",
+    "duration_s": 23.656860541999777,
+    "llm_calls": 5,
+    "input_tokens": 8014,
+    "output_tokens": 268,
+    "executed_tool_calls": 3,
+    "failed_tool_calls": 1,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "What is the total male graduates in 2012 in the state whereby the institute with the highest average amount of student aid going to undergraduate recipients is located?",
+        "answer": "The tools did not return the information about the total male graduates in 2012 for the state where Parker University is located.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_institution_state_appr_value",
+              "arguments": {}
+            },
+            {
+              "name": "get_sum_graduates",
+              "arguments": {
+                "gender": "M",
+                "race": "All"
+              }
+            },
+            {
+              "name": "get_sum_graduates",
+              "arguments": {
+                "gender": "M",
+                "race": "All",
+                "institution_name": "Parker University"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "2b28654158b1-b25926b33319",
+    "domain": "college_completion",
+    "status": "success",
+    "error": "",
+    "duration_s": 8.319307416999436,
+    "llm_calls": 4,
+    "input_tokens": 6986,
+    "output_tokens": 235,
+    "executed_tool_calls": 2,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 0,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "State the average median SAT value for institutes in the state with the most male graduate cohort in 2013.",
+        "answer": "The average median SAT value for institutes in the state with the most male graduate cohort in 2013 is 375.63.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_institution_name_by_year_control",
+              "arguments": {
+                "year": 2013,
+                "control": "Public"
+              }
+            },
+            {
+              "name": "get_avg_med_sat_value_by_year_gender",
+              "arguments": {
+                "year": 2013,
+                "gender": "M"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "uuid": "2b28654158b1-15f3ae033e5f",
+    "domain": "college_completion",
+    "status": "success",
+    "error": "",
+    "duration_s": 11.662438041999849,
+    "llm_calls": 4,
+    "input_tokens": 7719,
+    "output_tokens": 403,
+    "executed_tool_calls": 2,
+    "failed_tool_calls": 0,
+    "repeated_tool_calls": 1,
+    "output": [
+      {
+        "turn_id": 0,
+        "query": "What is the name of the school with the highest number of first-time, full-time, degree-seeking female students in the cohort being tracked, minus any exclusions who were seeking another type of degree or certificate at a 4-year institution?",
+        "answer": "The tool calls did not return any institution names that match the specified criteria.",
+        "sequence": {
+          "tool_call": [
+            {
+              "name": "get_institution_name_specific_criteria",
+              "arguments": {
+                "year": 2010,
+                "race": "F",
+                "cohort": "4y all",
+                "chronname1": "4-year",
+                "chronname4": "",
+                "chronname5": "",
+                "chronname6": "",
+                "chronname8": "",
+                "chronname2": "",
+                "chronname3": "",
+                "chronname7": ""
+              }
+            },
+            {
+              "name": "get_institution_name_specific_criteria",
+              "arguments": {
+                "chronname6": "",
+                "chronname1": "4-year",
+                "chronname5": "",
+                "chronname7": "",
+                "chronname8": "",
+                "cohort": "4y all",
+                "race": "F",
+                "year": 2010,
+                "chronname2": "",
+                "chronname3": "",
+                "chronname4": ""
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+]
