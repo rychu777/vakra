@@ -33,7 +33,7 @@ EXPERIMENTS_DIR = REPO_ROOT / "output" / "experiments"
 # Finished runs committed to git (experiments/results/README.md); used when output/experiments/ lacks the experiment.
 COMMITTED_RESULTS_DIR = REPO_ROOT / "experiments" / "results"
 CAPABILITY_LABELS = {capability.directory: f"C{capability_id}" for capability_id, capability in CAPABILITIES.items()}
-SETUP_KEYS = ("agent", "model", "top_k_tools", "max_iterations", "split")
+SETUP_KEYS = ("agent", "modules", "model", "top_k_tools", "shortlister", "max_iterations", "split")
 
 
 def parse_args() -> argparse.Namespace:
