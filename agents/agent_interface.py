@@ -270,15 +270,16 @@ INITIAL DATA:
             if match:
                 try:
                     data = json.loads(match.group(1))
-                    if "name" in data and "arguments" in data:
+                    if isinstance(data, dict) and "name" in data and "arguments" in data:
                         return data
                 except json.JSONDecodeError:
                     continue
 
         # Try parsing the whole content as JSON
         try:
+            # A short answer such as "5" or "true" is valid JSON too, but not a tool call.
             data = json.loads(content.strip())
-            if "name" in data and "arguments" in data:
+            if isinstance(data, dict) and "name" in data and "arguments" in data:
                 return data
         except json.JSONDecodeError:
             pass

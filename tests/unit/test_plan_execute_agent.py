@@ -274,3 +274,19 @@ def test_empty_plan_without_conversation_is_repaired_once():
 
     assert "at least one step" in llm.prompts[1][-1].content
     assert [c["tool_name"] for c in response.tool_calls] == ["get_wins"]
+
+
+def test_executor_answer_that_is_plain_json_is_retried_as_no_tool_call():
+    llm = ScriptedChatModel(responses=[
+        plan(("get_wins", "wins of BOS")),
+        AIMessage(content="42"),  # valid JSON, but not a tool call
+        tool_call("get_wins", {"team_id": "BOS"}, "a"),
+        AIMessage(content="42 wins."),
+    ], prompts=[])
+    agent = PlanExecuteAgent(llm=llm, tools=make_tools())
+
+    response = asyncio.run(agent.run("How many wins did BOS have?"))
+
+    assert [c["tool_name"] for c in response.tool_calls] == ["get_wins"]
+    assert "step 1: executor made no tool call" in response.metadata["notes"]
+    assert not any(note.startswith("executor error") for note in response.metadata["notes"])
