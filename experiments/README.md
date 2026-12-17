@@ -69,7 +69,7 @@ The agent is put together from three parts, registered in `agents/registry.py` a
 | Part | Flag | Registered |
 |---|---|---|
 | Loop: calls the tools and answers | `--agent` | `react`, `plan_execute`, `plan_execute_fewshot` |
-| Modules: steps around the loop | `--modules` | none yet |
+| Modules: steps around the loop | `--modules` | `policy_guard` (capability 4) |
 | Tool shortlist: picks the tools the loop sees | `--top-k-tools`, `--shortlister` | `embedding`, `hybrid` |
 
 For an item, the modules act first, then the shortlist picks from the tools the modules left, then the
@@ -91,6 +91,7 @@ setup needs a new `--name`. Experiments from before the modules count as `react`
 | Old `--agent` | Now |
 |---|---|
 | `plan_execute`, `plan_execute_fewshot` | the same `--agent` |
+| `policy_guard` (branch `dev/policy-guard`) | `--modules policy_guard` |
 | `hybrid_reranker` | `--shortlister hybrid` with the `react` loop; the old variant used it in capabilities 1–3 and `embedding` with the same `--top-k-tools` in capability 4 |
 
 ### Loops
@@ -133,6 +134,29 @@ The report includes paired judge outcomes, tool ranking and coverage metrics, to
 python scripts/compare_tool_rankings.py data/dev_c2_c3_40/sample_manifest.json \
     baseline_qwen25-7b_c2-c3_40 baseline_qwen25-7b_k20_c2-c3_40 hybrid_reranker_qwen25-7b_c2-c3_40
 ```
+
+### Policy guard
+
+The `policy_guard` module (`agents/modules/policy_guard.py`) acts only in capability 4, so run it with
+`--modules policy_guard --capabilities 4`. 130 of the 320 `dev` items there have a policy. A policy says to
+use only document retrievers or not to use them, either for every question or for questions on one topic.
+For a topic policy, the agent's model picks the question's topic from the 12 topics of the policies, in one
+extra call. It sees the dialogue's questions and the names of the domain's API tools. Its pick matched the
+topic of the item's domain in 93.5% of the train items with a topic policy and in 92.4% of the `dev` ones.
+Then:
+
+- a policy that does not apply is left out of the messages;
+- "do not use document retrievers" removes the retrievers from the tools for that item;
+- "use only document retrievers" ends the item with "I can not answer." and no tool calls. That is the
+  ground truth of every such turn in the train data, and the evaluator gives it full credit.
+
+In `*_tools.json`, `shortlisted_tools` has no retrievers where the guard removed them, and it is empty where
+the guard refused.
+
+The `react` loop passes the policy to the model only when the item is a dialogue. 45 of the 130 `dev`
+items with a policy have a single question, and for them the model never sees the policy. These include
+all 42 items where a "use only document retrievers" policy applies, so `react` answers all of them without
+knowing the policy. The `plan_execute` loops give the policy to the planner in every item.
 
 ## Sharing the work
 

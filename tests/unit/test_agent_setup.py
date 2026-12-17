@@ -183,6 +183,7 @@ def test_bad_setups_are_rejected(setup_arguments):
         dict(loop="plan_execute_fewshot"),
         dict(shortlister="hybrid", top_k_tools=20),
         dict(loop="plan_execute_fewshot", shortlister="hybrid", top_k_tools=60),
+        dict(loop="plan_execute_fewshot", modules=("policy_guard",), shortlister="hybrid", top_k_tools=20),
     ],
 )
 def test_registered_parts_combine(setup_arguments):

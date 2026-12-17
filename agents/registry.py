@@ -31,6 +31,7 @@ from langchain_core.tools import StructuredTool
 from agents.agent_interface import AgentInterface, LangGraphReActAgent
 from agents.components.hybrid_shortlister import HybridToolShortlister
 from agents.components.tool_shortlister import ToolShortlister
+from agents.modules.policy_guard import PolicyGuardAgent
 from agents.modules.shortlist import Shortlister, ShortlistAgent
 from agents.plan_execute_agent import PlanExecuteAgent
 
@@ -106,7 +107,10 @@ SHORTLISTERS: Dict[str, Callable[..., Shortlister]] = {
 }
 
 # In the order they act on an item.
-MODULES: Dict[str, Module] = {}
+MODULES: Dict[str, Module] = {
+    # Enforces the item's policy on document retrievers; only capability 4 items have policies.
+    "policy_guard": Module(wrap=PolicyGuardAgent, capabilities=frozenset({4})),
+}
 
 
 @dataclass(frozen=True)
