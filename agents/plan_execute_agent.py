@@ -14,8 +14,8 @@ This agent splits the work into three roles that all use the same chat model:
 3. Answerer: one call without tools that writes the final answer from the tool results.
 
 If the planner returns no usable plan, the agent falls back to the ReAct agent it inherits from.
-It subclasses LangGraphReActAgent because in capability 1 the runner sets the initial data handle
-on the agent and checks the class.
+It is a loop (see agents/registry.py): modules and the tool shortlist limit its tools per item
+through allowed_tools, and the planner, the executor and the fallback see only those.
 """
 import difflib
 import json
@@ -202,7 +202,6 @@ class PlanExecuteAgent(LangGraphReActAgent):
         self,
         llm: BaseChatModel,
         tools: List[StructuredTool] | None = None,
-        top_k_tools: int = 0,
         initial_data_handle: str | None = None,
         max_iterations: int | None = None,
         max_step_retries: int = 1,
@@ -214,7 +213,6 @@ class PlanExecuteAgent(LangGraphReActAgent):
         super().__init__(
             llm=llm,
             tools=tools,
-            top_k_tools=top_k_tools,
             initial_data_handle=initial_data_handle,
             max_iterations=max_iterations,
             **kwargs,
@@ -528,7 +526,8 @@ class PlanExecuteAgent(LangGraphReActAgent):
     async def run(
         self,
         input: Union[str, List[Message]],
-        additional_instructions: str = None,
+        additional_instructions: str | None = None,
+        allowed_tools: List[StructuredTool] | None = None,
     ) -> AgentResponse:
         if isinstance(input, str):
             history, question = [], input
@@ -538,7 +537,7 @@ class PlanExecuteAgent(LangGraphReActAgent):
             history = list(input[:last_user]) if last_user is not None else list(input)
         policy = (additional_instructions or "").strip()
 
-        tools = self._shortlister.shortlist(question, self._tools) if self._shortlister else self._tools
+        tools = self._tools if allowed_tools is None else allowed_tools
         context = self._context_block(history, question, policy)
         state = RunState()
         state.trajectory.append({"type": "HumanMessage", "content": question})
@@ -561,7 +560,8 @@ class PlanExecuteAgent(LangGraphReActAgent):
             if not isinstance(input, str):
                 input = [Message(role=m.role, content=truncate(str(m.content), MAX_HISTORY_MESSAGE_CHARS))
                          for m in history] + list(input[len(history):])
-            response = await super().run(input, additional_instructions=additional_instructions)
+            response = await super().run(input, additional_instructions=additional_instructions,
+                                         allowed_tools=allowed_tools)
             response.trajectory = state.trajectory + response.trajectory
             response.metadata = {**response.metadata, "mode": "react_fallback", "notes": state.notes}
             return response

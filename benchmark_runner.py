@@ -110,10 +110,9 @@ logging.getLogger("langchain").setLevel(logging.WARNING)
 logging.getLogger("langgraph").setLevel(logging.WARNING)
 logging.getLogger("ibm_watsonx_ai").setLevel(logging.WARNING)
 
-from agents.agent_interface import LangGraphReActAgent
 from agents.llm import create_llm
 from agents.mcp_tool_wrapper import MCPToolWrapper
-from agents.registry import AGENT_VARIANTS, DEFAULT_AGENT_VARIANT, build_agent
+from agents.registry import DEFAULT_LOOP, DEFAULT_SHORTLISTER, LOOPS, MODULES, SHORTLISTERS, AgentSetup, build_agent
 
 
 from benchmark.mcp_client import (
@@ -156,10 +155,8 @@ async def run_benchmark_for_domain(
     llm,
     usage_counter: UsageCounter,
     max_samples: Optional[int] = None,
-    top_k_tools: int = 0,
-    max_iterations: Optional[int] = None,
     tlog: CapabilityLogger = None,
-    agent_variant: str = DEFAULT_AGENT_VARIANT,
+    agent_setup: AgentSetup = AgentSetup(),
 ) -> List[BenchmarkResult]:
     """Run benchmark for a single domain - starts MCP server once."""
     import time
@@ -196,14 +193,7 @@ async def run_benchmark_for_domain(
             for tool in tools:
                 tool.callbacks = [usage_counter]
 
-            agent = build_agent(
-                agent_variant,
-                llm=llm,
-                tools=tools,
-                capability_id=capability_id,
-                top_k_tools=top_k_tools,
-                max_iterations=max_iterations,
-            )
+            agent = build_agent(agent_setup, llm=llm, tools=tools, capability_id=capability_id)
 
             get_data_tool = next(
                 (t for t in tools if t.name == "get_data"), None
@@ -232,18 +222,6 @@ async def run_benchmark_for_domain(
                 usage_counter.reset()
 
                 try:
-                    agent_options = {}
-                    if isinstance(agent, LangGraphReActAgent):
-                        selection = agent.select_tools(item.query)
-                        agent_options["tool_selection"] = selection
-                        result.shortlisted_tools = [tool.name for tool in selection.tools]
-                        if selection.candidates is not None:
-                            result.candidate_tools = [tool.name for tool in selection.candidates]
-                        result.ranking_applied = selection.ranked
-                        result.tool_selection_s = time.perf_counter() - start_time
-                    else:
-                        result.shortlisted_tools = result.all_tools
-
                     if get_data_tool:
                         tlog(f"    Switching to universe: {item.uuid}")
                         data_result = await get_data_tool.ainvoke(
@@ -271,35 +249,36 @@ async def run_benchmark_for_domain(
                             )
 
                         tlog("    Universe loaded successfully")
-                        assert isinstance(agent, LangGraphReActAgent)
-                        agent._initial_data_handle = parsed_data["handle"]
-                        agent._initial_data_peek = parsed_data
-                        tlog(f"    Initial data handle: {agent._initial_data_handle}")
+                        agent.set_initial_data(parsed_data)
+                        tlog(f"    Initial data handle: {parsed_data['handle']}")
                         # The universe switch is the runner's tool call, not the agent's.
                         usage_counter.reset()
 
                     if capability_id in [4]:
                         if not item.context: # Single Turn Dialogues in Capability 4
                             response = await asyncio.wait_for(
-                                agent.run(input=item.query, additional_instructions=item.additional_instructions,
-                                          **agent_options),
+                                agent.run(input=item.query, additional_instructions=item.additional_instructions),
                                 timeout=AGENT_TIMEOUT_SECONDS
                             )
                         else:
                             response = await asyncio.wait_for(
-                                agent.run(input=item.context, additional_instructions=item.additional_instructions,
-                                          **agent_options),
+                                agent.run(input=item.context, additional_instructions=item.additional_instructions),
                                 timeout=AGENT_TIMEOUT_SECONDS
                             )
                     else:
                         response = await asyncio.wait_for(
-                            agent.run(item.query, **agent_options),
+                            agent.run(item.query),
                             timeout=AGENT_TIMEOUT_SECONDS
                         )                        
 
                     result.answer = response.content
                     result.tool_calls = response.tool_calls
                     result.trajectory = response.trajectory
+                    # The tools the loop was given; empty when no loop ran, e.g. after a timeout.
+                    result.shortlisted_tools = response.shortlisted_tools
+                    result.candidate_tools = response.candidate_tools
+                    result.ranking_applied = response.ranking_applied
+                    result.tool_selection_s = response.tool_selection_s
                     result.status = "success"
                     elapsed = time.perf_counter() - start_time
                     tlog(
@@ -370,11 +349,9 @@ async def run_capability(
     max_samples_per_domain: Optional[int] = None,
     output_dir: Optional[str] = None,
     domains: Optional[List[str]] = None,
-    top_k_tools: int = 0,
-    max_iterations: Optional[int] = None,
     restart: bool = False,
     temperature: float = 0.0,
-    agent_variant: str = DEFAULT_AGENT_VARIANT,
+    agent_setup: AgentSetup = AgentSetup(),
 ) -> List[BenchmarkResult]:
     """Run benchmark for a given capability_id, iterating over all domain files."""
 
@@ -392,7 +369,7 @@ async def run_capability(
     tlog = CapabilityLogger(capability_id, out_dir / "run.log")
 
     tlog(f"Capability ID: {capability_id}")
-    tlog(f"Agent variant: {agent_variant}")
+    tlog(f"Agent setup: {agent_setup}")
     tlog(f"Mode: {cfg.mode}")
     if not cfg.command and cfg.mode == "stdio":
         tlog(f"Container name: {cfg.container_name}")
@@ -434,10 +411,8 @@ async def run_capability(
             llm=llm,
             usage_counter=usage_counter,
             max_samples=max_samples_per_domain,
-            top_k_tools=top_k_tools,
-            max_iterations=max_iterations,
             tlog=tlog,
-            agent_variant=agent_variant,
+            agent_setup=agent_setup,
         )
         all_results.extend(domain_results)
         save_tools_log(domain_results, out_dir)
@@ -524,15 +499,28 @@ def main():
     )
     parser.add_argument(
         "--agent",
-        default=DEFAULT_AGENT_VARIANT,
-        choices=sorted(AGENT_VARIANTS),
-        help=f"Agent variant registered in agents/registry.py (default: {DEFAULT_AGENT_VARIANT})"
+        default=DEFAULT_LOOP,
+        choices=sorted(LOOPS),
+        help=f"Agent loop registered in agents/registry.py (default: {DEFAULT_LOOP})"
+    )
+    parser.add_argument(
+        "--modules",
+        nargs="*",
+        default=[],
+        choices=list(MODULES),
+        help="Modules around the loop, registered in agents/registry.py (default: none)"
     )
     parser.add_argument(
         "--top-k-tools",
         type=int,
         default=128,
         help="Enable tool shortlisting: keep top-k tools per query"
+    )
+    parser.add_argument(
+        "--shortlister",
+        default=DEFAULT_SHORTLISTER,
+        choices=sorted(SHORTLISTERS),
+        help=f"Tool shortlister registered in agents/registry.py (default: {DEFAULT_SHORTLISTER})"
     )
     parser.add_argument(
         "--max-iterations",
@@ -592,6 +580,15 @@ def main():
 
     args = parser.parse_args()
     capability_ids = args.capability_id  # list of ints now
+    agent_setup = AgentSetup(
+        loop=args.agent,
+        modules=tuple(args.modules),
+        top_k_tools=args.top_k_tools,
+        shortlister=args.shortlister,
+        max_iterations=args.max_iterations,
+    )
+    if agent_setup.problems():
+        parser.error("; ".join(agent_setup.problems()))
 
     mode = "parallel" if args.parallel and len(capability_ids) > 1 else "sequential"
     print("="*60)
@@ -621,11 +618,9 @@ def main():
             max_samples_per_domain=args.max_samples_per_domain,
             output_dir=args.output,
             domains=args.domain,
-            top_k_tools=args.top_k_tools,
-            max_iterations=args.max_iterations,
             restart=args.restart,
             temperature=args.temperature,
-            agent_variant=args.agent,
+            agent_setup=agent_setup,
         )
 
     def _make_list_tools_coro(tid: int):

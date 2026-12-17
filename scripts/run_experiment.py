@@ -47,14 +47,15 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 MCP_CONFIG_PATH = REPO_ROOT / "benchmark" / "mcp_connection_config.yaml"
 DEFAULT_OLLAMA_URL = "http://localhost:11434"
 DEFAULT_JUDGE_MODEL = "gpt-oss:20b"
-DEFAULT_AGENT_VARIANT = "react"
+DEFAULT_LOOP = "react"
+DEFAULT_SHORTLISTER = "embedding"
 JUDGE_ERROR_MARKER = "Judge Error"
 COST_FIELDS = ("duration_s", "llm_calls", "input_tokens", "output_tokens")
 # Recorded since 2026-11-30; predictions made earlier do not have them.
 TOOL_FIELDS = ("executed_tool_calls", "failed_tool_calls", "repeated_tool_calls")
 FAILURE_REASONS = ("iteration_limit", "timeout", "other_error")
 # Config keys added after the first experiments, with the value those experiments used.
-LEGACY_CONFIG_DEFAULTS = {"agent": DEFAULT_AGENT_VARIANT}
+LEGACY_CONFIG_DEFAULTS = {"agent": DEFAULT_LOOP, "modules": [], "shortlister": DEFAULT_SHORTLISTER}
 
 
 class Capability(NamedTuple):
@@ -107,8 +108,14 @@ def parse_args() -> tuple[argparse.Namespace, list[str]]:
     )
     parser.add_argument(
         "--agent",
-        default=DEFAULT_AGENT_VARIANT,
-        help=f"Agent variant registered in agents/registry.py (default: {DEFAULT_AGENT_VARIANT})",
+        default=DEFAULT_LOOP,
+        help=f"Agent loop registered in agents/registry.py (default: {DEFAULT_LOOP})",
+    )
+    parser.add_argument(
+        "--modules",
+        nargs="*",
+        default=[],
+        help="Modules around the loop, registered in agents/registry.py (default: none)",
     )
     parser.add_argument("--provider", default="ollama", help="LLM provider for benchmark_runner.py (default: ollama)")
     parser.add_argument("--model", help="Model name (required unless --eval-only)")
@@ -120,6 +127,11 @@ def parse_args() -> tuple[argparse.Namespace, list[str]]:
         help="Maximum agent iterations per query, 0 means the runner default (default: 10)",
     )
     parser.add_argument("--top-k-tools", type=int, default=128, help="Tool shortlist size (default: 128)")
+    parser.add_argument(
+        "--shortlister",
+        default=DEFAULT_SHORTLISTER,
+        help=f"Tool shortlister registered in agents/registry.py (default: {DEFAULT_SHORTLISTER})",
+    )
     parser.add_argument("--timeout", type=float, default=300.0, help="Agent timeout per query in seconds (default: 300)")
     parser.add_argument(
         "--ollama-base-url",
@@ -253,22 +265,21 @@ def ollama_version(base_url: str) -> str | None:
         return None
 
 
-def agent_variants() -> list[str]:
-    """Names in agents/registry.py. The import loads LangChain, so it takes a few seconds."""
+def agent_setup_problems(args: argparse.Namespace) -> list[str]:
+    """What agents/registry.py rejects in the setup. The import loads LangChain, so it takes a few seconds."""
     sys.path.insert(0, str(REPO_ROOT))
-    from agents.registry import AGENT_VARIANTS
-    return sorted(AGENT_VARIANTS)
+    from agents.registry import AgentSetup
+
+    setup = AgentSetup(
+        loop=args.agent, modules=tuple(args.modules), top_k_tools=args.top_k_tools, shortlister=args.shortlister
+    )
+    return setup.problems()
 
 
 def collect_problems(args: argparse.Namespace, split_dir: Path, evaluate: bool) -> list[str]:
     problems = []
-    if not args.eval_only and args.agent not in agent_variants():
-        problems.append(f"unknown agent variant '{args.agent}'; registered: {', '.join(agent_variants())}")
-    if not args.eval_only and args.agent == "hybrid_reranker":
-        from agents.components.hybrid_shortlister import CANDIDATE_LIMIT
-
-        if not 0 < args.top_k_tools <= CANDIDATE_LIMIT:
-            problems.append(f"hybrid_reranker requires --top-k-tools between 1 and {CANDIDATE_LIMIT}")
+    if not args.eval_only:
+        problems += agent_setup_problems(args)
     mcp_version = importlib.metadata.version("mcp")
     if int(mcp_version.split(".")[0]) >= 2:
         problems.append(
@@ -316,6 +327,9 @@ def experiment_config(args: argparse.Namespace, runner_extra_args: list[str]) ->
         "split": args.split,
         "split_manifest_sha256": file_sha256(manifest_path),
         "agent": args.agent,
+        # Sorted, so the same modules make the same config; agents/registry.py fixes the order they act in.
+        "modules": sorted(set(args.modules)),
+        "shortlister": args.shortlister,
         "provider": args.provider,
         "model": args.model,
         "model_digest": ollama_model_digest(ollama_url(args), args.model)
@@ -329,7 +343,7 @@ def experiment_config(args: argparse.Namespace, runner_extra_args: list[str]) ->
             CAPABILITIES[capability_id].directory: domains for capability_id, domains in EXCLUDED_DOMAINS.items()
         },
     }
-    if args.agent == "hybrid_reranker":
+    if args.shortlister == "hybrid":
         from agents.components.hybrid_shortlister import CANDIDATE_LIMIT, RERANKER, RERANKER_REVISION
 
         config["reranker"] = {
@@ -431,8 +445,11 @@ def run_agent(capability_id: int, config: dict, domains: list[str], capability_s
         "--model", config["model"],
         "--temperature", str(config["temperature"]),
         "--top-k-tools", str(config["top_k_tools"]),
+        "--shortlister", config["shortlister"],
         "--output", str(capability_output_dir / "predictions"),
     ]
+    if config["modules"]:
+        command += ["--modules", *config["modules"]]
     if config["max_iterations"]:
         command += ["--max-iterations", str(config["max_iterations"])]
     for domain in domains:
@@ -633,8 +650,9 @@ def main() -> int:
                 return 2
 
     print(f"Experiment {args.name} -> {experiment_dir.relative_to(REPO_ROOT)}")
-    print(f"  split={config['split']} agent={config['agent']} provider={config['provider']} model={config['model']} "
-          f"max_iterations={config['max_iterations']} top_k_tools={config['top_k_tools']} "
+    print(f"  split={config['split']} agent={config['agent']} modules={','.join(config['modules']) or 'none'} "
+          f"provider={config['provider']} model={config['model']} max_iterations={config['max_iterations']} "
+          f"top_k_tools={config['top_k_tools']} shortlister={config['shortlister']} "
           f"timeout={config['agent_timeout_s']}s")
     if not args.dry_run:
         record_invocation(config_path, stored_experiment, args, config, evaluate)

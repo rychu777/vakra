@@ -108,36 +108,44 @@ def tool_rank_scores(query: str, documents: list[str]) -> list[float]:
 
 
 class HybridToolShortlister:
+    max_top_k = CANDIDATE_LIMIT
+
     def __init__(self, top_k: int):
         if not 0 < top_k <= CANDIDATE_LIMIT:
-            raise ValueError(f"hybrid_reranker requires --top-k-tools between 1 and {CANDIDATE_LIMIT}")
+            raise ValueError(f"the hybrid shortlister requires --top-k-tools between 1 and {CANDIDATE_LIMIT}")
         self.top_k = top_k
 
     def encode_tools(self, tools: list[StructuredTool]) -> None:
         self.pinned = [tool for tool in tools if tool.name.startswith("query_")]
         self.tools = [tool for tool in tools if not tool.name.startswith("query_")]
         self.documents = [tool_document(tool) for tool in self.tools]
-        if self.tools and len(self.pinned) < self.top_k:
+        # Built even when the pinned tools fill top_k: a module may remove them for an item.
+        if self.tools:
             self.index = BM25Index(self.documents)
             self.embeddings = embedding_model().encode(self.documents, normalize_embeddings=True)
 
     def select(self, query: str, tools: list[StructuredTool]) -> ToolSelection:
-        slots = self.top_k - len(self.pinned)
-        if slots <= 0 or not self.tools:
-            return ToolSelection(self.pinned, self.pinned)
+        """Pick from tools, a subset of the catalog given to encode_tools (e.g. after a module removed some)."""
+        allowed_names = {tool.name for tool in tools}
+        pinned = [tool for tool in self.pinned if tool.name in allowed_names]
+        allowed_indices = {index for index, tool in enumerate(self.tools) if tool.name in allowed_names}
+        slots = self.top_k - len(pinned)
+        if slots <= 0 or not allowed_indices:
+            return ToolSelection(pinned, pinned)
 
         embedding = embedding_model().encode(query, normalize_embeddings=True)
         dense_order = np.argsort(-(self.embeddings @ embedding), kind="stable")
         fused = Counter()
         for ranks in (dense_order, self.index.rank(query)):
-            for rank, index in enumerate(ranks, start=1):
+            allowed_ranks = [index for index in ranks if index in allowed_indices]
+            for rank, index in enumerate(allowed_ranks, start=1):
                 fused[index] += 1 / (60 + rank)
-        candidate_indices = [index for index, _ in fused.most_common(CANDIDATE_LIMIT - len(self.pinned))]
+        candidate_indices = [index for index, _ in fused.most_common(CANDIDATE_LIMIT - len(pinned))]
         candidates = [self.tools[index] for index in candidate_indices]
         scores = tool_rank_scores(query, [self.documents[index] for index in candidate_indices])
         ranked = sorted(zip(scores, candidates, strict=True), key=lambda pair: pair[0], reverse=True)
         return ToolSelection(
-            self.pinned + [tool for _, tool in ranked[:slots]],
-            self.pinned + candidates,
+            pinned + [tool for _, tool in ranked[:slots]],
+            pinned + candidates,
             ranked=True,
         )

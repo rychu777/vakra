@@ -2,7 +2,7 @@
 
 All experiments run on the **same fixed splits** drawn from the public train set, through one script
 that records the configuration of every run. This keeps results from different people and different
-agent variants comparable item by item.
+agent setups comparable item by item.
 
 ## One-time setup
 
@@ -48,7 +48,7 @@ python scripts/run_experiment.py --name baseline_qwen25-7b --model qwen2.5:7b \
 - `--name` names the experiment; everything goes to `output/experiments/<name>/`.
 - Defaults: all four capabilities, the `dev` split, the `react` agent (the organizers' ReAct agent),
   `--max-iterations 10`, `--top-k-tools 128`, `--timeout 300`, temperature 0.
-- `--agent <variant>` runs another agent variant (see below).
+- `--agent`, `--modules`, `--top-k-tools` and `--shortlister` put the agent together (see below).
 - `--split dev_mini --capabilities 2` gives a quick run on one capability.
 - Extra `benchmark_runner.py` flags go after `--`, e.g. `-- --phoenix`.
 - `--dry-run` prints what would run and changes nothing.
@@ -62,44 +62,71 @@ the script refuses to start. A new configuration needs a new `--name`. This incl
 digest: the same tag (e.g. `qwen2.5:7b`) pulled at another time or in another quantization is a different
 model, so everyone working on one experiment needs the same digest (`ollama list` shows its first 12 characters).
 
-## Agent variants
+## Agent setup
 
-Each variant of the system (e.g. with a policy guard or a planner) is registered in
-`agents/registry.py` under a short name and run as its own experiment:
+The agent is put together from three parts, registered in `agents/registry.py` and chosen with flags:
+
+| Part | Flag | Registered |
+|---|---|---|
+| Loop: calls the tools and answers | `--agent` | `react`, `plan_execute`, `plan_execute_fewshot` |
+| Modules: steps around the loop | `--modules` | none yet |
+| Tool shortlist: picks the tools the loop sees | `--top-k-tools`, `--shortlister` | `embedding`, `hybrid` |
+
+For an item, the modules act first, then the shortlist picks from the tools the modules left, then the
+loop runs. Each module acts only in the capabilities it is registered for. Any loop works with any
+modules and any shortlister, so e.g. the planner can run with the hybrid shortlist:
 
 ```bash
-python scripts/run_experiment.py --name policy_guard_qwen25-7b --agent policy_guard --model qwen2.5:7b
+python scripts/run_experiment.py --name planexec-fs_hybrid-k20_qwen25-7b --agent plan_execute_fewshot \
+    --shortlister hybrid --top-k-tools 20 --capabilities 2 3 --model qwen2.5:7b
 ```
 
-To add a variant, implement the agent in `agents/`, write a builder with the parameters of
-`build_react_agent` and add it to `AGENT_VARIANTS`; the docstring of `agents/registry.py` has the
-details. A variant that changes only some capabilities returns the `react` agent for the others.
-The variant name is part of the experiment config, so a new variant always needs a new `--name`.
-Experiments from before the registry count as `react`.
+The docstring of `agents/registry.py` says how to add a loop, a module or a shortlister. A loop has to
+accept `allowed_tools` in `run`: the modules and the shortlist use it to limit the tools of one item.
 
-Registered variants:
+The setup (`agent`, `modules`, `top_k_tools`, `shortlister`) is part of the experiment config, so a new
+setup needs a new `--name`. Experiments from before the modules count as `react` with no modules and the
+`embedding` shortlister. Some of them name an old variant in `agent`:
 
-| Variant | Agent |
+| Old `--agent` | Now |
 |---|---|
-| `react` | the organizers' LangGraph ReAct agent (baseline) |
-| `plan_execute` | planner + executor (`agents/plan_execute_agent.py`): a JSON plan with one tool per step, one executor call per step with only that tool bound, retries on errors and empty results, one replan, a separate answer call; falls back to `react` when the plan is unusable |
-| `plan_execute_fewshot` | `plan_execute` with the plans of the most similar `data/train` questions as examples for the planner (`agents/components/example_store.py`); the items of `dev` (and so `dev_mini`) are never used as examples |
+| `plan_execute`, `plan_execute_fewshot` | the same `--agent` |
+| `hybrid_reranker` | `--shortlister hybrid` with the `react` loop; the old variant used it in capabilities 1–3 and `embedding` with the same `--top-k-tools` in capability 4 |
 
-The tool shortlist size needs no new code: it is `--top-k-tools`, e.g. `--name topk5_qwen25-7b --top-k-tools 5`.
-With the default 128, most domains are not shortlisted at all (only domains with more than 128 tools are).
+### Loops
 
-### Hybrid tool shortlisting
+- `react`: the organizers' LangGraph ReAct agent, the baseline. `--max-iterations` limits its iterations.
+- `plan_execute`: planner + executor (`agents/plan_execute_agent.py`): a JSON plan with one tool per step,
+  one executor call per step with only that tool bound, retries on errors and empty results, one replan,
+  a separate answer call; falls back to `react` when the plan is unusable. `--max-iterations` is its
+  budget of tool calls.
+- `plan_execute_fewshot`: `plan_execute` with the plans of the most similar `data/train` questions as
+  examples for the planner (`agents/components/example_store.py`); the items of `dev` (and so `dev_mini`)
+  are never used as examples.
 
-The `hybrid_reranker` variant for capabilities 1–3 fuses BM25 and MiniLM ranks, then scores up to 60 candidates with the pinned Tool-Rank-4B checkpoint.
-ReAct still chooses the tool calls and arguments from the resulting shortlist.
-Tool-Rank runs on the CPU and uses the checkpoint in `data/models/Tool-Rank-4B` if present, or downloads the pinned Hugging Face revision on first use.
+### Tool shortlist
 
-```bash
-python scripts/run_experiment.py --name hybrid_c2_c3 --agent hybrid_reranker \
-    --model qwen2.5:7b --capabilities 2 3 --top-k-tools 20
-```
+The shortlist size is `--top-k-tools`, e.g. `--name topk5_qwen25-7b --top-k-tools 5`. With the default
+128, most domains are not shortlisted at all (only domains with more than 128 tools are). A domain with
+no more tools than `--top-k-tools` goes to the loop as it is, whatever the shortlister. In `*_tools.json`,
+`shortlisted_tools` lists the tools the loop was given for the item; it is empty when the loop did not finish,
+e.g. after a timeout.
 
-For a fixed local sample, run all variants on the same split and pass its manifest to `scripts/compare_tool_rankings.py`.
+- `embedding` (default): the organizers' shortlister, cosine similarity of MiniLM embeddings. It always
+  keeps the `query_*` document retrievers.
+- `hybrid` (`agents/components/hybrid_shortlister.py`): fuses BM25 and MiniLM ranks, then scores up to 60
+  candidates with the pinned Tool-Rank-4B checkpoint. It also keeps the `query_*` tools and needs
+  `--top-k-tools` between 1 and 60. Tool-Rank runs on the CPU: in the measured runs an item took 37-40 s
+  longer than with `embedding` at the same `--top-k-tools`, and this time counts against `--timeout`. It
+  uses the checkpoint in `data/models/Tool-Rank-4B` if present, or downloads the pinned Hugging Face
+  revision on first use. It was measured with `react` at `--top-k-tools 20` (`docs/shortlister_benchmark_results.md`):
+  better than the baseline in capabilities 2 and 3, worse in capability 1, not tried in 4. So run it with
+  `--capabilities 2 3` unless the experiment is about the other capabilities.
+
+The shortlister applies in every capability of the experiment. To use different shortlisters in different
+capabilities, run them as separate experiments.
+
+For a fixed local sample, run all setups on the same split and pass its manifest to `scripts/compare_tool_rankings.py`.
 The report includes paired judge outcomes, tool ranking and coverage metrics, token and time costs, and tool calls to review against the reference trajectories.
 
 ```bash

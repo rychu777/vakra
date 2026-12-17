@@ -418,7 +418,9 @@ def save_tools_log(results: List[BenchmarkResult], output_dir: Path) -> None:
         ]
 
     When shortlisting is disabled, ``shortlisted_tools`` equals ``all_tools``.
-    When scoring fails before selection, only ``all_tools`` is populated.
+    When the agent does not finish (a timeout or an error), only ``all_tools`` is populated.
+    ``candidate_tools``, ``ranking_applied`` and ``tool_selection_s`` come from the tool shortlist
+    (agents/modules/shortlist.py) and stay empty without one.
     """
     by_domain: Dict[str, List[BenchmarkResult]] = {}
     for r in results:

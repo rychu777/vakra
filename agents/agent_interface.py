@@ -38,7 +38,6 @@ from langchain_core.runnables import RunnableConfig
 from langchain_core.tools import StructuredTool
 from langgraph.prebuilt import create_react_agent
 
-from agents.components.tool_shortlister import ToolSelection, ToolShortlister
 from agents.llm import create_llm
 
 logger = logging.getLogger(__name__)
@@ -52,6 +51,13 @@ class Message:
     content: str
 
 
+def last_user_question(input: Union[str, List["Message"]]) -> str:
+    """The question to answer: the input itself, or the last user message of a dialogue."""
+    if isinstance(input, str):
+        return input
+    return next((message.content for message in reversed(input) if message.role == "user"), "")
+
+
 @dataclass
 class AgentResponse:
     """Response from an agent invocation."""
@@ -62,39 +68,85 @@ class AgentResponse:
     trajectory: List[dict] = field(default_factory=list)  # Full agent trajectory
     all_tools: List[str] = field(default_factory=list)           # All tool names available before shortlisting
     shortlisted_tools: List[str] = field(default_factory=list)  # Tool names after shortlisting (subset of all_tools)
+    # Set by the tool shortlist (agents/modules/shortlist.py), for scripts/compare_tool_rankings.py.
+    candidate_tools: List[str] | None = None  # The tools a reranking shortlister scored, if it narrowed them first
+    ranking_applied: bool = False  # Whether the shortlist ranked the tools rather than passing them through
+    tool_selection_s: float | None = None  # Seconds the shortlist took
 
 
 class AgentInterface(ABC):
-    """Abstract interface for agents that answer questions using tools."""
+    """Abstract interface for agents that answer questions using tools.
+
+    Loops and modules (see agents/registry.py) all implement it, so a module can wrap any loop.
+    """
+
+    @property
+    @abstractmethod
+    def tools(self) -> List[StructuredTool]:
+        """All tools of the domain."""
 
     @abstractmethod
     async def run(
         self,
         input: Union[str, List[Message]],
+        additional_instructions: str | None = None,
+        allowed_tools: List[StructuredTool] | None = None,
     ) -> AgentResponse:
         """
         Run the agent with the given input.
 
         Args:
             input: Either a single question string or a list of Messages
+            additional_instructions: The item's policy in capability 4, None elsewhere
+            allowed_tools: The tools this run may use, a subset of tools. None allows all of them.
 
         Returns:
             AgentResponse with the final answer and metadata
         """
-        pass
+
+    def set_initial_data(self, data_peek: dict) -> None:
+        """Give the agent the initial dataset of a capability 1 item, as get_data returned it."""
+        raise NotImplementedError(f"{type(self).__name__} does not support capability 1")
+
+
+class AgentWrapper(AgentInterface):
+    """An agent that adds a step around another agent and passes the rest on to it.
+
+    Every module is a wrapper. A subclass overrides run and calls self.inner.run, usually with
+    changed arguments.
+    """
+
+    def __init__(self, inner: AgentInterface):
+        self.inner = inner
+
+    @property
+    def tools(self) -> List[StructuredTool]:
+        return self.inner.tools
+
+    async def run(
+        self,
+        input: Union[str, List[Message]],
+        additional_instructions: str | None = None,
+        allowed_tools: List[StructuredTool] | None = None,
+    ) -> AgentResponse:
+        return await self.inner.run(input, additional_instructions, allowed_tools)
+
+    def set_initial_data(self, data_peek: dict) -> None:
+        self.inner.set_initial_data(data_peek)
 
 
 class LangGraphReActAgent(AgentInterface):
-    """LangGraph ReAct agent with optional handle-based result management and tool shortlisting."""
+    """LangGraph ReAct agent with optional handle-based result management.
+
+    The tool shortlist is a separate step, see agents/modules/shortlist.py.
+    """
 
     def __init__(
         self,
         llm: BaseChatModel,
         tools: List[StructuredTool] | None = None,
-        top_k_tools: int = 0,
         initial_data_handle: str | None = None,
         max_iterations: int | None = None,
-        shortlister_factory=None,
         **kwargs,
     ):
         """
@@ -103,8 +155,6 @@ class LangGraphReActAgent(AgentInterface):
         Args:
             llm: Already-constructed LangChain chat model instance
             tools: List of LangChain StructuredTool objects to use
-            top_k_tools: If > 0, shortlist to this many tools per query via
-                         semantic similarity. 0 disables shortlisting.
             initial_data_handle: Handle string for the initial dataset (returned
                                   by the MCP server's get_data call). When set,
                                   a system message is injected explaining the
@@ -118,11 +168,9 @@ class LangGraphReActAgent(AgentInterface):
         self._max_iterations = max_iterations
 
         logger.debug(
-            "Initializing LangGraphReActAgent: llm=%s, tools=%d, top_k_tools=%d, "
-            "initial_data_handle=%s, max_iterations=%s",
+            "Initializing LangGraphReActAgent: llm=%s, tools=%d, initial_data_handle=%s, max_iterations=%s",
             type(llm).__name__,
             len(self._tools),
-            top_k_tools,
             initial_data_handle,
             max_iterations,
         )
@@ -131,18 +179,17 @@ class LangGraphReActAgent(AgentInterface):
         self._initial_data_handle: str | None = initial_data_handle
         self._initial_data_peek: dict | None = None
 
-        # Tool shortlister (optional — only shortlist when limit < available tools)
-        self._shortlister = None
-        if shortlister_factory is not None or 0 < top_k_tools < len(self._tools):
-            self._shortlister = (shortlister_factory or ToolShortlister)(top_k=top_k_tools)
-            self._shortlister.encode_tools(self._tools)
-            logger.debug("ToolShortlister enabled with top_k=%d over %d tools", top_k_tools, len(self._tools))
-        elif top_k_tools > 0:
-            logger.debug("top_k_tools=%d >= tool count=%d; shortlisting disabled", top_k_tools, len(self._tools))
-
-        # Build default agent (used when shortlisting is disabled)
+        # Build default agent (used when a run may use all tools)
         logger.debug("Building default agent with %d tools", len(self._tools))
         self._agent = self._build_agent(self._tools)
+
+    @property
+    def tools(self) -> List[StructuredTool]:
+        return self._tools
+
+    def set_initial_data(self, data_peek: dict) -> None:
+        self._initial_data_handle = data_peek["handle"]
+        self._initial_data_peek = data_peek
 
     def _build_policy_guidance(self, additional_instructions:str) -> SystemMessage:
         """Build policy guidance based on additional instructions."""
@@ -238,32 +285,23 @@ INITIAL DATA:
 
         return None
 
-    def select_tools(self, query: str) -> ToolSelection:
-        if self._shortlister is None:
-            return ToolSelection(self._tools)
-        return self._shortlister.select(query, self._tools)
-
     async def run(
         self,
         input: Union[str, List[Message]],
-        additional_instructions: str = None,
-        *,
-        tool_selection: ToolSelection | None = None,
+        additional_instructions: str | None = None,
+        allowed_tools: List[StructuredTool] | None = None,
     ) -> AgentResponse:
         """Run the ReAct agent with given input."""
-        query_preview = input if isinstance(input, str) else next(
-            (m.content for m in reversed(input) if m.role == "user"), ""
-        )
-        logger.debug("run: starting agent run, query_preview=%.200s", query_preview)
+        logger.debug("run: starting agent run, query_preview=%.200s", last_user_question(input))
 
-        # Determine active tools (shortlisted or full set)
-        active_tools = (tool_selection or self.select_tools(query_preview)).tools
-        if active_tools is not self._tools:
-            logger.debug("run: shortlisted to %d tools: %s", len(active_tools), [t.name for t in active_tools])
-            agent = self._build_agent(active_tools)
-        else:
+        if allowed_tools is None:
+            active_tools = self._tools
             agent = self._agent
-            logger.debug("run: using all %d tools (shortlisting disabled)", len(active_tools))
+            logger.debug("run: using all %d tools", len(active_tools))
+        else:
+            active_tools = allowed_tools
+            agent = self._build_agent(active_tools)
+            logger.debug("run: using %d allowed tools: %s", len(active_tools), [t.name for t in active_tools])
 
         all_tool_names = [t.name for t in self._tools]
         active_tool_names = [t.name for t in active_tools]

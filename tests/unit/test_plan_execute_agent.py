@@ -98,19 +98,41 @@ def test_multiturn_history_is_shown_and_latest_question_used():
     assert response.tool_calls == []
 
 
-def test_unusable_plan_falls_back_to_react(monkeypatch):
+def test_unusable_plan_falls_back_to_react_with_the_same_tools(monkeypatch):
     llm = ScriptedChatModel(responses=[AIMessage(content="I am not sure.")], prompts=[])
-    agent = PlanExecuteAgent(llm=llm, tools=make_tools())
+    tools = make_tools()
+    agent = PlanExecuteAgent(llm=llm, tools=tools)
+    fallback_tools = []
 
-    async def fake_react_run(self, input, additional_instructions=None):
+    async def fake_react_run(self, input, additional_instructions=None, allowed_tools=None):
         from agents.agent_interface import AgentResponse
+        fallback_tools.append(allowed_tools)
         return AgentResponse(content="react answer")
 
     monkeypatch.setattr("agents.agent_interface.LangGraphReActAgent.run", fake_react_run)
-    response = asyncio.run(agent.run("Question?"))
+    response = asyncio.run(agent.run("Question?", allowed_tools=tools[1:]))
 
     assert response.content == "react answer"
     assert response.metadata["mode"] == "react_fallback"
+    assert fallback_tools == [tools[1:]]
+
+
+def test_planner_and_executor_see_only_the_allowed_tools():
+    llm = ScriptedChatModel(responses=[
+        plan(("get_wins", "wins of BOS")),
+        tool_call("get_wins", {"team_id": "BOS"}, "a"),
+        AIMessage(content="42 wins."),
+    ], prompts=[])
+    tools = make_tools()
+    agent = PlanExecuteAgent(llm=llm, tools=tools)
+
+    response = asyncio.run(agent.run("How many wins did BOS have?", allowed_tools=tools[1:]))
+
+    planner_prompt = llm.prompts[0][1].content
+    assert "get_wins" in planner_prompt
+    assert "get_team_id" not in planner_prompt
+    assert response.shortlisted_tools == ["get_wins"]
+    assert response.all_tools == ["get_team_id", "get_wins"]
 
 
 def test_extract_json_object_from_code_block():
