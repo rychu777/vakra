@@ -16,6 +16,8 @@ Examples:
         --ollama-base-url http://127.0.0.1:11435
     python scripts/run_experiment.py --name smoke --split dev_mini --capabilities 2 \\
         --model qwen2.5:7b --skip-eval
+    python scripts/run_experiment.py --name planexec-fs_hybrid-k20 --agent plan_execute_fewshot \\
+        --shortlister hybrid --top-k-tools 20 --capabilities 2 3 --model qwen2.5:7b
     python scripts/run_experiment.py --name baseline_qwen25-7b --eval-only
     python scripts/run_experiment.py --name baseline_qwen25-7b --eval-only --judge-model gpt-oss:120b \\
         --ollama-base-url http://<gpu-server>:11434
@@ -24,6 +26,7 @@ Examples:
 Running the same command again resumes: the runner skips domains that already have
 predictions and the evaluator skips domains already present in results.json.
 The judge is an Ollama model (--judge-model, default gpt-oss:20b) on the same server as the agent.
+The agent setup (--agent, --modules, --shortlister, --top-k-tools) is described in experiments/README.md.
 """
 from __future__ import annotations
 

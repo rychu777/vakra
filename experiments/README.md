@@ -49,7 +49,8 @@ python scripts/run_experiment.py --name baseline_qwen25-7b --model qwen2.5:7b \
 - Defaults: all four capabilities, the `dev` split, the `react` agent (the organizers' ReAct agent),
   `--max-iterations 10`, `--top-k-tools 128`, `--timeout 300`, temperature 0.
 - `--agent`, `--modules`, `--top-k-tools` and `--shortlister` put the agent together (see below).
-- `--split dev_mini --capabilities 2` gives a quick run on one capability.
+- `--split dev_mini --capabilities 2` gives a quick run on one capability; `--capabilities 2 3` runs two.
+- `--domain <domain>` (repeatable) runs only those domains.
 - Extra `benchmark_runner.py` flags go after `--`, e.g. `-- --phoenix`.
 - `--dry-run` prints what would run and changes nothing.
 
@@ -80,6 +81,20 @@ modules and any shortlister, so e.g. the planner can run with the hybrid shortli
 python scripts/run_experiment.py --name planexec-fs_hybrid-k20_qwen25-7b --agent plan_execute_fewshot \
     --shortlister hybrid --top-k-tools 20 --capabilities 2 3 --model qwen2.5:7b
 ```
+
+The flags of each setup, added to `--name <name> --model qwen2.5:7b`:
+
+| Setup | Flags |
+|---|---|
+| Baseline: the organizers' ReAct agent | none |
+| Planner + executor | `--agent plan_execute` |
+| Planner + executor with few-shot plans | `--agent plan_execute_fewshot` |
+| Smaller tool shortlist | `--top-k-tools 20` |
+| Hybrid tool shortlist | `--shortlister hybrid --top-k-tools 20 --capabilities 2 3` |
+| Policy guard | `--modules policy_guard --capabilities 4` |
+| Planner with few-shot plans and the hybrid shortlist | `--agent plan_execute_fewshot --shortlister hybrid --top-k-tools 20 --capabilities 2 3` |
+
+Without `--capabilities` the setup runs in all four. `--dry-run` shows the runner command it builds.
 
 The docstring of `agents/registry.py` says how to add a loop, a module or a shortlister. A loop has to
 accept `allowed_tools` in `run`: the modules and the shortlist use it to limit the tools of one item.
